@@ -1,6 +1,6 @@
 import unittest
 import json
-from app import app, db, CommunityDepot, User, QuestClaim
+from app import app, db, CommunityDepot, User, QuestClaim, normalize_bin_audit
 
 class BinSyncFeatureTestSuite(unittest.TestCase):
     def setUp(self):
@@ -401,6 +401,47 @@ class BinSyncFeatureTestSuite(unittest.TestCase):
         l_html = self.client.get('/leaderboard').get_data(as_text=True)
         self.assertIn('Live Community Challenge Events', l_html)
         self.assertIn('joinEventCampaign', l_html)
+
+    def test_normalize_bin_audit_edge_cases(self):
+        # Preserve purity_score == 0 and tolerate None items
+        zero_res = normalize_bin_audit({'purity_score': 0, 'items': None})
+        self.assertEqual(zero_res['purity_score'], 0)
+        self.assertEqual(zero_res['bin_status'], 'Severe Contamination - Rejected')
+        self.assertEqual(zero_res['items'], [])
+        self.assertEqual(zero_res['total_detected'], 0)
+
+        # Guard non-dict items, null numeric fields, string numbers, and malformed box_2d
+        noisy_res = normalize_bin_audit({
+            'purity_score': '0',
+            'items': [
+                None,
+                'not-a-dict',
+                {
+                    'name': 'Plastic Bottle',
+                    'is_contaminant': False,
+                    'co2_g': None,
+                    'points': None,
+                    'box_2d': [10, '20.4', None, 900]
+                },
+                {
+                    'name': 'Tangling Bag',
+                    'is_contaminant': True,
+                    'co2_g': '12.5',
+                    'points': '0',
+                    'box_2d': [-50, 100, 1200, 800]
+                }
+            ]
+        })
+        self.assertEqual(noisy_res['purity_score'], 0)
+        self.assertEqual(noisy_res['total_detected'], 2)
+        self.assertEqual(noisy_res['clean_count'], 1)
+        self.assertEqual(noisy_res['contaminant_count'], 1)
+        self.assertEqual(noisy_res['items'][0]['co2_g'], 35.0)
+        self.assertEqual(noisy_res['items'][0]['points'], 15)
+        self.assertEqual(noisy_res['items'][0]['box_2d'], [100, 100, 900, 900])
+        self.assertEqual(noisy_res['items'][1]['co2_g'], 12.5)
+        self.assertEqual(noisy_res['items'][1]['points'], 0)
+        self.assertEqual(noisy_res['items'][1]['box_2d'], [0, 100, 1000, 800])
 
 if __name__ == '__main__':
     unittest.main()

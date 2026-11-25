@@ -462,21 +462,23 @@ export default async (req, context) => {
       base64Data = body.image || body.image_data || "";
       mimeType = body.mimeType || "image/jpeg";
     } else if (contentType.includes("multipart/form-data")) {
-      const formData = await req.formData();
-      for (const [k, v] of formData.entries()) {
-        if (typeof v === "string") body[k] = v;
-      }
-      scenario = scenario || body.scenario || "";
-      filename = body.filename || "";
-      const file = formData.get("file");
-      if (file && typeof file === "object" && typeof file.arrayBuffer === "function") {
-        filename = file.name || filename;
-        mimeType = file.type || mimeType;
-        const arrayBuf = await file.arrayBuffer();
-        base64Data = Buffer.from(arrayBuf).toString("base64");
-      } else if (typeof file === "string") {
-        filename = file || filename;
-      }
+      try {
+        const formData = await req.formData();
+        for (const [k, v] of formData.entries()) {
+          if (typeof v === "string") body[k] = v;
+        }
+        scenario = scenario || body.scenario || "";
+        filename = body.filename || "";
+        const file = formData.get("file");
+        if (file && typeof file === "object" && typeof file.arrayBuffer === "function") {
+          filename = file.name || filename;
+          mimeType = file.type || mimeType;
+          const arrayBuf = await file.arrayBuffer();
+          base64Data = Buffer.from(arrayBuf).toString("base64");
+        } else if (typeof file === "string") {
+          filename = file || filename;
+        }
+      } catch {}
     } else if (contentType.includes("application/json")) {
       try {
         body = await req.json();

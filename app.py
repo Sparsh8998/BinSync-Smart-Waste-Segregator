@@ -2070,11 +2070,41 @@ def resolve_audit_preset(scenario_name):
         return AUDIT_PRESET_SCENARIOS["office-cart"]
     return AUDIT_PRESET_SCENARIOS["blue-cart"]
 
-def normalize_bin_audit(raw_result):
+def _safe_float(val, default=0.0):
+    if val is None or isinstance(val, bool):
+        return default
     try:
-        purity_score = max(0, min(100, int(round(float(raw_result.get("purity_score", 70) or 70)))))
+        num = float(val)
+        return num if num == num and abs(num) != float("inf") else default
     except (TypeError, ValueError):
+        return default
+
+def _safe_int(val, default=0):
+    if val is None or isinstance(val, bool):
+        return default
+    try:
+        num = float(val)
+        return int(round(num)) if num == num and abs(num) != float("inf") else default
+    except (TypeError, ValueError):
+        return default
+
+def normalize_bin_audit(raw_result):
+    if not isinstance(raw_result, dict):
+        raw_result = {}
+
+    raw_score = raw_result.get("purity_score")
+    if raw_score is not None and raw_score != "" and not isinstance(raw_score, bool):
+        try:
+            parsed_score = float(raw_score)
+            if parsed_score == parsed_score and abs(parsed_score) != float("inf"):
+                purity_score = max(0, min(100, int(round(parsed_score))))
+            else:
+                purity_score = 70
+        except (TypeError, ValueError):
+            purity_score = 70
+    else:
         purity_score = 70
+
     bin_status = raw_result.get("bin_status")
     if not bin_status:
         if purity_score >= 85:
@@ -2084,14 +2114,27 @@ def normalize_bin_audit(raw_result):
         else:
             bin_status = "Severe Contamination - Rejected"
 
-    raw_items = raw_result.get("items") or raw_result.get("items_detected") or []
+    raw_items = raw_result.get("items")
+    if raw_items is None:
+        raw_items = raw_result.get("items_detected")
+    if not isinstance(raw_items, list):
+        raw_items = []
+
     normalized_items = []
-    for idx, item in enumerate(raw_items):
+    for item in raw_items:
+        if not isinstance(item, dict):
+            continue
+        item_idx = len(normalized_items) + 1
         is_contam = bool(item.get("is_contaminant") or item.get("compliant") is False)
         box = item.get("box_2d")
         if isinstance(box, list) and len(box) == 4:
             try:
-                box_2d = [max(0, min(1000, int(round(float(coord))))) for coord in box]
+                if any(isinstance(coord, bool) for coord in box):
+                    raise ValueError("Boolean box coordinate")
+                coords = [float(coord) for coord in box]
+                if any(c != c or abs(c) == float("inf") for c in coords):
+                    raise ValueError("Non-finite box coordinate")
+                box_2d = [max(0, min(1000, int(round(c)))) for c in coords]
             except (TypeError, ValueError):
                 box_2d = [100, 100, 900, 900]
         else:
@@ -2099,16 +2142,16 @@ def normalize_bin_audit(raw_result):
 
         stream = item.get("stream") or item.get("category") or ("Landfill" if is_contam else "Recyclable")
         normalized_items.append({
-            "id": item.get("id") or f"item-{idx + 1}",
-            "name": item.get("name") or f"Detected Item {idx + 1}",
+            "id": item.get("id") or f"item-{item_idx}",
+            "name": item.get("name") or f"Detected Item {item_idx}",
             "material": item.get("material") or ("Mixed Contaminant Material" if is_contam else "Recyclable Material"),
             "stream": stream,
             "category": stream,
             "compliant": not is_contam,
             "is_contaminant": is_contam,
             "box_2d": box_2d,
-            "co2_g": float(item.get("co2_g", 10.0 if is_contam else 35.0)),
-            "points": int(item.get("points", 0 if is_contam else 15)),
+            "co2_g": _safe_float(item.get("co2_g"), 10.0 if is_contam else 35.0),
+            "points": _safe_int(item.get("points"), 0 if is_contam else 15),
             "action": item.get("action") or ("Remove from recycling container" if is_contam else "Leave loose in container")
         })
 

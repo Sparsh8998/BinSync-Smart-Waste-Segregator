@@ -13,6 +13,27 @@ function shouldUsePostgres() {
   return Boolean(process.env.DATABASE_URL || process.env.NETLIFY_DB_URL);
 }
 
+const SEEDED_CAMPAIGNS = [
+  {
+    id: 1,
+    code: 'CLEAN-CAMPUS-26',
+    title: 'Spring 2026 Campus Circularity Blitz',
+    target_co2_grams: 100000.0,
+    current_co2_grams: 41200.0,
+    participants_count: 52,
+    ends_at: 'Nov 30, 2026'
+  },
+  {
+    id: 2,
+    code: 'ZERO-WASTE-WEEK',
+    title: 'Global Zero-Waste Week Challenge',
+    target_co2_grams: 250000.0,
+    current_co2_grams: 158400.0,
+    participants_count: 194,
+    ends_at: 'Dec 15, 2026'
+  }
+];
+
 // ============================================================================
 // Local Fallback KV Store (for local dev & test environments)
 // ============================================================================
@@ -68,6 +89,13 @@ class LocalKVStore {
     if (deleted) this.saveToFile();
     return undefined;
   }
+
+  async list({ prefix = '' } = {}) {
+    const blobs = Array.from(this.memory.keys())
+      .filter((k) => k.startsWith(prefix))
+      .map((key) => ({ key }));
+    return { blobs };
+  }
 }
 
 // ============================================================================
@@ -91,6 +119,23 @@ function getKVStore() {
   }
 }
 
+async function listAllKVKeys(kv, prefix) {
+  const keys = new Set();
+  if (kv && typeof kv.list === 'function') {
+    try {
+      const res = await kv.list({ prefix });
+      if (res && Array.isArray(res.blobs)) {
+        for (const blob of res.blobs) {
+          if (blob?.key) keys.add(String(blob.key));
+        }
+      }
+    } catch {
+      // Fall back to explicit index lookup when blob backend lacks listing
+    }
+  }
+  return Array.from(keys);
+}
+
 // ============================================================================
 // Normalizers
 // ============================================================================
@@ -105,8 +150,9 @@ function normalizeUser(row) {
     total_co2_saved: Number(row.total_co2_saved || 0.0),
     current_streak: Number(row.current_streak || 0),
     last_scan_date: row.last_scan_date ? String(row.last_scan_date) : null,
-    badges: row.badges || "First Explorer, Newbie Recycler",
-    community_hub: row.community_hub || "Downtown Metro",
+    badges: row.badges || 'First Explorer, Newbie Recycler',
+    community_hub: row.community_hub || 'Downtown Metro',
+    active_event_code: row.active_event_code ? String(row.active_event_code) : null,
     created_at: row.created_at instanceof Date ? row.created_at.toISOString() : (row.created_at ? String(row.created_at) : new Date().toISOString())
   };
 }
@@ -122,8 +168,8 @@ function normalizeScan(row) {
     co2_saved: Number(row.co2_saved || 0.0),
     points_earned: Number(row.points_earned || 0),
     disposal_steps: typeof row.disposal_steps === 'string' ? row.disposal_steps : JSON.stringify(row.disposal_steps || []),
-    brand_name: row.brand_name || "Generic / Unbranded",
-    recyclability_grade: row.recyclability_grade || "C",
+    brand_name: row.brand_name || 'Generic / Unbranded',
+    recyclability_grade: row.recyclability_grade || 'C',
     estimated_weight_g: Number(row.estimated_weight_g || 15.0),
     scrap_value_usd: Number(row.scrap_value_usd || 0.02),
     timestamp: row.timestamp instanceof Date ? row.timestamp.toISOString() : (row.timestamp ? String(row.timestamp) : new Date().toISOString())
@@ -139,6 +185,23 @@ function normalizeQuestClaim(row) {
     claimed_date: String(row.claimed_date),
     points_awarded: Number(row.points_awarded || 0),
     created_at: row.created_at instanceof Date ? row.created_at.toISOString() : (row.created_at ? String(row.created_at) : new Date().toISOString())
+  };
+}
+
+function normalizeCampaign(row) {
+  if (!row) return null;
+  const target = Number(row.target_co2_grams || 50000.0);
+  const current = Number(row.current_co2_grams || 0.0);
+  const progress_pct = Math.min(100, Math.floor((current / Math.max(1.0, target)) * 100));
+  return {
+    id: Number(row.id || 0),
+    code: String(row.code),
+    title: String(row.title),
+    target_co2_grams: target,
+    current_co2_grams: Number(current.toFixed(1)),
+    progress_pct,
+    participants_count: Number(row.participants_count || 0),
+    ends_at: String(row.ends_at || '2026-12-31')
   };
 }
 
@@ -177,8 +240,11 @@ async function ensurePgTables() {
         last_scan_date VARCHAR(20),
         badges TEXT DEFAULT 'First Explorer, Newbie Recycler',
         community_hub VARCHAR(100) DEFAULT 'Downtown Metro',
+        active_event_code VARCHAR(50),
         created_at TIMESTAMPTZ DEFAULT NOW()
       );
+
+      ALTER TABLE users ADD COLUMN IF NOT EXISTS active_event_code VARCHAR(50);
 
       CREATE TABLE IF NOT EXISTS scan_logs (
         id VARCHAR(100) PRIMARY KEY,
@@ -208,6 +274,16 @@ async function ensurePgTables() {
       );
 
       CREATE INDEX IF NOT EXISTS idx_quest_claims_user_date ON quest_claims (user_id, claimed_date);
+
+      CREATE TABLE IF NOT EXISTS event_campaigns (
+        id SERIAL PRIMARY KEY,
+        code VARCHAR(50) UNIQUE NOT NULL,
+        title VARCHAR(120) NOT NULL,
+        target_co2_grams DOUBLE PRECISION DEFAULT 50000.0,
+        current_co2_grams DOUBLE PRECISION DEFAULT 12500.0,
+        participants_count INTEGER DEFAULT 1,
+        ends_at VARCHAR(50) DEFAULT '2026-12-31'
+      );
     `;
     await pool.query(ddl);
   })();
@@ -295,8 +371,8 @@ export async function createUser({ username, community_hub }) {
     const pool = getPgPool();
     const res = await pool.query(
       `INSERT INTO users 
-       (id, username, total_recycled, points, total_co2_saved, current_streak, last_scan_date, badges, community_hub, created_at)
-       VALUES ($1, $2, 0, 0, 0.0, 0, NULL, $3, $4, NOW())
+       (id, username, total_recycled, points, total_co2_saved, current_streak, last_scan_date, badges, community_hub, active_event_code, created_at)
+       VALUES ($1, $2, 0, 0, 0.0, 0, NULL, $3, $4, NULL, NOW())
        RETURNING *`,
       [id, cleanUsername, badges, hub]
     );
@@ -315,11 +391,19 @@ export async function createUser({ username, community_hub }) {
     last_scan_date: null,
     badges,
     community_hub: hub,
+    active_event_code: null,
     created_at: createdAt
   };
 
   await kv.setJSON(`user:${id}`, user);
   await kv.setJSON(`user_by_username:${cleanUsername.toLowerCase()}`, id);
+
+  const usersIndex = (await kv.get('users_index', { type: 'json' })) || [];
+  if (Array.isArray(usersIndex) && !usersIndex.includes(id)) {
+    usersIndex.push(id);
+    await kv.setJSON('users_index', usersIndex);
+  }
+
   return normalizeUser(user);
 }
 
@@ -367,6 +451,10 @@ export async function updateUser(id, updates = {}) {
       fields.push(`badges = $${idx++}`);
       values.push(String(updates.badges));
     }
+    if (updates.active_event_code !== undefined) {
+      fields.push(`active_event_code = $${idx++}`);
+      values.push(updates.active_event_code ? String(updates.active_event_code) : null);
+    }
     if (updates.username !== undefined) {
       fields.push(`username = $${idx++}`);
       values.push(String(updates.username).trim());
@@ -395,6 +483,7 @@ export async function updateUser(id, updates = {}) {
   if (updates.last_scan_date !== undefined) user.last_scan_date = updates.last_scan_date ? String(updates.last_scan_date) : null;
   if (updates.community_hub !== undefined) user.community_hub = String(updates.community_hub);
   if (updates.badges !== undefined) user.badges = String(updates.badges);
+  if (updates.active_event_code !== undefined) user.active_event_code = updates.active_event_code ? String(updates.active_event_code) : null;
 
   if (updates.username !== undefined && updates.username.trim() !== user.username) {
     const oldUsernameLower = user.username.toLowerCase();
@@ -405,6 +494,48 @@ export async function updateUser(id, updates = {}) {
 
   await kv.setJSON(`user:${cleanId}`, user);
   return normalizeUser(user);
+}
+
+/**
+ * List top citizen profiles ordered by points descending.
+ * @param {number} limit
+ * @returns {Promise<Array<object>>}
+ */
+export async function listUsers(limit = 50) {
+  const maxLimit = Math.max(1, Number(limit) || 50);
+
+  if (shouldUsePostgres()) {
+    await ensurePgTables();
+    const pool = getPgPool();
+    const res = await pool.query(
+      'SELECT * FROM users ORDER BY points DESC, total_co2_saved DESC LIMIT $1',
+      [maxLimit]
+    );
+    return res.rows.map(normalizeUser);
+  }
+
+  // Netlify Blobs / KV Fallback
+  const kv = getKVStore();
+  const keySet = new Set(await listAllKVKeys(kv, 'user:'));
+  const usersIndex = (await kv.get('users_index', { type: 'json' })) || [];
+  if (Array.isArray(usersIndex)) {
+    for (const uid of usersIndex) {
+      if (uid) keySet.add(`user:${uid}`);
+    }
+  }
+
+  const users = [];
+  const seenIds = new Set();
+  for (const key of keySet) {
+    const raw = await kv.get(key, { type: 'json' });
+    if (raw && raw.id && !seenIds.has(String(raw.id))) {
+      seenIds.add(String(raw.id));
+      users.push(normalizeUser(raw));
+    }
+  }
+
+  users.sort((a, b) => (b.points - a.points) || (b.total_co2_saved - a.total_co2_saved));
+  return users.slice(0, maxLimit);
 }
 
 /**
@@ -512,6 +643,48 @@ export async function getUserScans(user_id, limit = 20) {
 }
 
 /**
+ * Retrieve recent scan logs across all citizens.
+ * @param {number} limit
+ * @returns {Promise<Array<object>>}
+ */
+export async function listRecentScans(limit = 200) {
+  const maxLimit = Math.max(1, Number(limit) || 200);
+
+  if (shouldUsePostgres()) {
+    await ensurePgTables();
+    const pool = getPgPool();
+    const res = await pool.query(
+      'SELECT * FROM scan_logs ORDER BY timestamp DESC LIMIT $1',
+      [maxLimit]
+    );
+    return res.rows.map(normalizeScan);
+  }
+
+  // Netlify Blobs / KV Fallback
+  const kv = getKVStore();
+  const keySet = new Set(await listAllKVKeys(kv, 'scans:'));
+  const usersIndex = (await kv.get('users_index', { type: 'json' })) || [];
+  if (Array.isArray(usersIndex)) {
+    for (const uid of usersIndex) {
+      if (uid) keySet.add(`scans:${uid}`);
+    }
+  }
+
+  const scans = [];
+  for (const key of keySet) {
+    const userScans = await kv.get(key, { type: 'json' });
+    if (Array.isArray(userScans)) {
+      for (const s of userScans) {
+        if (s) scans.push(normalizeScan(s));
+      }
+    }
+  }
+
+  scans.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+  return scans.slice(0, maxLimit);
+}
+
+/**
  * Remove a specific scan log.
  * @param {string|number} user_id
  * @param {string} scan_id
@@ -538,6 +711,132 @@ export async function deleteScan(user_id, scan_id) {
   const filtered = userScans.filter((s) => s.id !== cleanScanId);
   await kv.setJSON(`scans:${cleanUserId}`, filtered);
   return { success: true };
+}
+
+/**
+ * Retrieve active community event campaigns (seeding defaults if empty).
+ * @returns {Promise<Array<object>>}
+ */
+export async function getCampaigns() {
+  if (shouldUsePostgres()) {
+    await ensurePgTables();
+    const pool = getPgPool();
+    const countRes = await pool.query('SELECT COUNT(*)::int AS cnt FROM event_campaigns');
+    if ((countRes.rows[0]?.cnt || 0) === 0) {
+      for (const c of SEEDED_CAMPAIGNS) {
+        await pool.query(
+          `INSERT INTO event_campaigns (code, title, target_co2_grams, current_co2_grams, participants_count, ends_at)
+           VALUES ($1, $2, $3, $4, $5, $6)
+           ON CONFLICT (code) DO NOTHING`,
+          [c.code, c.title, c.target_co2_grams, c.current_co2_grams, c.participants_count, c.ends_at]
+        );
+      }
+    }
+    const res = await pool.query('SELECT * FROM event_campaigns ORDER BY id ASC');
+    return res.rows.map(normalizeCampaign);
+  }
+
+  // Netlify Blobs / KV Fallback
+  const kv = getKVStore();
+  let campaigns = await kv.get('event_campaigns', { type: 'json' });
+  if (!Array.isArray(campaigns) || campaigns.length === 0) {
+    campaigns = SEEDED_CAMPAIGNS.map((c) => ({ ...c }));
+    await kv.setJSON('event_campaigns', campaigns);
+  }
+  return campaigns.map(normalizeCampaign);
+}
+
+/**
+ * Enroll a citizen into a community event campaign.
+ * @param {string|number} user_id
+ * @param {string} event_code
+ * @returns {Promise<object>}
+ */
+export async function joinCampaign(user_id, event_code) {
+  const cleanCode = String(event_code || '').trim().toUpperCase();
+  if (!cleanCode) {
+    return { error: 'Campaign not found' };
+  }
+
+  const user = await findUserById(user_id);
+  if (!user) {
+    return { error: 'User not found' };
+  }
+
+  const isNewOrChanging = user.active_event_code !== cleanCode;
+
+  if (shouldUsePostgres()) {
+    await getCampaigns();
+    const pool = getPgPool();
+    const existingRes = await pool.query(
+      'SELECT * FROM event_campaigns WHERE UPPER(code) = $1 LIMIT 1',
+      [cleanCode]
+    );
+    if (!existingRes.rows[0]) {
+      return { error: 'Campaign not found' };
+    }
+
+    let campaignRow = existingRes.rows[0];
+    if (isNewOrChanging) {
+      const updRes = await pool.query(
+        'UPDATE event_campaigns SET participants_count = participants_count + 1 WHERE UPPER(code) = $1 RETURNING *',
+        [cleanCode]
+      );
+      if (updRes.rows[0]) {
+        campaignRow = updRes.rows[0];
+      }
+      await updateUser(user.id, { active_event_code: cleanCode });
+    }
+    return normalizeCampaign(campaignRow);
+  }
+
+  // Netlify Blobs / KV Fallback
+  const kv = getKVStore();
+  await getCampaigns();
+  const campaigns = (await kv.get('event_campaigns', { type: 'json' })) || [];
+  const idx = campaigns.findIndex((c) => String(c.code || '').toUpperCase() === cleanCode);
+  if (idx === -1) {
+    return { error: 'Campaign not found' };
+  }
+
+  if (isNewOrChanging) {
+    campaigns[idx].participants_count = Number(campaigns[idx].participants_count || 0) + 1;
+    await kv.setJSON('event_campaigns', campaigns);
+    await updateUser(user.id, { active_event_code: cleanCode });
+  }
+
+  return normalizeCampaign(campaigns[idx]);
+}
+
+/**
+ * Increment a campaign's collective CO2 savings in grams.
+ * @param {string} event_code
+ * @param {number} co2_grams
+ * @returns {Promise<object|null>}
+ */
+export async function incrementCampaignCo2(event_code, co2_grams) {
+  const cleanCode = String(event_code || '').trim().toUpperCase();
+  const grams = Number(co2_grams) || 0;
+  if (!cleanCode || grams <= 0) return null;
+
+  if (shouldUsePostgres()) {
+    await getCampaigns();
+    const pool = getPgPool();
+    const res = await pool.query(
+      'UPDATE event_campaigns SET current_co2_grams = current_co2_grams + $1 WHERE UPPER(code) = $2 RETURNING *',
+      [grams, cleanCode]
+    );
+    return res.rows[0] ? normalizeCampaign(res.rows[0]) : null;
+  }
+
+  const kv = getKVStore();
+  await getCampaigns();
+  const campaigns = (await kv.get('event_campaigns', { type: 'json' })) || [];
+  const idx = campaigns.findIndex((c) => String(c.code || '').toUpperCase() === cleanCode);
+  if (idx === -1) return null;
+  campaigns[idx].current_co2_grams = Number(((Number(campaigns[idx].current_co2_grams) || 0) + grams).toFixed(1));
+  await kv.setJSON('event_campaigns', campaigns);
+  return normalizeCampaign(campaigns[idx]);
 }
 
 /**
@@ -616,9 +915,14 @@ export default {
   findUserById,
   createUser,
   updateUser,
+  listUsers,
   createScanLog,
   getUserScans,
+  listRecentScans,
   deleteScan,
+  getCampaigns,
+  joinCampaign,
+  incrementCampaignCo2,
   getQuestClaims,
   createQuestClaim
 };

@@ -68,6 +68,9 @@ def freeze():
 /api/claim_upcycle /.netlify/functions/claim_upcycle 200
 /api/log_audit_items /.netlify/functions/log_audit_items 200
 /api/scan/*        /.netlify/functions/scan     200
+/api/leaderboard   /.netlify/functions/leaderboard 200
+/api/leaderboard/* /.netlify/functions/leaderboard 200
+/api/join_event    /.netlify/functions/leaderboard 200
 /api/*             /.netlify/functions/:splat   200
 
 # Route Clean URLs

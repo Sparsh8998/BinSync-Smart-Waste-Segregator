@@ -288,7 +288,7 @@ async function persistScanForCitizen(user, result) {
 
     const new_points = (Number(user.points) || 0) + pointsEarned;
     const new_recycled = (Number(user.total_recycled) || 0) + 1;
-    const new_co2 = Number(((Number(user.total_co2_saved) || 0) + (co2Grams / 1000.0)).toFixed(3));
+    const new_co2 = Number(((Number(user.total_co2_saved) || 0) + co2Grams).toFixed(1));
 
     const scan = await db.createScanLog({
       user_id: user.id,
@@ -311,6 +311,10 @@ async function persistScanForCitizen(user, result) {
       current_streak: new_streak,
       last_scan_date: today
     });
+
+    if (user.active_event_code && typeof db.incrementCampaignCo2 === 'function') {
+      await db.incrementCampaignCo2(user.active_event_code, co2Grams);
+    }
 
     user.points = new_points;
     user.total_recycled = new_recycled;
