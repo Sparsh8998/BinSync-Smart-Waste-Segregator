@@ -189,10 +189,52 @@ class BinSyncFeatureTestSuite(unittest.TestCase):
             self.assertEqual(audit_res.status_code, 200)
             audit_data = audit_res.get_json()
             self.assertIn('purity_score', audit_data)
+            self.assertIsInstance(audit_data['purity_score'], int)
             self.assertIn('bin_status', audit_data)
+            self.assertIn('items', audit_data)
+            self.assertIsInstance(audit_data['items'], list)
+            self.assertGreater(len(audit_data['items']), 0)
             self.assertIn('items_detected', audit_data)
             self.assertIn('remediation_summary', audit_data)
+            self.assertIn('clean_count', audit_data)
+            self.assertIn('contaminant_count', audit_data)
+            self.assertIn('total_detected', audit_data)
+            self.assertIn('potential_points', audit_data)
             self.assertEqual(audit_data.get('points_earned'), 25)
+            self.assertEqual(audit_data.get('points_awarded'), 25)
+
+            # Assert box_2d coordinates and multi-item compliance schema
+            for it in audit_data['items']:
+                self.assertIn('box_2d', it)
+                self.assertIsInstance(it['box_2d'], list)
+                self.assertEqual(len(it['box_2d']), 4)
+                for coord in it['box_2d']:
+                    self.assertIsInstance(coord, int)
+                    self.assertGreaterEqual(coord, 0)
+                    self.assertLessEqual(coord, 1000)
+                self.assertIn('stream', it)
+                self.assertIn('compliant', it)
+                self.assertIn('is_contaminant', it)
+                self.assertIn('action', it)
+
+            # Test scenario presets (compost-cart & office-cart)
+            scenario_res = c.post('/api/audit_bin',
+                                  data=json.dumps({"scenario": "compost-cart"}),
+                                  content_type='application/json')
+            self.assertEqual(scenario_res.status_code, 200)
+            sc_data = scenario_res.get_json()
+            self.assertEqual(sc_data.get('purity_score'), 75)
+            self.assertIn('Compostable', [it['stream'] for it in sc_data['items']])
+
+            office_res = c.post('/api/audit_bin',
+                                data=json.dumps({"scenario": "office-cart"}),
+                                content_type='application/json')
+            self.assertEqual(office_res.status_code, 200)
+            office_data = office_res.get_json()
+            self.assertEqual(office_data.get('purity_score'), 78)
+            self.assertEqual(len(office_data.get('items', [])), 3)
+            for it in office_data['items']:
+                self.assertEqual(len(it['box_2d']), 4)
 
             # 2. POST /api/log_audit_items
             clean_items = [
