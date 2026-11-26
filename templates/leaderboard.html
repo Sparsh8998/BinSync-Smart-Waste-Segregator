@@ -7,28 +7,21 @@
 @keyframes spring-rise {
     0% {
         opacity: 0;
-        transform: translateY(48px) scale(0.92);
-    }
-    60% {
-        opacity: 1;
-        transform: translateY(-8px) scale(1.02);
-    }
-    85% {
-        transform: translateY(3px) scale(0.99);
+        transform: translateY(24px);
     }
     100% {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 .spring-rise-3 {
-    animation: spring-rise 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0s both;
+    animation: spring-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0s both;
 }
 .spring-rise-2 {
-    animation: spring-rise 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.16s both;
+    animation: spring-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
 .spring-rise-1 {
-    animation: spring-rise 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.32s both;
+    animation: spring-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
 </style>
 {% endblock %}
@@ -46,63 +39,70 @@
                 Real-time rankings of citizens diverting waste from landfill across the verified sorting network.
             </p>
         </div>
-        {% if user %}
-        <div class="flex items-center gap-3 taste-card px-5 py-4">
-            <div class="w-10 h-10 rounded-2xl bg-primary text-white text-base font-bold flex items-center justify-center shadow-sm">
-                {{ user.username[0]|upper }}
+        <div id="leaderboard-user-slot">
+            {% if user %}
+            <div class="flex items-center gap-3 taste-card px-5 py-4">
+                <div class="w-10 h-10 rounded-2xl bg-primary text-white text-base font-bold flex items-center justify-center shadow-sm">
+                    {{ user.username[0]|upper }}
+                </div>
+                <div>
+                    <div class="text-sm font-bold text-text-primary">{{ user.username }} <span class="text-xs font-normal text-text-muted">(You)</span></div>
+                    <div class="text-xs text-text-secondary">{{ user.points }} pts · {{ user.level_info.title }} · <span class="text-teal-700 font-semibold">{{ user.community_hub }}</span></div>
+                </div>
             </div>
-            <div>
-                <div class="text-sm font-bold text-text-primary">{{ user.username }} <span class="text-xs font-normal text-text-muted">(You)</span></div>
-                <div class="text-xs text-text-secondary">{{ user.points }} pts · {{ user.level_info.title }} · <span class="text-teal-700 font-semibold">{{ user.community_hub }}</span></div>
-            </div>
+            {% endif %}
         </div>
-        {% endif %}
+    </div>
+
+    <!-- Inline Status Notice Banner (Campaigns / Auth Prompt) -->
+    <div id="leaderboard-status-banner" class="hidden p-4 rounded-2xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-3">
+        <span id="leaderboard-status-text"></span>
+        <a id="leaderboard-status-link" href="{{ url_for('login') }}" class="hidden font-bold text-primary hover:underline whitespace-nowrap">Sign In &rarr;</a>
     </div>
 
     <!-- Time-Boxed Zero-Waste Community Campaigns Strip -->
-    {% if active_campaigns %}
-    <div class="space-y-4">
+    <div id="campaigns-section" class="{% if not active_campaigns %}hidden {% endif %}space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
                 <h2 class="text-xl sm:text-2xl font-semibold text-text-primary flex items-center gap-2">
-                    <span class="material-symbols-outlined text-solar text-[24px]">flag</span>
+                    <span class="material-symbols-outlined text-solar-dark text-[24px]">flag</span>
                     <span>Live Community Challenge Events</span>
                 </h2>
                 <p class="text-xs sm:text-sm text-text-muted mt-0.5">Time-boxed municipal collective goals. Join a campaign and log scans to reach city milestones.</p>
             </div>
             <span class="text-xs font-semibold text-solar-dark bg-solar-light px-2.5 py-1 rounded-md self-start sm:self-auto flex items-center gap-1.5 border border-solar/20">
-                <span class="w-2 h-2 rounded-full bg-solar"></span>
+                <span class="w-2 h-2 rounded-full bg-amber-600"></span>
                 <span>Active Campaigns</span>
             </span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div id="campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
             {% for event in active_campaigns %}
             {% set pct = (event.current_co2_grams / event.target_co2_grams * 100)|round|int if event.target_co2_grams > 0 else 0 %}
             {% set pct_clamped = 100 if pct > 100 else pct %}
-            <div class="taste-card p-6 space-y-4 bg-gradient-to-br from-white via-surface to-primary-light/10 border {% if user and user.active_event_code == event.code %}border-primary{% else %}border-border-subtle{% endif %}">
+            <div class="taste-card p-6 space-y-4 bg-white border {% if user and user.active_event_code == event.code %}border-primary{% else %}border-border-subtle{% endif %}">
                 <div class="flex items-start justify-between gap-3">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
-                            <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-primary-light text-primary border border-primary/20">{{ event.code }}</span>
+                            <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-primary-light text-primary border border-primary/20">{{ event.code }}</span>
                             {% if user and user.active_event_code == event.code %}
-                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">Joined</span>
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">Joined</span>
                             {% endif %}
                         </div>
                         <h3 class="text-base font-semibold text-text-primary">{{ event.title }}</h3>
                     </div>
                     <div class="text-right flex-shrink-0">
                         <span class="text-xl font-semibold font-mono tabular-nums text-primary">{{ pct }}%</span>
-                        <span class="text-[10px] text-text-muted block">Achieved</span>
+                        <span class="text-[11px] text-text-muted block">Achieved</span>
                     </div>
                 </div>
 
                 <!-- Progress Bar -->
                 <div class="space-y-1.5">
                     <div class="w-full bg-surface-container rounded-full h-3 overflow-hidden border border-border-subtle">
-                        <div class="bg-gradient-to-r from-primary to-teal-500 h-full rounded-full transition-all duration-700" style="width: {{ pct_clamped }}%;"></div>
+                        <div class="bg-primary h-full rounded-full transition-all duration-700" style="width: {{ pct_clamped }}%;"></div>
                     </div>
-                    <div class="flex justify-between items-center text-xs font-mono text-text-muted">
+                    <div class="flex justify-between items-center text-xs font-mono text-text-muted tabular-nums">
                         <span>{{ "%.0f"|format(event.current_co2_grams) }}g CO₂ logged</span>
                         <span>Target: {{ "%.0f"|format(event.target_co2_grams) }}g</span>
                     </div>
@@ -111,7 +111,7 @@
                 <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-xs">
                     <div class="flex items-center gap-2 text-text-muted">
                         <span class="material-symbols-outlined text-[16px] text-text-muted">group</span>
-                        <span class="font-bold text-text-primary">{{ event.participants_count }}</span>
+                        <span class="font-bold text-text-primary tabular-nums">{{ event.participants_count }}</span>
                         <span>citizens active</span>
                     </div>
                     {% if user and user.active_event_code == event.code %}
@@ -130,31 +130,30 @@
             {% endfor %}
         </div>
     </div>
-    {% endif %}
 
     <!-- City Pulse Waste Telemetry Strip -->
-    {% if city_pulse %}
-    <div class="taste-card p-6 sm:p-8 bg-gradient-to-r from-surface via-surface to-primary-light/10 border border-primary/20">
+    <div id="city-pulse-section" class="{% if not city_pulse %}hidden {% endif %}taste-card p-6 sm:p-8 bg-white border border-border-subtle">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
             <div>
                 <div class="flex items-center gap-2">
-                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
                     <h2 class="text-xl sm:text-2xl font-semibold text-text-primary tracking-tight">
                         City Pulse Waste Telemetry
                     </h2>
                 </div>
                 <p class="text-xs sm:text-sm text-text-muted mt-0.5">Real-time aggregate sorting telemetry and contamination prevention across the municipal network.</p>
             </div>
-            <span class="text-xs font-mono font-bold text-primary bg-primary-light/40 border border-primary/30 px-3 py-1 rounded-full self-start sm:self-auto flex items-center gap-1.5">
+            <span class="text-xs font-mono font-bold text-primary bg-primary-light border border-primary/20 px-3 py-1 rounded-full self-start sm:self-auto flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-[14px]">sensors</span> Live Grid Sync
             </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div id="city-pulse-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {% if city_pulse %}
             <div class="p-4 rounded-2xl bg-surface border border-border-subtle shadow-sm flex flex-col justify-between">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-medium text-text-muted">Total Diverted</span>
-                    <span class="material-symbols-outlined text-teal-600 text-[20px]">scale</span>
+                    <span class="material-symbols-outlined text-teal-700 text-[20px]">scale</span>
                 </div>
                 <div class="mt-2.5">
                     <span class="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-text-primary">{{ city_pulse.total_weight_kg }}</span>
@@ -177,7 +176,7 @@
             <div class="p-4 rounded-xl bg-surface border border-border-subtle shadow-sm flex flex-col justify-between">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-medium text-text-muted">Verified Audits</span>
-                    <span class="material-symbols-outlined text-solar text-[20px]">fact_check</span>
+                    <span class="material-symbols-outlined text-amber-700 text-[20px]">fact_check</span>
                 </div>
                 <div class="mt-2.5">
                     <span class="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-text-primary">{{ city_pulse.total_audits }}</span>
@@ -188,47 +187,47 @@
 
             <div class="p-4 rounded-2xl bg-surface border border-border-subtle shadow-sm flex flex-col justify-between">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-medium text-amber-700">Contaminant Watch</span>
-                    <span class="material-symbols-outlined text-amber-500 text-[20px]">warning</span>
+                    <span class="text-xs font-medium text-amber-800">Contaminant Watch</span>
+                    <span class="material-symbols-outlined text-amber-700 text-[20px]">warning</span>
                 </div>
                 <div class="mt-2">
                     <p class="text-xs font-bold text-text-primary line-clamp-2 leading-snug">{{ city_pulse.top_wishcycled }}</p>
                 </div>
-                <p class="text-[11px] text-amber-600 font-medium mt-1">Top wishcycled packaging</p>
+                <p class="text-[11px] text-amber-800 font-medium mt-1">Top wishcycled packaging</p>
             </div>
+            {% endif %}
         </div>
     </div>
-    {% endif %}
 
     <!-- Community & Campus Hubs Rankings Strip -->
     <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
                 <h2 class="text-xl sm:text-2xl font-semibold text-text-primary flex items-center gap-2">
-                    <span class="material-symbols-outlined text-teal-600 text-[24px]">corporate_fare</span>
+                    <span class="material-symbols-outlined text-teal-700 text-[24px]">corporate_fare</span>
                     Campus &amp; Neighborhood Hub Rankings
                 </h2>
                 <p class="text-xs sm:text-sm text-text-muted mt-0.5">Collective municipal impact aggregated across local campus, business park, and community teams.</p>
             </div>
-            <span class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full self-start sm:self-auto">
+            <span id="hub-active-badge" class="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full self-start sm:self-auto">
                 {{ hub_leaderboard|length }} Active Hubs
             </span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+        <div id="hub-leaderboard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
             {% for hub in hub_leaderboard %}
-            <a href="{{ url_for('leaderboard', hub=hub.name) }}" class="taste-card p-4 transition hover:border-primary block group {% if selected_hub == hub.name %}border-2 border-primary bg-primary-light/20 shadow-sm{% endif %}">
+            <a href="{{ url_for('leaderboard', hub=hub.name) }}" data-hub="{{ hub.name }}" class="hub-card-link taste-card p-4 transition hover:border-primary block group {% if selected_hub == hub.name %}border-2 border-primary bg-primary-light/20 shadow-sm{% endif %}">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-mono font-bold {% if loop.index == 1 %}text-solar-dark bg-solar-light px-2 py-0.5 rounded-full{% else %}text-text-muted{% endif %}">
+                    <span class="text-[11px] font-mono font-bold {% if loop.index == 1 %}text-amber-800 bg-solar-light px-2 py-0.5 rounded-full{% else %}text-text-muted{% endif %}">
                         #{{ loop.index }} Hub
                     </span>
-                    <span class="text-[10px] font-semibold text-text-muted flex items-center gap-1">
+                    <span class="text-[11px] font-semibold text-text-muted flex items-center gap-1">
                         <span class="material-symbols-outlined text-[13px]">group</span>
                         {{ hub.member_count }}
                     </span>
                 </div>
                 <h3 class="text-sm font-bold text-text-primary mt-2 group-hover:text-primary transition truncate">{{ hub.name }}</h3>
-                <div class="mt-3 pt-2.5 border-t border-border-subtle flex items-center justify-between text-xs font-mono">
+                <div class="mt-3 pt-2.5 border-t border-border-subtle flex items-center justify-between text-xs font-mono tabular-nums">
                     <span class="font-bold text-primary">{{ hub.total_points }} pts</span>
                     <span class="text-text-muted text-[11px]">{{ "%.0f"|format(hub.total_co2) }}g</span>
                 </div>
@@ -238,29 +237,28 @@
     </div>
 
     <!-- Hub Filter Pills for Citizen Rankings -->
-    <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-2">
+    <div id="hub-filter-pills" class="flex items-center gap-2 overflow-x-auto pb-1 pt-2">
         <span class="text-xs font-medium text-text-muted flex-shrink-0">Filter:</span>
-        <a href="{{ url_for('leaderboard', hub='all') }}" class="px-3.5 py-1.5 rounded-full text-xs transition flex-shrink-0 {% if selected_hub == 'all' %}bg-primary text-white font-bold shadow-sm{% else %}bg-surface text-text-secondary border border-border-subtle hover:border-primary{% endif %}">
+        <a href="{{ url_for('leaderboard', hub='all') }}" data-hub="all" class="hub-filter-link px-3.5 py-1.5 rounded-full text-xs transition flex-shrink-0 {% if selected_hub == 'all' %}bg-primary text-white font-bold shadow-sm{% else %}bg-surface text-text-secondary border border-border-subtle hover:border-primary{% endif %}">
             All Citizens
         </a>
         {% for hub in community_hubs %}
-        <a href="{{ url_for('leaderboard', hub=hub) }}" class="px-3.5 py-1.5 rounded-full text-xs transition flex-shrink-0 {% if selected_hub == hub %}bg-primary text-white font-bold shadow-sm{% else %}bg-surface text-text-secondary border border-border-subtle hover:border-primary{% endif %}">
+        <a href="{{ url_for('leaderboard', hub=hub) }}" data-hub="{{ hub }}" class="hub-filter-link px-3.5 py-1.5 rounded-full text-xs transition flex-shrink-0 {% if selected_hub == hub %}bg-primary text-white font-bold shadow-sm{% else %}bg-surface text-text-secondary border border-border-subtle hover:border-primary{% endif %}">
             {{ hub }}
         </a>
         {% endfor %}
     </div>
 
-    <!-- Top 3 Podium Cards -->
-    {% if top_users|length >= 3 %}
-    <div id="top3-podium" class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
-
+    <!-- Top 3 Podium Cards (always in DOM for dynamic Netlify hydration) -->
+    <div id="top3-podium" class="{% if top_users|length < 3 %}hidden {% endif %}grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+        {% if top_users|length >= 3 %}
         <!-- 2nd Place -->
         <div id="podium-rank-2" class="taste-card p-6 flex flex-col items-center text-center order-2 md:order-1 md:mt-8">
             <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center font-mono font-bold text-lg text-slate-700 mb-3 border border-slate-200">2</div>
-            <div class="text-[11px] font-semibold text-slate-500 mb-1">Rank #2</div>
+            <div class="text-[11px] font-semibold text-slate-600 mb-1">Rank #2</div>
             <h3 class="text-lg font-semibold text-text-primary">{{ top_users[1].username }}</h3>
             <span class="text-xs text-text-muted mt-0.5">{{ top_users[1].level_info.title }}</span>
-            <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs">
+            <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs tabular-nums">
                 <div class="flex justify-between"><span class="text-text-muted">Eco-Points</span><span class="font-semibold font-mono text-text-primary">{{ top_users[1].points }}</span></div>
                 <div class="flex justify-between"><span class="text-text-muted">Items Sorted</span><span class="font-mono text-text-primary">{{ top_users[1].total_recycled }}</span></div>
             </div>
@@ -274,7 +272,7 @@
                 <h3 class="text-xl font-bold text-text-primary">{{ top_users[0].username }}</h3>
                 <span class="text-xs text-primary font-medium">{{ top_users[0].level_info.title }}</span>
             </div>
-            <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs relative z-10">
+            <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs relative z-10 tabular-nums">
                 <div class="flex justify-between"><span class="text-text-muted">Eco-Points</span><span class="font-semibold font-mono text-primary text-sm">{{ top_users[0].points }}</span></div>
                 <div class="flex justify-between"><span class="text-text-muted">CO₂ Diverted</span><span class="font-mono font-semibold text-primary">{{ "%.1f"|format(top_users[0].total_co2_saved) }}g</span></div>
             </div>
@@ -286,23 +284,22 @@
             <div class="text-[11px] font-semibold text-amber-800 mb-1">Rank #3</div>
             <h3 class="text-lg font-semibold text-text-primary">{{ top_users[2].username }}</h3>
             <span class="text-xs text-text-muted mt-0.5">{{ top_users[2].level_info.title }}</span>
-            <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs">
+            <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs tabular-nums">
                 <div class="flex justify-between"><span class="text-text-muted">Eco-Points</span><span class="font-semibold font-mono text-text-primary">{{ top_users[2].points }}</span></div>
                 <div class="flex justify-between"><span class="text-text-muted">Items Sorted</span><span class="font-mono text-text-primary">{{ top_users[2].total_recycled }}</span></div>
             </div>
         </div>
-
+        {% endif %}
     </div>
-    {% endif %}
 
     <!-- Full Rankings Table -->
-    <div class="taste-card overflow-hidden">
+    <div class="taste-card overflow-hidden bg-white">
         <div class="px-6 py-5 border-b border-border-subtle flex justify-between items-center">
             <h2 class="text-sm font-bold text-text-primary flex items-center gap-2">
                 <span class="material-symbols-outlined text-primary text-[20px]">military_tech</span>
                 All Verified Citizens
             </h2>
-            <span class="text-xs text-text-muted bg-surface border border-border-subtle px-3 py-1 rounded-full font-medium">{{ top_users|length }} active sorters</span>
+            <span id="active-sorters-badge" class="text-xs text-text-muted bg-surface border border-border-subtle px-3 py-1 rounded-full font-medium tabular-nums">{{ top_users|length }} active sorters</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left">
@@ -318,14 +315,14 @@
                         <th class="py-3 px-5 text-right">Points</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-border-subtle text-sm">
+                <tbody id="citizen-rankings-tbody" class="divide-y divide-border-subtle text-sm">
                     {% for u in top_users %}
-                    <tr class="transition hover:bg-surface reveal-on-scroll {% if user and u.id == user.id %}bg-primary-light/40 font-semibold{% endif %}" style="transition-delay: {{ (loop.index0 % 8) * 45 }}ms;">
+                    <tr class="transition hover:bg-surface {% if user and u.id == user.id %}bg-primary-light/40 font-semibold{% endif %}">
                         <td class="py-3.5 px-5 font-mono">
                             {% if loop.index == 1 %}
-                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-solar text-white text-xs font-bold shadow-sm">1</span>
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-solar text-slate-900 text-xs font-bold shadow-sm">1</span>
                             {% elif loop.index == 2 %}
-                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-300 text-slate-800 text-xs font-bold">2</span>
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-300 text-slate-900 text-xs font-bold">2</span>
                             {% elif loop.index == 3 %}
                             <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">3</span>
                             {% else %}
@@ -338,7 +335,7 @@
                                 <span class="font-semibold text-text-primary">
                                     {{ u.username }}
                                     {% if user and u.id == user.id %}
-                                    <span class="text-[10px] text-primary bg-primary-light px-2 py-0.5 rounded-full ml-1 font-bold">You</span>
+                                    <span class="text-[11px] text-primary bg-primary-light px-2 py-0.5 rounded-full ml-1 font-bold">You</span>
                                     {% endif %}
                                 </span>
                             </div>
@@ -353,16 +350,16 @@
                         </td>
                         <td class="py-3.5 px-5 text-center">
                             {% if u.current_streak > 0 %}
-                            <span class="inline-flex items-center gap-0.5 text-solar-dark font-bold font-mono text-xs">
-                                <span class="material-symbols-outlined text-[14px] text-solar">local_fire_department</span>
+                            <span class="inline-flex items-center gap-0.5 text-solar-dark font-bold font-mono text-xs tabular-nums">
+                                <span class="material-symbols-outlined text-[14px] text-amber-700">local_fire_department</span>
                                 {{ u.current_streak }}d
                             </span>
                             {% else %}
                             <span class="text-text-muted">—</span>
                             {% endif %}
                         </td>
-                        <td class="py-3.5 px-5 text-right font-mono text-text-primary text-xs">{{ u.total_recycled }}</td>
-                        <td class="py-3.5 px-5 text-right font-mono font-semibold text-primary text-xs">{{ "%.1f"|format(u.total_co2_saved) }}g</td>
+                        <td class="py-3.5 px-5 text-right font-mono text-text-primary text-xs tabular-nums">{{ u.total_recycled }}</td>
+                        <td class="py-3.5 px-5 text-right font-mono font-semibold text-primary text-xs tabular-nums">{{ "%.1f"|format(u.total_co2_saved) }}g</td>
                         <td class="py-3.5 px-5 text-right font-mono font-semibold text-primary tabular-nums">{{ u.points }}</td>
                     </tr>
                     {% endfor %}
@@ -379,8 +376,7 @@
     </div>
 
     <!-- Brand Circularity & Extended Producer Responsibility (EPR) Index -->
-    {% if brand_rankings %}
-    <div class="taste-card overflow-hidden">
+    <div id="brand-rankings-section" class="{% if not brand_rankings %}hidden {% endif %}taste-card overflow-hidden bg-white">
         <div class="px-6 py-5 border-b border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
                 <h2 class="text-lg sm:text-xl font-semibold text-text-primary flex items-center gap-2">
@@ -389,7 +385,7 @@
                 </h2>
                 <p class="text-xs sm:text-sm text-text-muted mt-0.5">Auditing consumer brands against Extended Producer Responsibility (EPR) recyclability standards.</p>
             </div>
-            <span class="text-xs font-bold text-primary bg-primary-light/40 border border-primary/20 px-3.5 py-1 rounded-full self-start sm:self-auto flex items-center gap-1.5">
+            <span class="text-xs font-bold text-primary bg-primary-light border border-primary/20 px-3.5 py-1 rounded-full self-start sm:self-auto flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-[14px]">shield</span> EPR Transparency
             </span>
         </div>
@@ -406,10 +402,10 @@
                         <th class="py-3 px-5 text-right">EPR Status</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-border-subtle text-sm">
+                <tbody id="brand-rankings-tbody" class="divide-y divide-border-subtle text-sm">
                     {% for brand in brand_rankings %}
-                    <tr class="transition hover:bg-surface reveal-on-scroll" style="transition-delay: {{ (loop.index0 % 6) * 50 }}ms;">
-                        <td class="py-4 px-5 font-mono text-xs font-bold text-text-muted">
+                    <tr class="transition hover:bg-surface">
+                        <td class="py-4 px-5 font-mono text-xs font-bold text-text-muted tabular-nums">
                             #{{ loop.index }}
                         </td>
                         <td class="py-4 px-5">
@@ -421,7 +417,7 @@
                                     <div class="font-bold text-text-primary text-sm flex items-center gap-2">
                                         {{ brand.name }}
                                         {% if brand.is_circular_leader %}
-                                        <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-full inline-flex items-center gap-0.5">
+                                        <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-full inline-flex items-center gap-0.5">
                                             <span class="material-symbols-outlined text-[11px]">eco</span> Leader
                                         </span>
                                         {% endif %}
@@ -441,18 +437,18 @@
                         </td>
                         <td class="py-4 px-5 w-64">
                             <div class="space-y-1">
-                                <div class="flex justify-between text-xs">
-                                    <span class="font-mono font-bold {% if brand.clean_stream_rate >= 75 %}text-emerald-700{% elif brand.clean_stream_rate >= 50 %}text-amber-700{% else %}text-red-600{% endif %}">
+                                <div class="flex justify-between text-xs tabular-nums">
+                                    <span class="font-mono font-bold {% if brand.clean_stream_rate >= 75 %}text-emerald-700{% elif brand.clean_stream_rate >= 50 %}text-amber-800{% else %}text-red-700{% endif %}">
                                         {{ brand.clean_stream_rate }}%
                                     </span>
                                     <span class="text-text-muted text-[11px]">Recycled / Composted</span>
                                 </div>
                                 <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-border-subtle">
-                                    <div class="h-2 rounded-full transition-all duration-500 {% if brand.clean_stream_rate >= 75 %}bg-emerald-500{% elif brand.clean_stream_rate >= 50 %}bg-amber-500{% else %}bg-red-500{% endif %}" style="width: {{ brand.clean_stream_rate }}%"></div>
+                                    <div class="h-2 rounded-full transition-all duration-500 {% if brand.clean_stream_rate >= 75 %}bg-emerald-600{% elif brand.clean_stream_rate >= 50 %}bg-amber-600{% else %}bg-red-600{% endif %}" style="width: {{ brand.clean_stream_rate }}%"></div>
                                 </div>
                             </div>
                         </td>
-                        <td class="py-4 px-5 text-right font-mono text-xs font-bold text-text-primary">
+                        <td class="py-4 px-5 text-right font-mono text-xs font-bold text-text-primary tabular-nums">
                             {{ brand.total_audited }}
                         </td>
                         <td class="py-4 px-5 text-right">
@@ -461,11 +457,11 @@
                                 <span class="material-symbols-outlined text-[14px]">check_circle</span> Compliant
                             </span>
                             {% elif brand.clean_stream_rate >= 50 %}
-                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800">
                                 <span class="material-symbols-outlined text-[14px]">pending</span> Mixed
                             </span>
                             {% else %}
-                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-600">
+                            <span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-700">
                                 <span class="material-symbols-outlined text-[14px]">warning</span> Action Required
                             </span>
                             {% endif %}
@@ -476,7 +472,6 @@
             </table>
         </div>
     </div>
-    {% endif %}
 
     <!-- CTA Strip -->
     <div class="bg-primary rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
@@ -494,59 +489,546 @@
 
 {% block scripts %}
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    let netlifyLeaderboardActive = false;
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function showLeaderboardStatus(message, tone = 'info', showLoginLink = false) {
+        const banner = document.getElementById('leaderboard-status-banner');
+        const textEl = document.getElementById('leaderboard-status-text');
+        const linkEl = document.getElementById('leaderboard-status-link');
+        if (!banner || !textEl) return;
+
+        banner.className = 'p-4 rounded-2xl border text-xs sm:text-sm font-medium flex items-center justify-between gap-3 ';
+        if (tone === 'error') {
+            banner.className += 'bg-rose-50 border-rose-200 text-rose-800';
+        } else if (tone === 'success') {
+            banner.className += 'bg-emerald-50 border-emerald-200 text-emerald-800';
+        } else {
+            banner.className += 'bg-primary-light border-primary/20 text-text-primary';
+        }
+        textEl.textContent = message;
+        if (linkEl) {
+            if (showLoginLink) linkEl.classList.remove('hidden');
+            else linkEl.classList.add('hidden');
+        }
+    }
+
+    function animatePodium() {
         const podium = document.getElementById('top3-podium');
         const p1 = document.getElementById('podium-rank-1');
         const p2 = document.getElementById('podium-rank-2');
         const p3 = document.getElementById('podium-rank-3');
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (podium && p1 && p2 && p3) {
-            if (prefersReducedMotion) {
-                p1.classList.add('opacity-100');
-                p2.classList.add('opacity-100');
-                p3.classList.add('opacity-100');
-            } else if ('IntersectionObserver' in window) {
-                const podiumObserver = new IntersectionObserver((entries, obs) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            p3.classList.add('spring-rise-3');
-                            p2.classList.add('spring-rise-2');
-                            p1.classList.add('spring-rise-1');
-                            obs.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.15 });
-                podiumObserver.observe(podium);
+        if (!podium || podium.classList.contains('hidden') || !p1 || !p2 || !p3) return;
+        if (prefersReducedMotion) {
+            p1.classList.add('opacity-100');
+            p2.classList.add('opacity-100');
+            p3.classList.add('opacity-100');
+        } else if ('IntersectionObserver' in window) {
+            const podiumObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        p3.classList.add('spring-rise-3');
+                        p2.classList.add('spring-rise-2');
+                        p1.classList.add('spring-rise-1');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            podiumObserver.observe(podium);
+        } else {
+            p3.classList.add('spring-rise-3');
+            p2.classList.add('spring-rise-2');
+            p1.classList.add('spring-rise-1');
+        }
+    }
+
+    function renderLeaderboardData(data) {
+        const currentUser = data.user || null;
+        const selectedHub = data.selected_hub || 'all';
+        const hubs = Array.isArray(data.community_hubs) ? data.community_hubs : [];
+        const hubLeaderboard = Array.isArray(data.hub_leaderboard) ? data.hub_leaderboard : [];
+        const topUsers = Array.isArray(data.top_users) ? data.top_users : [];
+        const brandRankings = Array.isArray(data.brand_rankings) ? data.brand_rankings : [];
+        const cityPulse = data.city_pulse || null;
+        const activeCampaigns = Array.isArray(data.active_campaigns) ? data.active_campaigns : [];
+
+        // 1. User Badge Slot
+        const userSlot = document.getElementById('leaderboard-user-slot');
+        if (userSlot) {
+            if (currentUser && currentUser.username) {
+                const initial = escapeHtml((currentUser.username[0] || 'C').toUpperCase());
+                const levelTitle = escapeHtml(currentUser.level_info?.title || 'Seedling');
+                const hubName = escapeHtml(currentUser.community_hub || 'Downtown Metro');
+                userSlot.innerHTML = `
+                    <div class="flex items-center gap-3 taste-card px-5 py-4">
+                        <div class="w-10 h-10 rounded-2xl bg-primary text-white text-base font-bold flex items-center justify-center shadow-sm">
+                            ${initial}
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-text-primary">${escapeHtml(currentUser.username)} <span class="text-xs font-normal text-text-muted">(You)</span></div>
+                            <div class="text-xs text-text-secondary">${Number(currentUser.points || 0)} pts · ${levelTitle} · <span class="text-teal-700 font-semibold">${hubName}</span></div>
+                        </div>
+                    </div>
+                `;
             } else {
-                p3.classList.add('spring-rise-3');
-                p2.classList.add('spring-rise-2');
-                p1.classList.add('spring-rise-1');
+                userSlot.innerHTML = '';
             }
         }
+
+        // 2. Campaigns Grid
+        const campaignsSection = document.getElementById('campaigns-section');
+        const campaignsGrid = document.getElementById('campaigns-grid');
+        if (campaignsGrid) {
+            if (activeCampaigns.length > 0 && campaignsSection) {
+                campaignsSection.classList.remove('hidden');
+            }
+            campaignsGrid.innerHTML = activeCampaigns.map((event) => {
+                const target = Number(event.target_co2_grams || 0);
+                const current = Number(event.current_co2_grams || 0);
+                const pct = target > 0 ? Math.round((current / target) * 100) : 0;
+                const pctClamped = Math.min(100, Math.max(0, pct));
+                const isJoined = Boolean(currentUser && currentUser.active_event_code === event.code);
+                const safeCode = escapeHtml(event.code);
+
+                return `
+                    <div class="taste-card p-6 space-y-4 bg-white border ${isJoined ? 'border-primary' : 'border-border-subtle'}">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-primary-light text-primary border border-primary/20">${safeCode}</span>
+                                    ${isJoined ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">Joined</span>' : ''}
+                                </div>
+                                <h3 class="text-base font-semibold text-text-primary">${escapeHtml(event.title)}</h3>
+                            </div>
+                            <div class="text-right flex-shrink-0">
+                                <span class="text-xl font-semibold font-mono tabular-nums text-primary">${pct}%</span>
+                                <span class="text-[11px] text-text-muted block">Achieved</span>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="w-full bg-surface-container rounded-full h-3 overflow-hidden border border-border-subtle">
+                                <div class="bg-primary h-full rounded-full transition-all duration-700" style="width: ${pctClamped}%;"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-xs font-mono text-text-muted tabular-nums">
+                                <span>${Math.round(current)}g CO₂ logged</span>
+                                <span>Target: ${Math.round(target)}g</span>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-2 text-text-muted">
+                                <span class="material-symbols-outlined text-[16px] text-text-muted">group</span>
+                                <span class="font-bold text-text-primary tabular-nums">${Number(event.participants_count || 0)}</span>
+                                <span>citizens active</span>
+                            </div>
+                            ${isJoined ? `
+                                <span class="font-bold text-emerald-700 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[16px]">verified</span>
+                                    <span>Contributing Live</span>
+                                </span>
+                            ` : `
+                                <button type="button" data-join-code="${safeCode}" onclick="joinEventCampaign('${safeCode}', this)" class="btn-primary py-1.5 px-4 text-xs font-bold shadow-sm flex items-center gap-1.5">
+                                    <span class="material-symbols-outlined text-[15px]">how_to_reg</span>
+                                    <span>Join Campaign</span>
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 3. City Pulse Telemetry
+        const pulseSection = document.getElementById('city-pulse-section');
+        const pulseGrid = document.getElementById('city-pulse-grid');
+        if (pulseGrid && cityPulse) {
+            if (pulseSection) pulseSection.classList.remove('hidden');
+            pulseGrid.innerHTML = `
+                <div class="p-4 rounded-2xl bg-surface border border-border-subtle shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-medium text-text-muted">Total Diverted</span>
+                        <span class="material-symbols-outlined text-teal-700 text-[20px]">scale</span>
+                    </div>
+                    <div class="mt-2.5">
+                        <span class="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-text-primary">${escapeHtml(cityPulse.total_weight_kg)}</span>
+                        <span class="text-xs font-normal text-text-muted">kg</span>
+                    </div>
+                    <p class="text-xs text-text-muted mt-1">Material diverted from landfill</p>
+                </div>
+                <div class="p-4 rounded-xl bg-surface border border-border-subtle shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-medium text-text-muted">Clean Accuracy</span>
+                        <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+                    </div>
+                    <div class="mt-2.5">
+                        <span class="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-primary">${escapeHtml(cityPulse.clean_stream_ratio)}%</span>
+                    </div>
+                    <p class="text-xs text-text-muted mt-1">Proper stream compliance rate</p>
+                </div>
+                <div class="p-4 rounded-xl bg-surface border border-border-subtle shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-medium text-text-muted">Verified Audits</span>
+                        <span class="material-symbols-outlined text-amber-700 text-[20px]">fact_check</span>
+                    </div>
+                    <div class="mt-2.5">
+                        <span class="text-2xl sm:text-3xl font-semibold font-mono tabular-nums text-text-primary">${escapeHtml(cityPulse.total_audits)}</span>
+                        <span class="text-xs font-normal text-text-muted">items</span>
+                    </div>
+                    <p class="text-xs text-text-muted mt-1">SHA-256 cryptographic ledgers</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-surface border border-border-subtle shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-medium text-amber-800">Contaminant Watch</span>
+                        <span class="material-symbols-outlined text-amber-700 text-[20px]">warning</span>
+                    </div>
+                    <div class="mt-2">
+                        <p class="text-xs font-bold text-text-primary line-clamp-2 leading-snug">${escapeHtml(cityPulse.top_wishcycled)}</p>
+                    </div>
+                    <p class="text-[11px] text-amber-800 font-medium mt-1">Top wishcycled packaging</p>
+                </div>
+            `;
+        }
+
+        // 4. Hub Leaderboard Cards
+        const hubBadge = document.getElementById('hub-active-badge');
+        if (hubBadge) hubBadge.textContent = `${hubLeaderboard.length} Active Hubs`;
+
+        const hubGrid = document.getElementById('hub-leaderboard-grid');
+        if (hubGrid) {
+            hubGrid.innerHTML = hubLeaderboard.map((hub, idx) => {
+                const isSelected = selectedHub === hub.name;
+                const safeHub = escapeHtml(hub.name);
+                const href = `/leaderboard?hub=${encodeURIComponent(hub.name)}`;
+                return `
+                    <a href="${href}" data-hub="${safeHub}" class="hub-card-link taste-card p-4 transition hover:border-primary block group ${isSelected ? 'border-2 border-primary bg-primary-light/20 shadow-sm' : ''}">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-mono font-bold ${idx === 0 ? 'text-amber-800 bg-solar-light px-2 py-0.5 rounded-full' : 'text-text-muted'}">
+                                #${idx + 1} Hub
+                            </span>
+                            <span class="text-[11px] font-semibold text-text-muted flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[13px]">group</span>
+                                ${Number(hub.member_count || 0)}
+                            </span>
+                        </div>
+                        <h3 class="text-sm font-bold text-text-primary mt-2 group-hover:text-primary transition truncate">${safeHub}</h3>
+                        <div class="mt-3 pt-2.5 border-t border-border-subtle flex items-center justify-between text-xs font-mono tabular-nums">
+                            <span class="font-bold text-primary">${Number(hub.total_points || 0)} pts</span>
+                            <span class="text-text-muted text-[11px]">${Math.round(Number(hub.total_co2 || 0))}g</span>
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // 5. Hub Filter Pills
+        const filterPills = document.getElementById('hub-filter-pills');
+        if (filterPills) {
+            const allClass = selectedHub === 'all'
+                ? 'bg-primary text-white font-bold shadow-sm'
+                : 'bg-surface text-text-secondary border border-border-subtle hover:border-primary';
+            let pillsHtml = `
+                <span class="text-xs font-medium text-text-muted flex-shrink-0">Filter:</span>
+                <a href="/leaderboard?hub=all" data-hub="all" class="hub-filter-link px-3.5 py-1.5 rounded-full text-xs transition flex-shrink-0 ${allClass}">
+                    All Citizens
+                </a>
+            `;
+            pillsHtml += hubs.map((hub) => {
+                const isSelected = selectedHub === hub;
+                const cls = isSelected
+                    ? 'bg-primary text-white font-bold shadow-sm'
+                    : 'bg-surface text-text-secondary border border-border-subtle hover:border-primary';
+                const safeHub = escapeHtml(hub);
+                return `
+                    <a href="/leaderboard?hub=${encodeURIComponent(hub)}" data-hub="${safeHub}" class="hub-filter-link px-3.5 py-1.5 rounded-full text-xs transition flex-shrink-0 ${cls}">
+                        ${safeHub}
+                    </a>
+                `;
+            }).join('');
+            filterPills.innerHTML = pillsHtml;
+        }
+
+        // 6. Top 3 Podium
+        const podium = document.getElementById('top3-podium');
+        if (podium) {
+            if (topUsers.length >= 3) {
+                podium.classList.remove('hidden');
+                const u1 = topUsers[0];
+                const u2 = topUsers[1];
+                const u3 = topUsers[2];
+                podium.innerHTML = `
+                    <div id="podium-rank-2" class="taste-card p-6 flex flex-col items-center text-center order-2 md:order-1 md:mt-8">
+                        <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center font-mono font-bold text-lg text-slate-700 mb-3 border border-slate-200">2</div>
+                        <div class="text-[11px] font-semibold text-slate-600 mb-1">Rank #2</div>
+                        <h3 class="text-lg font-semibold text-text-primary">${escapeHtml(u2.username)}</h3>
+                        <span class="text-xs text-text-muted mt-0.5">${escapeHtml(u2.level_info?.title || 'Seedling')}</span>
+                        <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs tabular-nums">
+                            <div class="flex justify-between"><span class="text-text-muted">Eco-Points</span><span class="font-semibold font-mono text-text-primary">${Number(u2.points || 0)}</span></div>
+                            <div class="flex justify-between"><span class="text-text-muted">Items Sorted</span><span class="font-mono text-text-primary">${Number(u2.total_recycled || 0)}</span></div>
+                        </div>
+                    </div>
+                    <div id="podium-rank-1" class="taste-card border-2 border-primary/30 p-6 flex flex-col items-center text-center order-1 md:order-2 relative overflow-hidden shadow-sm">
+                        <div class="w-14 h-14 rounded-xl bg-primary-light flex items-center justify-center font-mono font-bold text-xl text-primary mb-3 border border-primary/20 shadow-sm relative z-10">1</div>
+                        <div class="relative z-10 space-y-1">
+                            <span class="text-[11px] font-semibold text-primary bg-primary-light px-2.5 py-0.5 rounded-md inline-block border border-primary/20">Top Contributor</span>
+                            <h3 class="text-xl font-bold text-text-primary">${escapeHtml(u1.username)}</h3>
+                            <span class="text-xs text-primary font-medium">${escapeHtml(u1.level_info?.title || 'Seedling')}</span>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs relative z-10 tabular-nums">
+                            <div class="flex justify-between"><span class="text-text-muted">Eco-Points</span><span class="font-semibold font-mono text-primary text-sm">${Number(u1.points || 0)}</span></div>
+                            <div class="flex justify-between"><span class="text-text-muted">CO₂ Diverted</span><span class="font-mono font-semibold text-primary">${Number(u1.total_co2_saved || 0).toFixed(1)}g</span></div>
+                        </div>
+                    </div>
+                    <div id="podium-rank-3" class="taste-card p-6 flex flex-col items-center text-center order-3 md:mt-14">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 flex items-center justify-center font-mono font-bold text-lg text-amber-800 mb-3 border border-amber-200">3</div>
+                        <div class="text-[11px] font-semibold text-amber-800 mb-1">Rank #3</div>
+                        <h3 class="text-lg font-semibold text-text-primary">${escapeHtml(u3.username)}</h3>
+                        <span class="text-xs text-text-muted mt-0.5">${escapeHtml(u3.level_info?.title || 'Seedling')}</span>
+                        <div class="mt-4 pt-4 border-t border-border-subtle w-full space-y-2 text-xs tabular-nums">
+                            <div class="flex justify-between"><span class="text-text-muted">Eco-Points</span><span class="font-semibold font-mono text-text-primary">${Number(u3.points || 0)}</span></div>
+                            <div class="flex justify-between"><span class="text-text-muted">Items Sorted</span><span class="font-mono text-text-primary">${Number(u3.total_recycled || 0)}</span></div>
+                        </div>
+                    </div>
+                `;
+                animatePodium();
+            } else {
+                podium.classList.add('hidden');
+                podium.innerHTML = '';
+            }
+        }
+
+        // 7. Citizen Rankings Table
+        const activeSortersBadge = document.getElementById('active-sorters-badge');
+        if (activeSortersBadge) activeSortersBadge.textContent = `${topUsers.length} active sorters`;
+
+        const citizenTbody = document.getElementById('citizen-rankings-tbody');
+        if (citizenTbody) {
+            if (topUsers.length === 0) {
+                citizenTbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-16 text-center text-text-muted text-sm">
+                            No citizens registered yet. <a href="/login" class="text-primary hover:underline font-semibold">Be the first.</a>
+                        </td>
+                    </tr>
+                `;
+            } else {
+                citizenTbody.innerHTML = topUsers.map((u, idx) => {
+                    const rank = idx + 1;
+                    const isSelf = Boolean(currentUser && u.id === currentUser.id);
+                    const initial = escapeHtml((u.username?.[0] || 'C').toUpperCase());
+                    let rankBadge = `<span class="text-text-muted text-xs">#${rank}</span>`;
+                    if (rank === 1) rankBadge = '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-solar text-slate-900 text-xs font-bold shadow-sm">1</span>';
+                    else if (rank === 2) rankBadge = '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-300 text-slate-900 text-xs font-bold">2</span>';
+                    else if (rank === 3) rankBadge = '<span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">3</span>';
+
+                    const streakHtml = Number(u.current_streak || 0) > 0
+                        ? `<span class="inline-flex items-center gap-0.5 text-solar-dark font-bold font-mono text-xs tabular-nums"><span class="material-symbols-outlined text-[14px] text-amber-700">local_fire_department</span>${Number(u.current_streak)}d</span>`
+                        : '<span class="text-text-muted">—</span>';
+
+                    return `
+                        <tr class="transition hover:bg-surface ${isSelf ? 'bg-primary-light/40 font-semibold' : ''}">
+                            <td class="py-3.5 px-5 font-mono">${rankBadge}</td>
+                            <td class="py-3.5 px-5">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-7 h-7 rounded-lg bg-primary-light text-primary font-bold text-xs flex items-center justify-center">${initial}</span>
+                                    <span class="font-semibold text-text-primary">
+                                        ${escapeHtml(u.username)}
+                                        ${isSelf ? '<span class="text-[11px] text-primary bg-primary-light px-2 py-0.5 rounded-full ml-1 font-bold">You</span>' : ''}
+                                    </span>
+                                </div>
+                            </td>
+                            <td class="py-3.5 px-5">
+                                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-surface-container text-text-secondary border border-border-subtle whitespace-nowrap">
+                                    ${escapeHtml(u.community_hub || 'Global Network')}
+                                </span>
+                            </td>
+                            <td class="py-3.5 px-5">
+                                <span class="px-2.5 py-0.5 rounded-full bg-surface border border-border-subtle text-xs font-medium text-text-secondary">${escapeHtml(u.level_info?.title || 'Seedling')}</span>
+                            </td>
+                            <td class="py-3.5 px-5 text-center">${streakHtml}</td>
+                            <td class="py-3.5 px-5 text-right font-mono text-text-primary text-xs tabular-nums">${Number(u.total_recycled || 0)}</td>
+                            <td class="py-3.5 px-5 text-right font-mono font-semibold text-primary text-xs tabular-nums">${Number(u.total_co2_saved || 0).toFixed(1)}g</td>
+                            <td class="py-3.5 px-5 text-right font-mono font-semibold text-primary tabular-nums">${Number(u.points || 0)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        // 8. Brand Circularity & EPR Table
+        const brandSection = document.getElementById('brand-rankings-section');
+        const brandTbody = document.getElementById('brand-rankings-tbody');
+        if (brandTbody && brandRankings.length > 0) {
+            if (brandSection) brandSection.classList.remove('hidden');
+            brandTbody.innerHTML = brandRankings.map((brand, idx) => {
+                const rate = Number(brand.clean_stream_rate || 0);
+                let gradeBadgeCls = 'bg-red-100 text-red-800 border border-red-300';
+                if (brand.grade === 'A+' || brand.grade === 'A') gradeBadgeCls = 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+                else if (brand.grade === 'B') gradeBadgeCls = 'bg-blue-100 text-blue-800 border border-blue-300';
+                else if (brand.grade === 'C') gradeBadgeCls = 'bg-amber-100 text-amber-800 border border-amber-300';
+
+                const rateColorCls = rate >= 75 ? 'text-emerald-700' : (rate >= 50 ? 'text-amber-800' : 'text-red-700');
+                const barColorCls = rate >= 75 ? 'bg-emerald-600' : (rate >= 50 ? 'bg-amber-600' : 'bg-red-600');
+                let statusHtml = '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-red-700"><span class="material-symbols-outlined text-[14px]">warning</span> Action Required</span>';
+                if (rate >= 75) statusHtml = '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700"><span class="material-symbols-outlined text-[14px]">check_circle</span> Compliant</span>';
+                else if (rate >= 50) statusHtml = '<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800"><span class="material-symbols-outlined text-[14px]">pending</span> Mixed</span>';
+
+                return `
+                    <tr class="transition hover:bg-surface">
+                        <td class="py-4 px-5 font-mono text-xs font-bold text-text-muted tabular-nums">#${idx + 1}</td>
+                        <td class="py-4 px-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-xl bg-surface-container flex items-center justify-center text-primary font-bold border border-border-subtle">
+                                    <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                                </div>
+                                <div>
+                                    <div class="font-bold text-text-primary text-sm flex items-center gap-2">
+                                        ${escapeHtml(brand.name)}
+                                        ${brand.is_circular_leader ? '<span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded-full inline-flex items-center gap-0.5"><span class="material-symbols-outlined text-[11px]">eco</span> Leader</span>' : ''}
+                                    </div>
+                                    <div class="text-[11px] text-text-muted">Verified packaging audits</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-5 text-center">
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg font-bold text-sm ${gradeBadgeCls}">${escapeHtml(brand.grade)}</span>
+                        </td>
+                        <td class="py-4 px-5 w-64">
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs tabular-nums">
+                                    <span class="font-mono font-bold ${rateColorCls}">${rate}%</span>
+                                    <span class="text-text-muted text-[11px]">Recycled / Composted</span>
+                                </div>
+                                <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-border-subtle">
+                                    <div class="h-2 rounded-full transition-all duration-500 ${barColorCls}" style="width: ${Math.min(100, Math.max(0, rate))}%"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-4 px-5 text-right font-mono text-xs font-bold text-text-primary tabular-nums">${Number(brand.total_audited || 0)}</td>
+                        <td class="py-4 px-5 text-right">${statusHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    }
+
+    async function hydrateLeaderboard(hubOverride) {
+        const params = new URLSearchParams(window.location.search);
+        const hub = (hubOverride !== undefined && hubOverride !== null)
+            ? String(hubOverride)
+            : (params.get('hub') || 'all');
+
+        const token = localStorage.getItem('binsync_token') || '';
+        const headers = {};
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+
+        try {
+            const resp = await fetch(`/api/leaderboard?hub=${encodeURIComponent(hub)}`, { headers });
+            const ct = resp.headers.get('content-type') || '';
+            if (!resp.ok || !ct.includes('application/json')) {
+                return false;
+            }
+            const data = await resp.json();
+            if (!data || !data.ok) {
+                return false;
+            }
+
+            netlifyLeaderboardActive = true;
+            if (data.user) {
+                try {
+                    localStorage.setItem('binsync_user', JSON.stringify(data.user));
+                } catch (e) {}
+                if (window.renderGlobalAuthUI) {
+                    window.renderGlobalAuthUI(data.user);
+                }
+            }
+            renderLeaderboardData(data);
+            return true;
+        } catch (err) {
+            return false;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        animatePodium();
+        hydrateLeaderboard();
+
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('.hub-filter-link, .hub-card-link');
+            if (!link || !netlifyLeaderboardActive) return;
+            e.preventDefault();
+            const targetHub = link.dataset.hub || 'all';
+            const nextUrl = targetHub === 'all'
+                ? window.location.pathname
+                : `${window.location.pathname}?hub=${encodeURIComponent(targetHub)}`;
+            try {
+                window.history.replaceState({}, '', nextUrl);
+            } catch (err) {}
+            hydrateLeaderboard(targetHub);
+        });
     });
 
     async function joinEventCampaign(eventCode, btn) {
         if (!eventCode) return;
         if (btn) btn.disabled = true;
 
+        const token = localStorage.getItem('binsync_token') || '';
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = 'Bearer ' + token;
+
         try {
+            const payload = { event_code: eventCode };
+            if (token) payload.citizen_token = token;
+
             const resp = await fetch('/api/join_event', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ event_code: eventCode })
+                headers,
+                body: JSON.stringify(payload)
             });
-            const res = await resp.json();
-            if (res.status === 'success') {
+            const res = await resp.json().catch(() => ({}));
+
+            if (resp.status === 401) {
+                if (btn) btn.disabled = false;
+                const msg = res.error || 'Please sign in to join a community campaign.';
+                showLeaderboardStatus(msg, 'error', true);
+                alert(msg);
+                window.location.href = '/login';
+                return;
+            }
+
+            if (resp.ok && res.status === 'success') {
                 if (window.triggerFeedback) window.triggerFeedback('success');
-                alert(res.message || "Successfully joined event campaign!");
-                window.location.reload();
+                try {
+                    const stored = JSON.parse(localStorage.getItem('binsync_user') || 'null');
+                    if (stored) {
+                        stored.active_event_code = res.event_code || eventCode;
+                        localStorage.setItem('binsync_user', JSON.stringify(stored));
+                    }
+                } catch (e) {}
+                showLeaderboardStatus(res.message || 'Successfully joined event campaign!', 'success', false);
+                alert(res.message || 'Successfully joined event campaign!');
+                const hydrated = await hydrateLeaderboard();
+                if (!hydrated) {
+                    window.location.reload();
+                }
             } else {
-                alert(res.error || "Could not join campaign.");
+                const errMsg = res.error || 'Could not join campaign.';
+                showLeaderboardStatus(errMsg, 'error', false);
+                alert(errMsg);
                 if (btn) btn.disabled = false;
             }
         } catch (e) {
-            alert("Error: " + e.message);
+            showLeaderboardStatus('Error: ' + e.message, 'error', false);
+            alert('Error: ' + e.message);
             if (btn) btn.disabled = false;
         }
     }

@@ -291,10 +291,6 @@
         .stagger-3 { animation-delay: 240ms; }
         .stagger-4 { animation-delay: 320ms; }
 
-        .progress-shimmer {
-            transition: width 0.7s ease-out;
-        }
-
         .mobile-scan-fab {
             width: 3.5rem;
             height: 3.5rem;
@@ -335,6 +331,15 @@
         summary:focus-visible {
             outline: 2px solid #1D4ED8;
             outline-offset: 2px;
+        }
+        #cta-banner a:focus-visible,
+        footer a:focus-visible,
+        .bg-primary a:focus-visible,
+        .bg-primary button:focus-visible {
+            outline-color: #FFFFFF;
+        }
+        .group:hover .mobile-scan-fab {
+            background-color: #1E40AF !important;
         }
 
         /* ── Universal Scroll-Reveal Directions ── */
@@ -636,7 +641,7 @@
     </a>
     <!-- Primary Floating Scanner Action Button -->
     <a href="{{ url_for('classifier') }}" onclick="if(window.triggerFeedback) window.triggerFeedback('tap');" aria-label="Scan Waste" class="flex-1 flex flex-col items-center justify-center -mt-6 group">
-        <div class="mobile-scan-fab w-14 h-14 p-3 rounded-full bg-primary text-white shadow-lg flex items-center justify-center border-4 border-white group-hover:scale-105 active:scale-95 transition-transform {% if request.endpoint == 'classifier' %}ring-2 ring-primary ring-offset-2{% endif %}">
+        <div class="mobile-scan-fab w-14 h-14 p-3 rounded-full bg-primary text-white shadow-lg flex items-center justify-center border-4 border-white group-hover:bg-blue-800 active:scale-95 transition-colors {% if request.endpoint == 'classifier' %}ring-2 ring-primary ring-offset-2{% endif %}">
             <span class="material-symbols-outlined text-[26px]">photo_camera</span>
         </div>
         <span class="text-[10px] font-bold {% if request.endpoint == 'classifier' %}text-primary{% else %}text-text-secondary{% endif %} mt-0.5">Scan Waste</span>

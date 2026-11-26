@@ -25,7 +25,7 @@ BinSync adopts a high-precision **Nordic Glacier Climate Tech** visual identity 
   - Role: Subtle pill backgrounds, active tab highlights, crystalline icon containers, horizon top wash.
 - **Solar Amber Gold (`#F59E0B` / `#D97706`)**:
   - RGB: `245, 158, 11`
-  - Role: Streaks, milestone badges, secondary CTA (`.btn-solar` paired with high-contrast `#0F172A` obsidian slate ink for 9.2:1 WCAG AAA contrast).
+  - Role: Streaks, milestone badges, secondary CTA (`.btn-solar` paired with high-contrast `#0F172A` obsidian slate ink for 8.31:1 WCAG AAA contrast).
 
 ### Surfaces & Grounds
 - **Glacier Ice-White Canvas (`#F8FAFC` / Slate-50)**:
@@ -69,4 +69,4 @@ BinSync adopts a high-precision **Nordic Glacier Climate Tech** visual identity 
 - `.glass-card`, `.taste-card`: Translucent white surface (`rgba(255, 255, 255, 0.94)` + `12px` blur), `1px solid #E2E8F0` hairline, neutral layered shadow, subtle `-2px` hover lift with `#CBD5E1` border (`#93C5FD` on interactive anchor cards).
 - `.btn-primary`: Precision Cobalt (`#2563EB` -> `#1D4ED8` hover) rounded button with `#FFFFFF` ink and soft neutral lift.
 - `.btn-secondary`: Crisp white button with `#CBD5E1` border and `#1D4ED8` hover state on `#EFF6FF`.
-- `.btn-solar`: Solar Amber (`#F59E0B` -> `#D97706` hover) button with `#0F172A` high-contrast ink (9.2:1).
+- `.btn-solar`: Solar Amber (`#F59E0B` -> `#D97706` hover) button with `#0F172A` high-contrast ink (8.31:1).

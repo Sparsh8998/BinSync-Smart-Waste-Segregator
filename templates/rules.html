@@ -68,7 +68,7 @@
         <!-- Live GPS Pill Indicator -->
         <div class="flex items-center gap-2 self-start md:self-auto">
             <div id="gps-status-pill" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container border border-border-subtle text-xs font-semibold text-text-secondary shadow-sm">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" id="gps-status-dot"></span>
+                <span class="w-2.5 h-2.5 rounded-full border-2 border-amber-600 border-t-transparent animate-spin" id="gps-status-dot"></span>
                 <span id="gps-status-text">Locating GPS…</span>
             </div>
             <button type="button" id="force-gps-btn" class="btn-primary py-1.5 px-3 text-xs flex items-center gap-1.5" title="Re-fetch device GPS location">
@@ -118,7 +118,7 @@
                 <div class="space-y-3">
                     <div class="relative">
                         <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[18px]">search</span>
-                        <input type="text" id="location-input" placeholder="Enter City, State, or Zip Code" class="w-full text-xs pl-10 pr-3 py-2.5 rounded-full border border-border-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition bg-surface">
+                        <input type="text" id="location-input" placeholder="Enter City, State, or Zip Code" class="w-full text-xs pl-10 pr-3 py-2.5 rounded-full border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition bg-surface">
                     </div>
                     <div class="flex gap-2">
                         <button type="button" id="search-btn" class="flex-1 btn-primary py-2 px-3 text-xs">
@@ -175,12 +175,12 @@
                 <!-- Open Right Now Live Filter Toggle -->
                 <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
                     <span class="text-xs font-bold text-text-primary flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
                         <span>Open Right Now</span>
                     </span>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="open-now-toggle" class="sr-only peer">
-                        <div class="w-11 h-6 bg-surface-container border border-border-medium peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                        <div class="w-11 h-6 bg-surface-container border border-border-medium peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
                     </label>
                 </div>
             </div>
@@ -245,14 +245,14 @@
                 <iframe id="dynamic-map" width="100%" height="100%" frameborder="0" scrolling="no" src="" class="hidden w-full h-full"></iframe>
                 
                 <!-- Community Drop Bin Submission Button -->
-                <button type="button" id="toggle-submit-pin-btn" class="absolute top-3 left-3 z-[400] bg-solar hover:bg-solar-dark text-white font-bold px-3 sm:px-3.5 py-1.5 rounded-full border border-solar/30 shadow-md text-xs flex items-center gap-1.5 transition hover:scale-105 active:scale-95">
+                <button type="button" id="toggle-submit-pin-btn" class="absolute top-3 left-3 z-[400] bg-solar hover:bg-amber-600 text-slate-900 font-bold px-3 sm:px-3.5 py-1.5 rounded-full border border-amber-600/30 shadow-md text-xs flex items-center gap-1.5 transition active:scale-95">
                     <span class="material-symbols-outlined text-[16px]">add_location_alt</span>
                     <span id="submit-pin-btn-text"><span class="sm:hidden">+ Drop Bin</span><span class="hidden sm:inline">Submit Local Drop Bin (+20 Pts)</span></span>
                 </button>
 
                 <!-- Map Top Overlay Overlay Tag -->
                 <div class="absolute top-3 right-3 z-[400] bg-white/95 backdrop-blur px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-border-subtle shadow-sm text-[11px] sm:text-sm font-semibold text-text-primary flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-primary animate-ping"></span>
+                    <span class="w-2 h-2 rounded-full bg-primary"></span>
                     <span id="map-label">Region: Locating…</span>
                 </div>
 
@@ -277,7 +277,7 @@
             </div>
 
             <!-- Spotlight Card: Nearest Drop-off to User GPS -->
-            <div id="nearest-spotlight-card" class="taste-card p-6 sm:p-7 border-primary/30 bg-gradient-to-r from-primary-light/50 via-white to-white flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-sm">
+            <div id="nearest-spotlight-card" class="taste-card p-6 sm:p-7 border-primary/30 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-sm">
                 <div class="flex items-start gap-4">
                     <div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center font-bold flex-shrink-0 mt-0.5 shadow-sm">
                         <span class="material-symbols-outlined text-[26px]">navigation</span>
@@ -328,10 +328,6 @@
     <div class="pt-8 border-t border-border-subtle space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-light text-primary text-xs font-semibold mb-2">
-                    <span class="material-symbols-outlined text-[16px]">menu_book</span>
-                    <span>Municipal Decontamination Guide</span>
-                </div>
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-text-primary">
                     The Wishcycling Encyclopedia
                 </h2>
@@ -494,13 +490,13 @@
 
             <div class="space-y-1.5">
                 <label for="depot-name-input" class="text-xs font-bold text-text-primary block">Drop-Off Location Name *</label>
-                <input type="text" id="depot-name-input" required placeholder="e.g. Whole Foods Soft Plastics Vestibule Bin" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-border-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface">
+                <input type="text" id="depot-name-input" required placeholder="e.g. Whole Foods Soft Plastics Vestibule Bin" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface">
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div class="space-y-1.5">
                     <label for="depot-stream-select" class="text-xs font-bold text-text-primary block">Accepted Material Stream *</label>
-                    <select id="depot-stream-select" required class="w-full text-xs px-3 py-2.5 rounded-xl border border-border-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface">
+                    <select id="depot-stream-select" required class="w-full text-xs px-3 py-2.5 rounded-xl border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface">
                         <option value="Soft Plastics">Soft Plastics &amp; Bags</option>
                         <option value="E-Waste">E-Waste &amp; Batteries</option>
                         <option value="Compost">Organics &amp; Soil</option>
@@ -521,7 +517,7 @@
 
             <div class="space-y-1.5">
                 <label for="depot-desc-input" class="text-xs font-bold text-text-primary block">Description &amp; Access Notes *</label>
-                <textarea id="depot-desc-input" rows="3" required placeholder="e.g. Blue collection bin located immediately inside the double sliding doors. Accepts bubble wrap, cereal liners, and grocery sacks." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-border-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface"></textarea>
+                <textarea id="depot-desc-input" rows="3" required placeholder="e.g. Blue collection bin located immediately inside the double sliding doors. Accepts bubble wrap, cereal liners, and grocery sacks." class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 bg-surface"></textarea>
             </div>
 
             <div class="pt-2 flex items-center justify-end gap-2 border-t border-border-subtle">
@@ -807,7 +803,6 @@
 
                 const card = document.createElement('div');
                 card.className = "facility-card glass-card p-5 space-y-3 transition hover:border-primary/50 cursor-pointer group shadow-sm";
-                card.setAttribute('data-tilt', 'true');
                 card.style.transitionDelay = `${(visibleCount % 4) * 80}ms`;
                 card.dataset.id = fac.id;
                 card.dataset.lat = fac.lat;
@@ -1216,7 +1211,7 @@
             return;
         }
 
-        gpsStatusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse";
+        gpsStatusDot.className = "w-2.5 h-2.5 rounded-full border-2 border-amber-600 border-t-transparent animate-spin";
         gpsStatusText.textContent = "Acquiring GPS Fix…";
         detectBtn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span><span>Locating…</span>';
 
@@ -1354,14 +1349,14 @@
         const mapContainer = document.getElementById('leaflet-map');
         if (!toggleSubmitPinBtn) return;
         if (submitPinMode) {
-            toggleSubmitPinBtn.classList.remove('bg-solar', 'text-white');
-            toggleSubmitPinBtn.classList.add('bg-primary', 'text-white', 'ring-4', 'ring-primary/20');
+            toggleSubmitPinBtn.classList.remove('bg-solar', 'hover:bg-amber-600', 'text-slate-900', 'border-amber-600/30');
+            toggleSubmitPinBtn.classList.add('bg-primary', 'text-white', 'border-primary', 'ring-4', 'ring-primary/20');
             if (submitPinBtnText) submitPinBtnText.textContent = "Click Map to Drop Pin (Cancel)";
             if (mapContainer) mapContainer.style.cursor = 'crosshair';
         } else {
-            toggleSubmitPinBtn.classList.remove('bg-primary', 'text-white', 'ring-4', 'ring-primary/20');
-            toggleSubmitPinBtn.classList.add('bg-solar', 'text-white');
-            if (submitPinBtnText) submitPinBtnText.textContent = "Submit Local Drop Bin (+20 Pts)";
+            toggleSubmitPinBtn.classList.remove('bg-primary', 'text-white', 'border-primary', 'ring-4', 'ring-primary/20');
+            toggleSubmitPinBtn.classList.add('bg-solar', 'hover:bg-amber-600', 'text-slate-900', 'border-amber-600/30');
+            if (submitPinBtnText) submitPinBtnText.innerHTML = '<span class="sm:hidden">+ Drop Bin</span><span class="hidden sm:inline">Submit Local Drop Bin (+20 Pts)</span>';
             if (mapContainer) mapContainer.style.cursor = '';
         }
     }

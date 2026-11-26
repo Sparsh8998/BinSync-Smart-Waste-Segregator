@@ -41,7 +41,7 @@
                 <label class="block text-xs sm:text-sm font-bold text-text-primary">
                     1. Packaging Physical Form
                 </label>
-                <select id="wiz-form" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <select id="wiz-form" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:border-primary focus:ring-2 focus:ring-primary/20">
                     <option value="rigid-bottle">Rigid Bottle / Tub / Jug</option>
                     <option value="crinkly-film">Thin Crinkly Film / Foil Wrapper</option>
                     <option value="cardboard-box">Cardboard Box / Clean Paper</option>
@@ -57,7 +57,7 @@
                 <label class="block text-xs sm:text-sm font-bold text-text-primary">
                     2. Cleanliness &amp; Contamination
                 </label>
-                <select id="wiz-clean" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <select id="wiz-clean" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:border-primary focus:ring-2 focus:ring-primary/20">
                     <option value="clean-dry">Completely Clean &amp; Dry</option>
                     <option value="light-rinse">Light residue (Rinsed out)</option>
                     <option value="greasy-oily">Heavily soaked with oil / grease</option>
@@ -70,7 +70,7 @@
                 <label class="block text-xs sm:text-sm font-bold text-text-primary">
                     3. Stamped Code / Composition
                 </label>
-                <select id="wiz-code" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <select id="wiz-code" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:border-primary focus:ring-2 focus:ring-primary/20">
                     <option value="code-1-2">#1 PET or #2 HDPE (Clear or Opaque)</option>
                     <option value="code-5">#5 PP (Polypropylene tub/cup)</option>
                     <option value="code-foil">Shiny Foil / Metalized plastic lining</option>
@@ -113,10 +113,6 @@
 
     <!-- 60-Second "Beat Wishcycling" Sorting Arcade Mini-Game -->
     <div id="arcade-container" class="taste-card glass-card p-6 sm:p-9 space-y-6 border-2 border-primary/20 bg-white/85 relative overflow-hidden shadow-sm">
-        <!-- Ambient decorative background circles -->
-        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-primary/5 blur-2xl pointer-events-none"></div>
-        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-solar/5 blur-2xl pointer-events-none"></div>
-
         <!-- Arcade Header & Live Status Bar -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-subtle relative z-10">
             <div class="flex items-center gap-3">
@@ -170,7 +166,7 @@
                         Every day, millions toss coffee cups, greasy pizza boxes, and plastic grocery bags into blue bins thinking they're helping—shutting down sorting facilities. Can you achieve zero contamination?
                     </p>
                 </div>
-                <button type="button" id="start-arcade-btn" class="btn-primary py-3 px-8 text-sm font-bold shadow-lg hover:scale-105 transition-all inline-flex items-center gap-2">
+                <button type="button" id="start-arcade-btn" class="btn-primary py-3 px-8 text-sm font-bold shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-[transform,box-shadow,background-color] inline-flex items-center gap-2">
                     <span class="material-symbols-outlined text-[20px]">play_arrow</span>
                     <span>Start 60-Second Challenge</span>
                 </button>
@@ -210,7 +206,7 @@
                             </div>
                             <div>
                                 <span class="block text-xs font-bold text-blue-950 group-hover:text-blue-700">Curbside Blue</span>
-                                <span class="block text-[10px] text-blue-800/80 font-medium">Clean paper, bottles, cans</span>
+                                <span class="block text-[10px] text-blue-800 font-medium">Clean paper, bottles, cans</span>
                             </div>
                         </button>
 
@@ -221,7 +217,7 @@
                             </div>
                             <div>
                                 <span class="block text-xs font-bold text-teal-950 group-hover:text-teal-700">Organics / Compost</span>
-                                <span class="block text-[10px] text-teal-800/80 font-medium">Greasy paper, food scraps</span>
+                                <span class="block text-[10px] text-teal-800 font-medium">Greasy paper, food scraps</span>
                             </div>
                         </button>
 
@@ -232,7 +228,7 @@
                             </div>
                             <div>
                                 <span class="block text-xs font-bold text-amber-950 group-hover:text-amber-700">Store / Depot</span>
-                                <span class="block text-[10px] text-amber-800/80 font-medium">Soft films, batteries, e-waste</span>
+                                <span class="block text-[10px] text-amber-900 font-medium">Soft films, batteries, e-waste</span>
                             </div>
                         </button>
 
@@ -288,7 +284,7 @@
     <div class="taste-card glass-card p-6 space-y-4">
         <div class="relative">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted text-[22px]">search</span>
-            <input type="text" id="taxonomy-search" list="packaging-suggestions" placeholder="Search by polymer name, packaging type, or resin code (#1, #2, #5, BOPP, Carton)…" class="w-full text-sm pl-12 pr-4 py-3.5 rounded-full border border-border-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition bg-surface placeholder:text-text-muted">
+            <input type="text" id="taxonomy-search" list="packaging-suggestions" placeholder="Search by polymer name, packaging type, or resin code (#1, #2, #5, BOPP, Carton)…" class="w-full text-sm pl-12 pr-4 py-3.5 rounded-full border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition bg-surface placeholder:text-text-muted">
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -318,7 +314,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="taxonomy-grid">
         
         <!-- 1. PET Bottles -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="pet soda bottle plastic water beverage clear resin 1">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="pet soda bottle plastic water beverage clear resin 1">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Pure Polymer</span>
@@ -342,7 +338,7 @@
         </div>
 
         <!-- 2. HDPE Milk Jugs -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="hdpe milk jug detergent shampoo bottle opaque resin 2">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="hdpe milk jug detergent shampoo bottle opaque resin 2">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Pure Polymer</span>
@@ -366,7 +362,7 @@
         </div>
 
         <!-- 3. PP Food Tubs -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="polypropylene yogurt tub butter container takeout resin 5 pp">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="polypropylene yogurt tub butter container takeout resin 5 pp">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Rigid Polymer</span>
@@ -390,7 +386,7 @@
         </div>
 
         <!-- 4. LDPE Soft Film & Bubble Wrap -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Drop-off" data-keywords="soft plastic bubble wrap grocery bag stretch film ldpe pe-ld resin 4">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Drop-off" data-keywords="soft plastic bubble wrap grocery bag stretch film ldpe pe-ld resin 4">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Flexible Film</span>
@@ -408,13 +404,13 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Crucial:</span>
-                    <span class="font-bold text-rose-600">Never put loose in blue bin</span>
+                    <span class="font-bold text-rose-700">Never put loose in blue bin</span>
                 </div>
             </div>
         </div>
 
         <!-- 5. Laminated Snack Pouch -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Drop-off" data-keywords="snack wrapper potato chips foil metalized polymer laminate bopp al">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Drop-off" data-keywords="snack wrapper potato chips foil metalized polymer laminate bopp al">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Composite Pouch</span>
@@ -432,13 +428,13 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Contamination Risk:</span>
-                    <span class="font-bold text-rose-600">High (Jams MRF Belts)</span>
+                    <span class="font-bold text-rose-700">High (Jams MRF Belts)</span>
                 </div>
             </div>
         </div>
 
         <!-- 6. Tetra Pak / Beverage Cartons -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="tetra pak aseptic milk carton juice box multi-layer paperboard">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="tetra pak aseptic milk carton juice box multi-layer paperboard">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Aseptic Carton</span>
@@ -462,7 +458,7 @@
         </div>
 
         <!-- 7. Corrugated Shipping Box -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="cardboard shipping box amazon carton brown paper corrugated">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="cardboard shipping box amazon carton brown paper corrugated">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Pure Fiber</span>
@@ -486,7 +482,7 @@
         </div>
 
         <!-- 8. Greasy Pizza Box Base -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Landfill" data-keywords="greasy pizza box oil soaked liner cheese paper cardboard">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Landfill" data-keywords="greasy pizza box oil soaked liner cheese paper cardboard">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200">Contaminated Fiber</span>
@@ -510,7 +506,7 @@
         </div>
 
         <!-- 9. Disposable Hot Coffee Cup -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Landfill" data-keywords="paper coffee cup starbucks hot drink polyethylene liner">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Landfill" data-keywords="paper coffee cup starbucks hot drink polyethylene liner">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Plastic-Lined Fiber</span>
@@ -528,13 +524,13 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Common Mistake:</span>
-                    <span class="font-bold text-rose-600">Top 3 Wishcycling Contaminant</span>
+                    <span class="font-bold text-rose-700">Top 3 Wishcycling Contaminant</span>
                 </div>
             </div>
         </div>
 
         <!-- 10. Polystyrene Styrofoam (#6) -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Landfill" data-keywords="styrofoam eps expanded polystyrene takeout cup packaging peanut #6 ps">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Landfill" data-keywords="styrofoam eps expanded polystyrene takeout cup packaging peanut #6 ps">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200">Brittle Foam</span>
@@ -558,7 +554,7 @@
         </div>
 
         <!-- 11. Aluminum Cans & Trays -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="aluminum can soda beverage foil tray tin metal infinitely recyclable">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="aluminum can soda beverage foil tray tin metal infinitely recyclable">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Infinite Metal</span>
@@ -582,7 +578,7 @@
         </div>
 
         <!-- 12. Household Batteries & E-Waste -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Drop-off" data-keywords="battery lithium alkaline aa aaa ewaste fire hazard electronics">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Drop-off" data-keywords="battery lithium alkaline aa aaa ewaste fire hazard electronics">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200">Fire Hazard</span>
@@ -600,7 +596,7 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Safety Step:</span>
-                    <span class="font-bold text-rose-600">Tape terminal ends with clear tape</span>
+                    <span class="font-bold text-rose-700">Tape terminal ends with clear tape</span>
                 </div>
             </div>
         </div>
@@ -715,7 +711,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200";
             verdictBadge.textContent = "Severe Fire Hazard in Curbside";
             verdictPrep.textContent = "Tape terminal contact points with clear electrical/scotch tape. Take to depot or hardware store drop bin.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "CRITICAL: Crushing batteries in trucks causes recycling facility fires!";
             return;
         }
@@ -728,7 +724,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-300";
             verdictBadge.textContent = "Curbside Contaminant";
             verdictPrep.textContent = "Grease cannot be washed out of cardboard fiber or paper. Dispose safely to prevent contaminating clean recyclables.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "High Risk: Oils ruin chemical pulping vats at paper mills.";
             return;
         }
@@ -767,7 +763,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300";
             verdictBadge.textContent = "Not Curbside Recyclable";
             verdictPrep.textContent = "Break down into trash bag to avoid lightweight beads blowing away into waterways.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "High Risk: Static foam beads stick to paper and ruin recycling bales.";
             return;
         }
@@ -780,7 +776,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300";
             verdictBadge.textContent = "Split Stream Required";
             verdictPrep.textContent = "Detach the rigid plastic lid (#5 or #6) for the blue bin. The cup body has bonded plastic liner and goes to landfill.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "Frequent Wishcycling Item: 95% of cities cannot pulp hot coffee cups.";
             return;
         }
@@ -962,7 +958,7 @@
             arcadeTimerBar.style.width = `${pct}%`;
 
             if (arcadeTimeLeft <= 15) {
-                arcadeTimerBar.className = "h-1.5 bg-rose-500 rounded-full transition-all duration-300 animate-pulse";
+                arcadeTimerBar.className = "h-1.5 bg-rose-600 rounded-full transition-all duration-300";
             }
 
             if (arcadeTimeLeft <= 0) {

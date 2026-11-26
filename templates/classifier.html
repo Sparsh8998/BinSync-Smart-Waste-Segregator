@@ -111,7 +111,7 @@
             <span class="text-[11px] sm:text-xs text-text-muted">Swipe or click any sample to test decomposition instantly</span>
         </div>
         <div class="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 gap-2.5 pb-1 -mx-1 px-1">
-            <button type="button" data-tilt="true" onclick="loadSampleImage('/static/samples/chips-bag.jpg', 'chips-bag.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
+            <button type="button" onclick="loadSampleImage('/static/samples/chips-bag.jpg', 'chips-bag.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
                 <div class="taste-photo-frame w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex-shrink-0 shadow-sm">
                     <img src="/static/samples/chips-bag.jpg" alt="Chips Bag" class="w-full h-full object-cover">
                 </div>
@@ -121,7 +121,7 @@
                 </div>
             </button>
 
-            <button type="button" data-tilt="true" onclick="loadSampleImage('/static/samples/sample-recyclable.jpg', 'sample-recyclable.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
+            <button type="button" onclick="loadSampleImage('/static/samples/sample-recyclable.jpg', 'sample-recyclable.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
                 <div class="taste-photo-frame w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex-shrink-0 shadow-sm">
                     <img src="/static/samples/sample-recyclable.jpg" alt="Recyclable" class="w-full h-full object-cover">
                 </div>
@@ -131,7 +131,7 @@
                 </div>
             </button>
 
-            <button type="button" data-tilt="true" onclick="loadSampleImage('/static/samples/food-compost.jpg', 'food-compost.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
+            <button type="button" onclick="loadSampleImage('/static/samples/food-compost.jpg', 'food-compost.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
                 <div class="taste-photo-frame w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex-shrink-0 shadow-sm">
                     <img src="/static/samples/food-compost.jpg" alt="Compost" class="w-full h-full object-cover">
                 </div>
@@ -141,7 +141,7 @@
                 </div>
             </button>
 
-            <button type="button" data-tilt="true" onclick="loadSampleImage('/static/samples/garbage-bag.jpg', 'garbage-bag.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
+            <button type="button" onclick="loadSampleImage('/static/samples/garbage-bag.jpg', 'garbage-bag.jpg')" class="sample-btn flex-shrink-0 w-[155px] sm:w-auto text-left p-2.5 sm:p-3 rounded-xl border border-white/60 bg-white/80 backdrop-blur-md hover:border-primary hover:bg-primary-light transition flex items-center gap-2.5 group shadow-sm">
                 <div class="taste-photo-frame w-10 h-10 sm:w-11 sm:h-11 rounded-lg flex-shrink-0 shadow-sm">
                     <img src="/static/samples/garbage-bag.jpg" alt="Trash Bag" class="w-full h-full object-cover">
                 </div>
@@ -168,7 +168,7 @@
                     <!-- Scanner Top Control Strip -->
                     <div class="px-4 py-2.5 bg-surface border-b border-border-subtle flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
                             <span class="text-xs font-semibold text-text-primary">Optical Material Scanner</span>
                         </div>
                         <div class="flex items-center gap-1.5 text-xs">
@@ -251,7 +251,7 @@
                             </button>
 
                             <!-- Circular Native-Style Shutter Snap Button -->
-                            <button type="button" id="capture-btn" class="w-16 h-16 rounded-full border-4 border-white bg-white/30 active:scale-90 transition-transform flex items-center justify-center shadow-2xl focus:outline-none" title="Snap Photo">
+                            <button type="button" id="capture-btn" class="w-16 h-16 rounded-full border-4 border-white bg-white/30 active:scale-90 transition-transform flex items-center justify-center shadow-2xl focus-visible:ring-4 focus-visible:ring-white" title="Snap Photo">
                                 <div class="w-12 h-12 rounded-full bg-white shadow-inner"></div>
                             </button>
 
@@ -336,7 +336,7 @@
                 <div class="flex gap-2">
                     <div class="relative flex-1">
                         <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
-                        <input type="text" id="text-query-input" list="packaging-suggestions" placeholder="e.g., Coffee cup, Pizza box, Tetra Pak, Milk carton…" class="w-full text-sm pl-12 pr-11 py-3 rounded-full border border-border-medium bg-surface focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition">
+                        <input type="text" id="text-query-input" list="packaging-suggestions" placeholder="e.g., Coffee cup, Pizza box, Tetra Pak, Milk carton…" class="w-full text-sm pl-12 pr-11 py-3 rounded-full border border-border-medium bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20 transition">
                         <!-- Voice Dictation Mic Button -->
                         <button type="button" id="voice-dictation-btn" title="Voice Search Dictation" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-muted hover:text-primary transition p-1 rounded-full flex items-center justify-center">
                             <span class="material-symbols-outlined text-[20px]" id="voice-dictation-icon">mic</span>
@@ -380,7 +380,7 @@
                     <div id="bin-drop-zone" class="border-2 border-dashed border-border-medium hover:border-primary rounded-2xl p-4 sm:p-6 text-center cursor-pointer transition relative bg-surface group">
                         <input type="file" id="bin-file-input" accept="image/png, image/jpeg, image/webp" class="absolute inset-0 opacity-0 cursor-pointer z-20">
                         <div id="bin-upload-prompt" class="space-y-3 py-2">
-                            <div class="w-14 h-14 p-3 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
+                            <div class="w-14 h-14 p-3 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto group-hover:bg-teal-100 transition-colors">
                                 <span class="material-symbols-outlined text-[30px]">delete_sweep</span>
                             </div>
                             <div>
@@ -398,7 +398,7 @@
                     <div class="space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
-                                <span class="material-symbols-outlined text-[16px] text-amber-600">auto_awesome</span>
+                                <span class="material-symbols-outlined text-[16px] text-amber-700">auto_awesome</span>
                                 <span>One-Click Cart Scenarios</span>
                             </span>
                             <span class="text-[11px] text-text-muted">Instant multi-item 2D bounding-box audit</span>
@@ -668,7 +668,7 @@
                                         <span class="material-symbols-outlined text-[18px] text-primary">handyman</span>
                                         <span>Reuse Instead of Toss (+30 Bonus Pts)</span>
                                     </span>
-                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-solar text-white font-mono">+30 PTS</span>
+                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-solar text-slate-900 font-mono">+30 PTS</span>
                                 </div>
                                 <ul id="upcycling-ideas-list" class="space-y-1 text-xs text-text-secondary list-disc pl-4"></ul>
                                 <div class="pt-1">
@@ -734,7 +734,7 @@
 
                             <!-- Follow-up Question Input -->
                             <form id="followup-form" onsubmit="handleFollowupSubmit(event)" class="flex gap-2">
-                                <input type="text" id="followup-input" placeholder="Ask a specific question (e.g. 'Can I leave the label on?')..." class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-border-medium bg-surface focus:outline-none focus:border-primary">
+                                <input type="text" id="followup-input" placeholder="Ask a specific question (e.g. 'Can I leave the label on?')..." class="flex-1 text-xs px-3.5 py-2.5 rounded-xl border border-border-medium bg-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
                                 <button type="submit" id="followup-submit-btn" class="btn-primary px-4 py-2 text-xs font-bold flex items-center gap-1">
                                     <span>Ask</span>
                                     <span class="material-symbols-outlined text-[14px]">send</span>
@@ -2038,7 +2038,6 @@
             const card = document.createElement('div');
             card.id = `layer-card-${idx}`;
             card.className = "layer-card animate-fade-up glass-card p-4 rounded-xl border border-white/70 shadow-sm space-y-2.5 transition duration-200 hover:border-primary/50";
-            card.setAttribute('data-tilt', 'true');
             card.style.animationDelay = `${idx * 110}ms`;
             card.style.animationFillMode = 'both';
             
@@ -2238,7 +2237,7 @@
                 </div>
                 <div class="flex items-center gap-2 flex-shrink-0">
                     <span class="text-[11px] font-mono text-primary font-bold">+${item.co2.toFixed(1)}g</span>
-                    <button type="button" onclick="undoScan('${item.scan_id || ''}', this)" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 hover:underline flex items-center gap-0.5" title="Undo accidental scan">
+                    <button type="button" onclick="undoScan('${item.scan_id || ''}', this)" class="text-[11px] font-semibold text-rose-700 hover:text-rose-900 hover:underline flex items-center gap-0.5" title="Undo accidental scan">
                         <span class="material-symbols-outlined text-[14px]">undo</span>
                         <span>Undo</span>
                     </button>
@@ -2493,6 +2492,9 @@
 
     function handleBinUploadedFile(file) {
         if (!file) return;
+        binAuditRequestSeq += 1;
+        if (binLoadingSpinner) binLoadingSpinner.classList.add('hidden');
+        if (binAuditSubmitBtn) binAuditSubmitBtn.disabled = false;
         selectedBinFile = file;
         activeBinScenario = '';
         isSampleScenario = false;
@@ -2726,34 +2728,34 @@
 
     function normalizeClientAuditItems(rawItems) {
         const seenIds = new Set();
+        const isValidNum = (v) => v !== null && v !== '' && typeof v !== 'boolean' && Number.isFinite(Number(v));
         return (Array.isArray(rawItems) ? rawItems : []).map((raw, idx) => {
-            const isContam = Boolean(raw && (raw.is_contaminant || raw.compliant === false));
-            const baseId = String((raw && raw.id) || `item-${idx + 1}`);
+            const item = (raw && typeof raw === 'object') ? raw : {};
+            const isContam = Boolean(item.is_contaminant || item.compliant === false);
+            const baseId = String(item.id || `item-${idx + 1}`);
             const uiId = seenIds.has(baseId) ? `${baseId}-${idx + 1}` : baseId;
             seenIds.add(uiId);
 
             let box = [100, 100, 900, 900];
-            if (raw && Array.isArray(raw.box_2d) && raw.box_2d.length === 4) {
-                const nums = raw.box_2d.map((v) => Number(v));
-                if (nums.every((n) => Number.isFinite(n))) {
-                    const ymin = Math.max(0, Math.min(990, Math.round(nums[0])));
-                    const xmin = Math.max(0, Math.min(990, Math.round(nums[1])));
-                    const ymax = Math.max(ymin + 20, Math.min(1000, Math.round(nums[2])));
-                    const xmax = Math.max(xmin + 20, Math.min(1000, Math.round(nums[3])));
-                    box = [ymin, xmin, ymax, xmax];
-                }
+            if (Array.isArray(item.box_2d) && item.box_2d.length === 4 && item.box_2d.every(isValidNum)) {
+                const nums = item.box_2d.map((v) => Number(v));
+                const ymin = Math.max(0, Math.min(990, Math.round(nums[0])));
+                const xmin = Math.max(0, Math.min(990, Math.round(nums[1])));
+                const ymax = Math.max(ymin + 20, Math.min(1000, Math.round(nums[2])));
+                const xmax = Math.max(xmin + 20, Math.min(1000, Math.round(nums[3])));
+                box = [ymin, xmin, ymax, xmax];
             }
 
             return {
-                ...raw,
+                ...item,
                 uiId,
                 indexNum: idx + 1,
                 isContam,
-                name: (raw && raw.name) || `Detected Item ${idx + 1}`,
-                material: (raw && raw.material) || (isContam ? 'Contaminant Material' : 'Clean Packaging Material'),
-                stream: (raw && (raw.stream || raw.category)) || (isContam ? 'Landfill' : 'Recyclable'),
-                action: (raw && raw.action) || (isContam ? 'Remove contaminant from container' : 'Leave loose in designated stream'),
-                co2_g: (raw && Number.isFinite(Number(raw.co2_g))) ? Number(raw.co2_g) : (isContam ? 10 : 35),
+                name: item.name || `Detected Item ${idx + 1}`,
+                material: item.material || (isContam ? 'Contaminant Material' : 'Clean Packaging Material'),
+                stream: item.stream || item.category || (isContam ? 'Landfill' : 'Recyclable'),
+                action: item.action || (isContam ? 'Remove contaminant from container' : 'Leave loose in designated stream'),
+                co2_g: isValidNum(item.co2_g) ? Number(item.co2_g) : (isContam ? 10 : 35),
                 box_2d: box
             };
         });
@@ -2840,7 +2842,7 @@
             const boxColors = item.isContam
                 ? 'border-2 border-rose-600 bg-rose-600/15'
                 : 'border-2 border-emerald-600 bg-emerald-500/10';
-            boxBtn.className = `pointer-events-auto absolute rounded-lg transition-all duration-150 cursor-pointer text-left focus:outline-none ${boxColors}`;
+            boxBtn.className = `pointer-events-auto absolute rounded-lg transition-all duration-150 cursor-pointer text-left focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${boxColors}`;
 
             const pill = document.createElement('span');
             const pillColors = item.isContam
@@ -2896,8 +2898,9 @@
             itemCard.id = `audit-card-${item.uiId}`;
             itemCard.dataset.auditId = item.uiId;
             itemCard.dataset.baseBg = baseBg;
+            itemCard.setAttribute('role', 'button');
             itemCard.tabIndex = 0;
-            itemCard.className = `p-3 rounded-xl border ${borderClass} ${baseBg} flex items-start justify-between gap-3 text-xs transition-all duration-150 cursor-pointer focus:outline-none`;
+            itemCard.className = `p-3 rounded-xl border ${borderClass} ${baseBg} flex items-start justify-between gap-3 text-xs transition-all duration-150 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1`;
             itemCard.innerHTML = `
                 <div class="space-y-1 min-w-0">
                     <div class="flex items-center flex-wrap gap-1.5">
@@ -2917,6 +2920,12 @@
             itemCard.addEventListener('click', () => {
                 window.focusAuditItem(item.uiId);
                 if (window.playMicroSound) window.playMicroSound('pop');
+            });
+            itemCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    itemCard.click();
+                }
             });
 
             itemsContainer.appendChild(itemCard);
