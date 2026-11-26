@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none">
+  <defs>
+    <linearGradient id="green-rim" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#065F46"/>
+    </linearGradient>
+    <radialGradient id="green-floor" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="72%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </radialGradient>
+    <linearGradient id="pizza-kraft" x1="196" y1="488" x2="664" y2="864" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFB17F"/>
+      <stop offset="100%" stop-color="#BF854D"/>
+    </linearGradient>
+    <linearGradient id="fork-plastic" x1="660" y1="230" x2="820" y2="470" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Organics Green Cart Rim & Interior Chamber -->
+  <rect x="0" y="0" width="1000" height="1000" rx="48" fill="url(#green-rim)"/>
+  <rect x="28" y="28" width="944" height="944" rx="36" fill="#10B981" fill-opacity="0.3" stroke="#6EE7B7" stroke-width="3"/>
+  <rect x="46" y="46" width="908" height="908" rx="28" fill="url(#green-floor)" stroke="#A7F3D0" stroke-width="4"/>
+
+  <!-- Subtle Molded Organics Cart Ribs -->
+  <g stroke="#A7F3D0" stroke-width="2" stroke-opacity="0.65">
+    <line x1="180" y1="70" x2="180" y2="930"/>
+    <line x1="340" y1="70" x2="340" y2="930"/>
+    <line x1="500" y1="70" x2="500" y2="930"/>
+    <line x1="660" y1="70" x2="660" y2="930"/>
+    <line x1="820" y1="70" x2="820" y2="930"/>
+  </g>
+  <rect x="380" y="10" width="240" height="16" rx="8" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+
+  <!-- ITEM 1: Organic Produce Remnants [120, 140, 540, 580] -->
+  <g id="item-produce-scraps">
+    <!-- Soft shadow base -->
+    <ellipse cx="360" cy="492" rx="190" ry="26" fill="#6EE7B7" fill-opacity="0.3"/>
+    <!-- Fresh Green Organic Leaves -->
+    <path d="M 164 316 C 148 242 212 162 296 154 C 318 196 312 296 250 344 C 216 370 174 352 164 316 Z"
+          fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+    <path d="M 184 318 C 214 274 252 222 288 168" stroke="#86EFAC" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 218 282 L 246 276 M 240 242 L 268 238" stroke="#86EFAC" stroke-width="2.5" stroke-linecap="round"/>
+
+    <path d="M 224 234 C 248 168 328 134 402 152 C 414 212 372 288 308 310 C 260 326 214 274 224 234 Z"
+          fill="#22C55E" stroke="#14532D" stroke-width="3"/>
+    <path d="M 244 260 C 292 232 346 196 392 164" stroke="#BBF7D0" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Curved Banana Peel -->
+    <path d="M 176 420 C 174 374 218 352 260 374 C 298 394 318 456 346 492 C 304 514 226 516 192 480 C 178 464 176 440 176 420 Z"
+          fill="#FACC15" stroke="#854D0E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 206 390 C 240 416 268 456 294 494" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Bitten Apple Core -->
+    <g id="apple-core">
+      <!-- Woody stem -->
+      <path d="M 358 186 C 358 164 372 152 384 150" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+      <!-- Core cream center -->
+      <path d="M 326 226 C 344 252 344 316 326 346 L 392 346 C 374 316 374 252 392 226 Z"
+            fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+      <!-- Top & bottom red skin caps -->
+      <path d="M 304 220 C 304 192 332 182 359 192 C 386 182 414 192 414 220 C 400 232 378 232 359 226 C 340 232 318 232 304 220 Z"
+            fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5"/>
+      <path d="M 308 352 C 322 338 342 340 359 346 C 376 340 396 338 410 352 C 402 382 382 394 359 386 C 336 394 316 382 308 352 Z"
+            fill="#DC2626" stroke="#7F1D1D" stroke-width="2.5"/>
+      <!-- Seeds -->
+      <ellipse cx="352" cy="284" rx="4" ry="8" transform="rotate(-15 352 284)" fill="#451A03"/>
+      <ellipse cx="368" cy="290" rx="4" ry="8" transform="rotate(18 368 290)" fill="#451A03"/>
+    </g>
+
+    <!-- Citrus Orange Slices -->
+    <g id="citrus-slices">
+      <circle cx="486" cy="282" r="70" fill="#EA580C" stroke="#7C2D12" stroke-width="3"/>
+      <circle cx="486" cy="282" r="58" fill="#FFF7ED"/>
+      <circle cx="486" cy="282" r="50" fill="#FB923C"/>
+      <g stroke="#FFF7ED" stroke-width="4.5" stroke-linecap="round">
+        <line x1="486" y1="226" x2="486" y2="338"/>
+        <line x1="430" y1="282" x2="542" y2="282"/>
+        <line x1="446" y1="242" x2="526" y2="322"/>
+        <line x1="526" y1="242" x2="446" y2="322"/>
+      </g>
+      <circle cx="486" cy="282" r="7" fill="#FFF7ED"/>
+
+      <!-- Lemon Slice -->
+      <circle cx="452" cy="436" r="64" fill="#EAB308" stroke="#713F12" stroke-width="3"/>
+      <circle cx="452" cy="436" r="52" fill="#FEFCE8"/>
+      <circle cx="452" cy="436" r="44" fill="#FDE047"/>
+      <g stroke="#FEFCE8" stroke-width="4" stroke-linecap="round">
+        <line x1="452" y1="388" x2="452" y2="484"/>
+        <line x1="404" y1="436" x2="500" y2="436"/>
+        <line x1="418" y1="402" x2="486" y2="470"/>
+        <line x1="486" y1="402" x2="418" y2="470"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ITEM 2: Soiled Pizza Box Base [460, 180, 880, 680] -->
+  <g id="item-pizza-box">
+    <!-- Ground shadow -->
+    <rect x="206" y="494" width="464" height="378" rx="10" fill="#065F46" fill-opacity="0.16"/>
+    <!-- Pizza Box Base Tray -->
+    <rect x="194" y="484" width="468" height="378" rx="8" fill="url(#pizza-kraft)" stroke="#78350F" stroke-width="3.5"/>
+    <!-- Inner Folded Box Rim Walls -->
+    <rect x="214" y="504" width="428" height="338" rx="4" fill="#E6BE91" stroke="#9A6636" stroke-width="2.5"/>
+    <polyline points="194,484 214,504" stroke="#78350F" stroke-width="2.5"/>
+    <polyline points="662,484 642,504" stroke="#78350F" stroke-width="2.5"/>
+    <polyline points="194,862 214,842" stroke="#78350F" stroke-width="2.5"/>
+    <polyline points="662,862 642,842" stroke="#78350F" stroke-width="2.5"/>
+    <!-- Corrugated Outer Side Flutes -->
+    <rect x="194" y="850" width="468" height="12" rx="2" fill="#9A6636"/>
+
+    <!-- Authentic Organic Grease & Oil Stain Pattern -->
+    <g id="oil-stains">
+      <path d="M 332 586 C 378 552 478 564 514 614 C 554 668 538 756 472 786 C 402 818 320 790 296 730 C 274 674 294 614 332 586 Z"
+            fill="#92400E" fill-opacity="0.26"/>
+      <ellipse cx="428" cy="686" rx="88" ry="72" fill="#78350F" fill-opacity="0.22"/>
+      <circle cx="348" cy="642" r="34" fill="#92400E" fill-opacity="0.28"/>
+      <circle cx="510" cy="724" r="28" fill="#78350F" fill-opacity="0.24"/>
+      <circle cx="448" cy="614" r="24" fill="#B45309" fill-opacity="0.24"/>
+      <!-- Marinara sauce smudges -->
+      <ellipse cx="386" cy="714" rx="26" ry="14" transform="rotate(-22 386 714)" fill="#DC2626" fill-opacity="0.4"/>
+      <circle cx="484" cy="662" r="10" fill="#DC2626" fill-opacity="0.35"/>
+      <!-- Scattered herb/crust crumbs -->
+      <circle cx="372" cy="634" r="3.5" fill="#78350F" fill-opacity="0.6"/>
+      <circle cx="456" cy="738" r="4" fill="#78350F" fill-opacity="0.6"/>
+      <circle cx="412" cy="662" r="3" fill="#166534" fill-opacity="0.65"/>
+      <circle cx="476" cy="702" r="3" fill="#166534" fill-opacity="0.65"/>
+    </g>
+  </g>
+
+  <!-- ITEM 3: White Polystyrene Plastic Fork [220, 640, 480, 840] -->
+  <g id="item-plastic-fork">
+    <!-- Shadow -->
+    <path d="M 702 246 L 784 246 L 784 328 L 760 356 L 758 468 C 758 474 734 474 734 468 L 732 356 L 702 328 Z"
+          fill="#065F46" fill-opacity="0.18"/>
+    <!-- White #6 Polystyrene Fork Silhouette -->
+    <path d="M 696 236 L 708 236 L 710 292 L 722 292 L 724 236 L 736 236 L 738 292 L 750 292 L 752 236 L 764 236 L 766 292 L 778 292 L 780 236 L 792 236 L 792 314 C 792 332 768 340 762 352 L 764 456 C 764 466 754 472 744 472 C 734 472 724 466 724 456 L 726 352 C 720 340 696 332 696 314 Z"
+          fill="url(#fork-plastic)" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Molded Center Handle Ridge -->
+    <line x1="744" y1="348" x2="744" y2="454" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+    <!-- Subtle Bowl Depression Shading -->
+    <path d="M 710 306 Q 744 326 778 306" stroke="#CBD5E1" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

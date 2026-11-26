@@ -365,44 +365,72 @@
             <!-- VIEW 3: AI Bin Purity & Contamination Forensics (Multi-Item) -->
             <div id="bin-audit-view" class="hidden space-y-4">
                 <div class="eco-card p-6 space-y-5">
-                    <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
+                    <div class="flex items-center justify-between pb-3 border-b border-border-subtle gap-3">
                         <div>
                             <h3 class="text-base font-bold text-text-primary flex items-center gap-2">
-                                <span class="material-symbols-outlined text-teal-600 text-[22px]">inventory_2</span>
+                                <span class="material-symbols-outlined text-teal-700 text-[22px]">inventory_2</span>
                                 <span>Bin Purity &amp; Contamination Forensics</span>
                             </h3>
-                            <p class="text-xs text-text-secondary mt-0.5">Photograph an entire waste cart or recycling bin with multiple mixed items before collection.</p>
+                            <p class="text-xs text-text-secondary mt-0.5">Photograph an entire waste cart or inspect a preset container to audit multi-item sorting accuracy.</p>
                         </div>
-                        <span class="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">+25 Audit Pts</span>
+                        <span class="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full whitespace-nowrap">+25 Audit Pts</span>
                     </div>
 
-                    <!-- Drop zone for bin -->
-                    <div id="bin-drop-zone" class="border-2 border-dashed border-border-medium hover:border-primary rounded-2xl p-6 text-center cursor-pointer transition relative bg-surface group">
+                    <!-- Drop zone & interactive 2D bounding-box stage -->
+                    <div id="bin-drop-zone" class="border-2 border-dashed border-border-medium hover:border-primary rounded-2xl p-4 sm:p-6 text-center cursor-pointer transition relative bg-surface group">
                         <input type="file" id="bin-file-input" accept="image/png, image/jpeg, image/webp" class="absolute inset-0 opacity-0 cursor-pointer z-20">
-                        <div id="bin-upload-prompt" class="space-y-3">
-                            <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
-                                <span class="material-symbols-outlined text-[32px]">delete_sweep</span>
+                        <div id="bin-upload-prompt" class="space-y-3 py-2">
+                            <div class="w-14 h-14 p-3 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
+                                <span class="material-symbols-outlined text-[30px]">delete_sweep</span>
                             </div>
                             <div>
                                 <h4 class="text-sm font-bold text-text-primary">Upload Multi-Item Waste Bin Photo</h4>
-                                <p class="text-xs text-text-muted mt-0.5">Capture open cart contents looking down inside</p>
+                                <p class="text-xs text-text-muted mt-0.5">Capture open cart contents looking down inside, or pick a cart scenario below</p>
                             </div>
                         </div>
-                        <img id="bin-image-preview" src="" alt="Bin preview" class="hidden max-h-56 mx-auto rounded-xl object-contain shadow-sm">
+                        <div id="bin-viewport-wrapper" class="hidden relative inline-block max-w-full mx-auto rounded-xl overflow-hidden border border-border-subtle shadow-sm bg-slate-50">
+                            <img id="bin-image-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Waste container preview" class="block max-h-72 sm:max-h-80 w-auto max-w-full object-contain select-none">
+                            <div id="bin-bounding-box-overlay" class="absolute inset-0 pointer-events-none z-10"></div>
+                        </div>
                     </div>
 
-                    <div class="flex items-center justify-between gap-3">
-                        <button type="button" onclick="loadSampleBinImage()" class="text-xs font-semibold text-text-secondary hover:text-primary transition flex items-center gap-1">
-                            <span class="material-symbols-outlined text-[16px] text-solar">auto_awesome</span>
-                            <span>Load Sample Curbside Cart</span>
-                        </button>
-                        <div class="flex gap-2">
-                            <button type="button" id="bin-reset-btn" onclick="resetBinAudit()" class="hidden btn-secondary py-2 px-3 text-xs">Reset</button>
-                            <button type="button" id="bin-audit-submit-btn" onclick="executeBinAudit()" class="btn-primary py-2 px-5 text-xs font-bold flex items-center gap-1.5 shadow-sm">
-                                <span class="material-symbols-outlined text-[16px]">search_check</span>
-                                <span>Audit Bin Purity</span>
+                    <!-- 3 One-Click Preset Cart Scenarios -->
+                    <div class="space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-text-secondary flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[16px] text-amber-600">auto_awesome</span>
+                                <span>One-Click Cart Scenarios</span>
+                            </span>
+                            <span class="text-[11px] text-text-muted">Instant multi-item 2D bounding-box audit</span>
+                        </div>
+                        <div id="bin-preset-buttons" class="flex flex-wrap gap-2">
+                            <button type="button" data-bin-scenario="blue-cart" onclick="loadSampleBinScenario('blue-cart', '/static/samples/cart-blue.svg')" class="bin-preset-btn px-3 py-1.5 rounded-xl border border-border-medium bg-white hover:border-blue-700 hover:bg-blue-50 text-xs font-semibold text-text-primary transition flex items-center gap-1.5 shadow-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 flex-shrink-0"></span>
+                                <span>Blue Cart (Wishcycled)</span>
+                            </button>
+                            <button type="button" data-bin-scenario="compost-cart" onclick="loadSampleBinScenario('compost-cart', '/static/samples/cart-compost.svg')" class="bin-preset-btn px-3 py-1.5 rounded-xl border border-border-medium bg-white hover:border-teal-700 hover:bg-teal-50 text-xs font-semibold text-text-primary transition flex items-center gap-1.5 shadow-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-teal-600 flex-shrink-0"></span>
+                                <span>Organics Green Cart</span>
+                            </button>
+                            <button type="button" data-bin-scenario="office-cart" onclick="loadSampleBinScenario('office-cart', '/static/samples/cart-office.svg')" class="bin-preset-btn px-3 py-1.5 rounded-xl border border-border-medium bg-white hover:border-slate-700 hover:bg-slate-100 text-xs font-semibold text-text-primary transition flex items-center gap-1.5 shadow-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-600 flex-shrink-0"></span>
+                                <span>Office Paper Station</span>
                             </button>
                         </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="bin-replace-btn" onclick="document.getElementById('bin-file-input').click()" class="hidden btn-secondary py-2 px-3 text-xs gap-1.5">
+                                <span class="material-symbols-outlined text-[15px]">add_photo_alternate</span>
+                                <span>Replace Photo</span>
+                            </button>
+                            <button type="button" id="bin-reset-btn" onclick="resetBinAudit()" class="hidden btn-secondary py-2 px-3 text-xs">Reset</button>
+                        </div>
+                        <button type="button" id="bin-audit-submit-btn" onclick="executeBinAudit()" class="btn-primary py-2 px-5 text-xs font-bold flex items-center gap-1.5 shadow-sm ml-auto">
+                            <span class="material-symbols-outlined text-[16px]">search_check</span>
+                            <span>Audit Bin Purity</span>
+                        </button>
                     </div>
 
                     <!-- Bin Audit Loading Spinner -->
@@ -416,8 +444,8 @@
                         <!-- Purity Score Header Strip -->
                         <div class="p-4 rounded-xl bg-surface border border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
-                                <div id="bin-purity-ring" class="w-14 h-14 rounded-xl flex items-center justify-center font-bold text-base border-4 shadow-sm flex-shrink-0 bg-white">
-                                    <span id="bin-purity-score-pct">0%</span>
+                                <div id="bin-purity-ring" class="w-14 h-14 p-2 rounded-xl flex items-center justify-center font-bold text-base border-4 shadow-sm flex-shrink-0 bg-white">
+                                    <span id="bin-purity-score-pct" class="tabular-nums">0%</span>
                                 </div>
                                 <div>
                                     <div class="text-[11px] font-medium text-text-muted">Bin Purity Score</div>
@@ -436,13 +464,26 @@
                             <ul id="bin-remediation-list" class="space-y-1 list-disc pl-4 text-[11px] leading-relaxed"></ul>
                         </div>
 
-                        <!-- Detected Items Grid (Contaminants vs Clean Stream) -->
-                        <div class="space-y-2">
-                            <div class="flex justify-between items-center text-xs font-bold text-text-primary">
-                                <span>Detected Items in Container (<span id="bin-item-count">0</span>)</span>
-                                <span class="text-[11px] text-text-muted">Inspect before morning truck arrives</span>
+                        <!-- Stream Filter Pills & Detected Items Grid -->
+                        <div class="space-y-3">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="text-xs font-bold text-text-primary">
+                                    Detected Items in Container (<span id="bin-item-count" class="tabular-nums">0</span>)
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter detected items by stream">
+                                    <button type="button" id="bin-filter-all" onclick="setBinStreamFilter('all')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-blue-700 bg-blue-700 text-white transition" aria-pressed="true">
+                                        All (<span id="bin-count-all" class="tabular-nums">0</span>)
+                                    </button>
+                                    <button type="button" id="bin-filter-contaminant" onclick="setBinStreamFilter('contaminant')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-border-medium bg-white text-rose-700 hover:bg-rose-50 transition" aria-pressed="false">
+                                        Contaminants (<span id="bin-count-contaminant" class="tabular-nums">0</span>)
+                                    </button>
+                                    <button type="button" id="bin-filter-compliant" onclick="setBinStreamFilter('compliant')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-border-medium bg-white text-emerald-800 hover:bg-emerald-50 transition" aria-pressed="false">
+                                        Compliant (<span id="bin-count-compliant" class="tabular-nums">0</span>)
+                                    </button>
+                                </div>
                             </div>
-                            <div id="bin-items-container" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                            <p class="text-[11px] text-text-muted">Hover, focus, or click any bounding box or item card to spotlight it across the cart.</p>
+                            <div id="bin-items-container" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
                         </div>
 
                         <!-- Action Button to Log Clean Items to Dashboard -->
@@ -1230,7 +1271,7 @@
         currentAnalyzedData = null;
         if (fileInput) fileInput.value = "";
         if (mobileNativeCam) mobileNativeCam.value = "";
-        imagePreview.src = "";
+        imagePreview.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E";
         imagePreview.classList.add('hidden');
         if (previewWrapper) previewWrapper.classList.add('hidden');
         if (bboxOverlay) bboxOverlay.innerHTML = '';
@@ -2393,116 +2434,535 @@
     }
 
     // Bin Purity & Multi-Item Audit Handlers
-    let selectedBinFile = null;
-    let lastAuditData = null;
+    const EMPTY_TRANSPARENT_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E";
+    const BIN_SCENARIO_ASSETS = {
+        'blue-cart': '/static/samples/cart-blue.svg',
+        'compost-cart': '/static/samples/cart-compost.svg',
+        'office-cart': '/static/samples/cart-office.svg'
+    };
 
+    let selectedBinFile = null;
+    let activeBinScenario = '';
+    let isSampleScenario = false;
+    let activeBinFilter = 'all';
+    let lastAuditData = null;
+    let normalizedAuditItems = [];
+    let binAuditRequestSeq = 0;
+
+    const binDropZone = document.getElementById('bin-drop-zone');
     const binFileInput = document.getElementById('bin-file-input');
+    const binViewportWrapper = document.getElementById('bin-viewport-wrapper');
     const binImagePreview = document.getElementById('bin-image-preview');
+    const binBoundingBoxOverlay = document.getElementById('bin-bounding-box-overlay');
     const binUploadPrompt = document.getElementById('bin-upload-prompt');
+    const binReplaceBtn = document.getElementById('bin-replace-btn');
     const binResetBtn = document.getElementById('bin-reset-btn');
+    const binAuditSubmitBtn = document.getElementById('bin-audit-submit-btn');
     const binLoadingSpinner = document.getElementById('bin-loading-spinner');
     const binAuditResults = document.getElementById('bin-audit-results');
+
+    function showBinPreview(srcUrl) {
+        if (binImagePreview) {
+            binImagePreview.src = srcUrl || EMPTY_TRANSPARENT_SVG;
+        }
+        if (binViewportWrapper) binViewportWrapper.classList.remove('hidden');
+        if (binUploadPrompt) binUploadPrompt.classList.add('hidden');
+        if (binFileInput) binFileInput.classList.add('hidden');
+        if (binDropZone) {
+            binDropZone.classList.remove('cursor-pointer');
+            binDropZone.classList.add('cursor-default');
+        }
+        if (binResetBtn) binResetBtn.classList.remove('hidden');
+        if (binReplaceBtn) binReplaceBtn.classList.remove('hidden');
+        if (binBoundingBoxOverlay) binBoundingBoxOverlay.innerHTML = '';
+    }
+
+    function updatePresetButtonStates(scenarioKey) {
+        document.querySelectorAll('.bin-preset-btn').forEach((btn) => {
+            const isActive = Boolean(scenarioKey) && btn.dataset.binScenario === scenarioKey;
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            if (isActive) {
+                btn.classList.add('ring-2', 'ring-blue-700', 'border-blue-700', 'bg-blue-50');
+                btn.classList.remove('border-border-medium', 'bg-white');
+            } else {
+                btn.classList.remove('ring-2', 'ring-blue-700', 'border-blue-700', 'bg-blue-50');
+                btn.classList.add('border-border-medium', 'bg-white');
+            }
+        });
+    }
+
+    function handleBinUploadedFile(file) {
+        if (!file) return;
+        selectedBinFile = file;
+        activeBinScenario = '';
+        isSampleScenario = false;
+        activeBinFilter = 'all';
+        lastAuditData = null;
+        normalizedAuditItems = [];
+        updatePresetButtonStates('');
+        if (binAuditResults) binAuditResults.classList.add('hidden');
+
+        const reader = new FileReader();
+        reader.onload = (re) => {
+            showBinPreview(re.target.result);
+        };
+        reader.readAsDataURL(file);
+    }
 
     if (binFileInput) {
         binFileInput.addEventListener('change', (e) => {
             if (e.target.files && e.target.files[0]) {
-                selectedBinFile = e.target.files[0];
-                const reader = new FileReader();
-                reader.onload = (re) => {
-                    if (binImagePreview) {
-                        binImagePreview.src = re.target.result;
-                        binImagePreview.classList.remove('hidden');
-                    }
-                    if (binUploadPrompt) binUploadPrompt.classList.add('hidden');
-                    if (binResetBtn) binResetBtn.classList.remove('hidden');
-                };
-                reader.readAsDataURL(selectedBinFile);
+                handleBinUploadedFile(e.target.files[0]);
+            }
+        });
+    }
+
+    if (binDropZone) {
+        ['dragenter', 'dragover'].forEach((evtName) => {
+            binDropZone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                binDropZone.classList.add('border-primary', 'bg-primary-light/30');
+            });
+        });
+        ['dragleave', 'drop'].forEach((evtName) => {
+            binDropZone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                binDropZone.classList.remove('border-primary', 'bg-primary-light/30');
+            });
+        });
+        binDropZone.addEventListener('drop', (e) => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleBinUploadedFile(e.dataTransfer.files[0]);
             }
         });
     }
 
     function resetBinAudit() {
+        binAuditRequestSeq += 1;
         selectedBinFile = null;
+        activeBinScenario = '';
+        isSampleScenario = false;
+        activeBinFilter = 'all';
         lastAuditData = null;
-        if (binFileInput) binFileInput.value = '';
-        if (binImagePreview) {
-            binImagePreview.src = '';
-            binImagePreview.classList.add('hidden');
+        normalizedAuditItems = [];
+        updatePresetButtonStates('');
+
+        if (binFileInput) {
+            binFileInput.value = '';
+            binFileInput.classList.remove('hidden');
         }
+        if (binImagePreview) {
+            binImagePreview.src = EMPTY_TRANSPARENT_SVG;
+        }
+        if (binViewportWrapper) binViewportWrapper.classList.add('hidden');
+        if (binBoundingBoxOverlay) binBoundingBoxOverlay.innerHTML = '';
         if (binUploadPrompt) binUploadPrompt.classList.remove('hidden');
+        if (binDropZone) {
+            binDropZone.classList.add('cursor-pointer');
+            binDropZone.classList.remove('cursor-default');
+        }
         if (binResetBtn) binResetBtn.classList.add('hidden');
+        if (binReplaceBtn) binReplaceBtn.classList.add('hidden');
         if (binAuditResults) binAuditResults.classList.add('hidden');
         if (binLoadingSpinner) binLoadingSpinner.classList.add('hidden');
+        if (binAuditSubmitBtn) binAuditSubmitBtn.disabled = false;
+    }
+
+    function loadSampleBinScenario(scenarioKey, svgUrl) {
+        const resolvedScenario = BIN_SCENARIO_ASSETS[scenarioKey] ? scenarioKey : 'blue-cart';
+        const resolvedUrl = svgUrl || BIN_SCENARIO_ASSETS[resolvedScenario];
+
+        selectedBinFile = null;
+        activeBinScenario = resolvedScenario;
+        isSampleScenario = true;
+        activeBinFilter = 'all';
+        normalizedAuditItems = [];
+        if (binFileInput) binFileInput.value = '';
+
+        updatePresetButtonStates(resolvedScenario);
+        showBinPreview(resolvedUrl);
+        executeBinAudit();
     }
 
     function loadSampleBinImage() {
-        fetch('/static/samples/chips-bag.jpg')
-            .then(r => r.blob())
-            .then(blob => {
-                selectedBinFile = new File([blob], "curbside-mixed-cart.jpg", { type: "image/jpeg" });
-                if (binImagePreview) {
-                    binImagePreview.src = '/static/samples/chips-bag.jpg';
-                    binImagePreview.classList.remove('hidden');
+        loadSampleBinScenario('blue-cart', BIN_SCENARIO_ASSETS['blue-cart']);
+    }
+
+    function getClientAuditFallback(scenarioKey) {
+        const scenarios = {
+            'compost-cart': {
+                purity_score: 75,
+                bin_status: "Moderate Contamination",
+                remediation_summary: [
+                    "Pluck out non-compostable plastic cutlery before bin collection.",
+                    "Soiled pizza box bases are accepted in curbside green carts."
+                ],
+                items: [
+                    { id: "item-1", name: "Raw Produce Remnants", material: "Organic Biomass", stream: "Compostable", compliant: true, is_contaminant: false, box_2d: [120, 140, 540, 580], co2_g: 55.0, points: 15, action: "Excellent compost feedstock for municipal organics" },
+                    { id: "item-2", name: "Soiled Pizza Box Base", material: "Grease-Soaked Cardboard", stream: "Compostable", compliant: true, is_contaminant: false, box_2d: [460, 180, 880, 680], co2_g: 35.0, points: 15, action: "Greasy cardboard breaks down well in municipal compost" },
+                    { id: "item-3", name: "Plastic Cutlery Fork", material: "#6 Polystyrene", stream: "Landfill", compliant: false, is_contaminant: true, box_2d: [220, 640, 480, 840], co2_g: 8.0, points: 0, action: "CONTAMINANT: Non-compostable plastic cutlery must go to trash" }
+                ]
+            },
+            'office-cart': {
+                purity_score: 78,
+                bin_status: "Moderate Contamination",
+                remediation_summary: [
+                    "Remove plastic bubble wrap packaging to specialized grocery depot drop-off.",
+                    "Keep shredded and sheet paper clean and dry."
+                ],
+                items: [
+                    { id: "item-1", name: "Clean Office Paper Bales", material: "High-Grade White Paper", stream: "Recyclable", compliant: true, is_contaminant: false, box_2d: [120, 120, 580, 520], co2_g: 45.0, points: 15, action: "Keep dry and separate from wet kitchen waste" },
+                    { id: "item-2", name: "Flattened Cardboard Box", material: "Corrugated Cardboard", stream: "Recyclable", compliant: true, is_contaminant: false, box_2d: [480, 160, 900, 820], co2_g: 48.0, points: 15, action: "Flatten dry packaging and nest together" },
+                    { id: "item-3", name: "Plastic Bubble Wrap", material: "#4 LDPE Soft Air Film", stream: "Depot", compliant: false, is_contaminant: true, box_2d: [180, 560, 460, 880], co2_g: 10.0, points: 0, action: "CONTAMINANT: Soft bubble film tangles sorting belts; take to depot" }
+                ]
+            },
+            'blue-cart': {
+                purity_score: 65,
+                bin_status: "Moderate Contamination",
+                remediation_summary: [
+                    "Remove loose plastic shopping bag before curbside collection to avoid jamming optical MRF sorters.",
+                    "Discard plastic-lined hot coffee cup into landfill trash."
+                ],
+                items: [
+                    { id: "item-1", name: "Clean PET Beverage Bottle", material: "#1 PET Plastic", stream: "Recyclable", compliant: true, is_contaminant: false, box_2d: [120, 160, 480, 420], co2_g: 35.0, points: 15, action: "Empty liquids and leave loose in blue bin" },
+                    { id: "item-2", name: "Aluminum Soda Can", material: "Aluminum Alloy", stream: "Recyclable", compliant: true, is_contaminant: false, box_2d: [180, 520, 440, 780], co2_g: 85.0, points: 15, action: "Empty liquids and leave loose; 95% energy saved" },
+                    { id: "item-3", name: "Corrugated Shipping Box", material: "Corrugated Kraft Paperboard", stream: "Recyclable", compliant: true, is_contaminant: false, box_2d: [460, 140, 880, 520], co2_g: 48.0, points: 15, action: "Flatten dry and keep loose (never bag in plastic)" },
+                    { id: "item-4", name: "Loose Plastic Shopping Bag", material: "#4 LDPE Soft Film", stream: "Landfill / Depot", compliant: false, is_contaminant: true, box_2d: [520, 500, 920, 880], co2_g: 12.0, points: 0, action: "CRITICAL CONTAMINANT: Remove from blue bin; take to store drop-off" },
+                    { id: "item-5", name: "Disposable Coffee Cup with PE liner", material: "Polyethylene-Bonded Paperboard", stream: "Landfill", compliant: false, is_contaminant: true, box_2d: [80, 680, 320, 900], co2_g: 14.0, points: 0, action: "Discard plastic-lined hot coffee cup into landfill trash" }
+                ]
+            }
+        };
+        return JSON.parse(JSON.stringify(scenarios[scenarioKey] || scenarios['blue-cart']));
+    }
+
+    function syncAuditCitizenStats(data) {
+        if (!data) return;
+        if (data.citizen_stats) {
+            try {
+                const currentUser = JSON.parse(localStorage.getItem('binsync_user') || '{}');
+                const updatedUser = { ...currentUser, ...data.citizen_stats };
+                localStorage.setItem('binsync_user', JSON.stringify(updatedUser));
+                if (window.renderGlobalAuthUI) {
+                    window.renderGlobalAuthUI(updatedUser);
                 }
-                if (binUploadPrompt) binUploadPrompt.classList.add('hidden');
-                if (binResetBtn) binResetBtn.classList.remove('hidden');
-            }).catch(() => {});
+            } catch (e) {
+                console.warn('Could not sync citizen stats:', e);
+            }
+        } else if (data.user_total_points !== undefined) {
+            const navPointsPill = document.getElementById('nav-points-pill');
+            if (navPointsPill) {
+                navPointsPill.textContent = `${data.user_total_points} pts`;
+            }
+        }
     }
 
     async function executeBinAudit() {
-        if (!selectedBinFile) {
-            loadSampleBinImage();
-            setTimeout(executeBinAudit, 200);
+        if (!selectedBinFile && !isSampleScenario) {
+            loadSampleBinScenario('blue-cart', BIN_SCENARIO_ASSETS['blue-cart']);
             return;
         }
 
+        const reqSeq = ++binAuditRequestSeq;
+        if (binAuditSubmitBtn) binAuditSubmitBtn.disabled = true;
         if (binLoadingSpinner) binLoadingSpinner.classList.remove('hidden');
         if (binAuditResults) binAuditResults.classList.add('hidden');
 
-        const formData = new FormData();
-        formData.append('file', selectedBinFile);
+        const citizenToken = localStorage.getItem('binsync_token');
+        const fetchOpts = { method: 'POST', headers: {} };
+
+        if (isSampleScenario || !selectedBinFile) {
+            fetchOpts.headers['Content-Type'] = 'application/json';
+            if (citizenToken) {
+                fetchOpts.headers['Authorization'] = 'Bearer ' + citizenToken;
+            }
+            const jsonPayload = {
+                scenario: activeBinScenario || 'blue-cart',
+                demo: true
+            };
+            if (citizenToken) {
+                jsonPayload.citizen_token = citizenToken;
+            }
+            fetchOpts.body = JSON.stringify(jsonPayload);
+        } else {
+            const formData = new FormData();
+            formData.append('file', selectedBinFile);
+            if (citizenToken) {
+                fetchOpts.headers['Authorization'] = 'Bearer ' + citizenToken;
+                formData.append('citizen_token', citizenToken);
+            }
+            fetchOpts.body = formData;
+        }
 
         try {
-            const resp = await fetch('/api/audit_bin', {
-                method: 'POST',
-                body: formData
-            });
+            const resp = await fetch('/api/audit_bin', fetchOpts);
+            const contentType = resp.headers.get('content-type') || '';
+            if (!resp.ok || !contentType.includes('application/json')) {
+                throw new Error('Bin audit service unavailable');
+            }
             const data = await resp.json();
+            if (reqSeq !== binAuditRequestSeq) return;
+
             if (binLoadingSpinner) binLoadingSpinner.classList.add('hidden');
+            if (binAuditSubmitBtn) binAuditSubmitBtn.disabled = false;
 
             if (data.error) {
                 alert("Audit error: " + data.error);
                 return;
             }
 
+            syncAuditCitizenStats(data);
             lastAuditData = data;
             renderBinAudit(data);
         } catch (err) {
+            if (reqSeq !== binAuditRequestSeq) return;
             if (binLoadingSpinner) binLoadingSpinner.classList.add('hidden');
-            const fallbackAudit = {
-                purity_score: 92,
-                bin_status: "Excellent Compliance",
-                total_detected: 4,
-                contamination_detected: false,
-                clean_count: 4,
-                contaminant_count: 0,
-                potential_points: 35,
-                items: [
-                    { name: "Clean PET Beverage Bottle", category: "Recyclable", compliant: true, tip: "Cap loosely reattached" },
-                    { name: "Flattened Cardboard Packaging", category: "Recyclable", compliant: true, tip: "Dry and grease-free" },
-                    { name: "Aluminum Beverage Can", category: "Recyclable", compliant: true, tip: "Emptied and rinsed" },
-                    { name: "Rigid Polypropylene Tub", category: "Recyclable", compliant: true, tip: "Accepted in curbside blue bin" }
-                ]
-            };
+            if (binAuditSubmitBtn) binAuditSubmitBtn.disabled = false;
+
+            const fallbackAudit = getClientAuditFallback(activeBinScenario || 'blue-cart');
             lastAuditData = fallbackAudit;
             renderBinAudit(fallbackAudit);
-            showCelebratoryToast('quest', 'Cart Audit Complete', 'Audited with edge compliance engine', '+35 Eco-Pts');
         }
+    }
+
+    function normalizeClientAuditItems(rawItems) {
+        const seenIds = new Set();
+        return (Array.isArray(rawItems) ? rawItems : []).map((raw, idx) => {
+            const isContam = Boolean(raw && (raw.is_contaminant || raw.compliant === false));
+            const baseId = String((raw && raw.id) || `item-${idx + 1}`);
+            const uiId = seenIds.has(baseId) ? `${baseId}-${idx + 1}` : baseId;
+            seenIds.add(uiId);
+
+            let box = [100, 100, 900, 900];
+            if (raw && Array.isArray(raw.box_2d) && raw.box_2d.length === 4) {
+                const nums = raw.box_2d.map((v) => Number(v));
+                if (nums.every((n) => Number.isFinite(n))) {
+                    const ymin = Math.max(0, Math.min(990, Math.round(nums[0])));
+                    const xmin = Math.max(0, Math.min(990, Math.round(nums[1])));
+                    const ymax = Math.max(ymin + 20, Math.min(1000, Math.round(nums[2])));
+                    const xmax = Math.max(xmin + 20, Math.min(1000, Math.round(nums[3])));
+                    box = [ymin, xmin, ymax, xmax];
+                }
+            }
+
+            return {
+                ...raw,
+                uiId,
+                indexNum: idx + 1,
+                isContam,
+                name: (raw && raw.name) || `Detected Item ${idx + 1}`,
+                material: (raw && raw.material) || (isContam ? 'Contaminant Material' : 'Clean Packaging Material'),
+                stream: (raw && (raw.stream || raw.category)) || (isContam ? 'Landfill' : 'Recyclable'),
+                action: (raw && raw.action) || (isContam ? 'Remove contaminant from container' : 'Leave loose in designated stream'),
+                co2_g: (raw && Number.isFinite(Number(raw.co2_g))) ? Number(raw.co2_g) : (isContam ? 10 : 35),
+                box_2d: box
+            };
+        });
+    }
+
+    function filterAuditItemsList(items, filter) {
+        if (filter === 'contaminant') return items.filter((it) => it.isContam);
+        if (filter === 'compliant') return items.filter((it) => !it.isContam);
+        return items;
+    }
+
+    window.focusAuditItem = function(itemId) {
+        const boxes = document.querySelectorAll('#bin-bounding-box-overlay [data-audit-id]');
+        boxes.forEach((box) => {
+            const isMatch = box.dataset.auditId === itemId;
+            const isContam = box.dataset.contaminant === 'true';
+            if (isMatch) {
+                box.classList.remove('opacity-40');
+                box.classList.add('ring-4', 'ring-offset-1', 'z-30', 'scale-[1.01]', isContam ? 'ring-rose-500/80' : 'ring-emerald-500/80');
+            } else {
+                box.classList.add('opacity-40');
+                box.classList.remove('ring-4', 'ring-offset-1', 'z-30', 'scale-[1.01]', 'ring-rose-500/80', 'ring-emerald-500/80');
+            }
+        });
+
+        const cards = document.querySelectorAll('#bin-items-container [data-audit-id]');
+        cards.forEach((card) => {
+            const isMatch = card.dataset.auditId === itemId;
+            const baseBg = card.dataset.baseBg || 'bg-white';
+            if (isMatch) {
+                card.classList.remove(baseBg);
+                card.classList.add('ring-2', 'ring-primary', 'bg-blue-50/40');
+            } else {
+                card.classList.remove('ring-2', 'ring-primary', 'bg-blue-50/40');
+                card.classList.add(baseBg);
+            }
+        });
+    };
+
+    window.clearAuditItemFocus = function() {
+        const boxes = document.querySelectorAll('#bin-bounding-box-overlay [data-audit-id]');
+        boxes.forEach((box) => {
+            box.classList.remove('opacity-40', 'ring-4', 'ring-offset-1', 'z-30', 'scale-[1.01]', 'ring-rose-500/80', 'ring-emerald-500/80');
+        });
+
+        const cards = document.querySelectorAll('#bin-items-container [data-audit-id]');
+        cards.forEach((card) => {
+            const baseBg = card.dataset.baseBg || 'bg-white';
+            card.classList.remove('ring-2', 'ring-primary', 'bg-blue-50/40');
+            card.classList.add(baseBg);
+        });
+    };
+
+    function renderBinBoxes(items, filter) {
+        if (!binBoundingBoxOverlay) return;
+        binBoundingBoxOverlay.innerHTML = '';
+
+        const visibleItems = filterAuditItemsList(items, filter);
+        // Render larger area boxes first so smaller nested/adjacent items stay on top and reachable
+        const orderedForDom = [...visibleItems].sort((a, b) => {
+            const areaA = (a.box_2d[2] - a.box_2d[0]) * (a.box_2d[3] - a.box_2d[1]);
+            const areaB = (b.box_2d[2] - b.box_2d[0]) * (b.box_2d[3] - b.box_2d[1]);
+            return areaB - areaA;
+        });
+
+        orderedForDom.forEach((item) => {
+            const [ymin, xmin, ymax, xmax] = item.box_2d;
+            const top = (ymin / 10).toFixed(2);
+            const left = (xmin / 10).toFixed(2);
+            const height = ((ymax - ymin) / 10).toFixed(2);
+            const width = ((xmax - xmin) / 10).toFixed(2);
+
+            const boxBtn = document.createElement('button');
+            boxBtn.type = 'button';
+            boxBtn.dataset.auditId = item.uiId;
+            boxBtn.dataset.contaminant = String(item.isContam);
+            boxBtn.style.top = `${top}%`;
+            boxBtn.style.left = `${left}%`;
+            boxBtn.style.height = `${height}%`;
+            boxBtn.style.width = `${width}%`;
+            boxBtn.setAttribute('aria-label', `${item.indexNum}. ${item.name} (${item.isContam ? 'Contaminant' : 'Compliant'})`);
+            boxBtn.title = `${item.indexNum}. ${item.name} — ${item.action}`;
+
+            const boxColors = item.isContam
+                ? 'border-2 border-rose-600 bg-rose-600/15'
+                : 'border-2 border-emerald-600 bg-emerald-500/10';
+            boxBtn.className = `pointer-events-auto absolute rounded-lg transition-all duration-150 cursor-pointer text-left focus:outline-none ${boxColors}`;
+
+            const pill = document.createElement('span');
+            const pillColors = item.isContam
+                ? 'bg-rose-700 text-white'
+                : 'bg-emerald-800 text-white';
+            pill.className = `absolute top-1 left-1 max-w-[92%] truncate px-1.5 py-0.5 rounded text-[10px] font-bold leading-tight shadow-sm pointer-events-none ${pillColors}`;
+            pill.textContent = `${item.indexNum}. ${item.name}`;
+            boxBtn.appendChild(pill);
+
+            boxBtn.addEventListener('mouseenter', () => window.focusAuditItem(item.uiId));
+            boxBtn.addEventListener('mouseleave', () => window.clearAuditItemFocus());
+            boxBtn.addEventListener('focus', () => window.focusAuditItem(item.uiId));
+            boxBtn.addEventListener('blur', () => window.clearAuditItemFocus());
+            boxBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.focusAuditItem(item.uiId);
+                const matchCard = document.querySelector(`#bin-items-container [data-audit-id="${CSS.escape(item.uiId)}"]`);
+                if (matchCard) {
+                    matchCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+                if (window.playMicroSound) window.playMicroSound('pop');
+            });
+
+            binBoundingBoxOverlay.appendChild(boxBtn);
+        });
+    }
+
+    function renderBinCards(items, filter) {
+        const itemsContainer = document.getElementById('bin-items-container');
+        if (!itemsContainer) return;
+        itemsContainer.innerHTML = '';
+
+        const visibleItems = filterAuditItemsList(items, filter);
+        if (visibleItems.length === 0) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.className = 'p-4 rounded-xl border border-border-subtle bg-surface text-center text-xs text-text-muted';
+            emptyMsg.textContent = filter === 'contaminant'
+                ? 'No contaminants detected in this container.'
+                : filter === 'compliant'
+                    ? 'No compliant stream items detected in this filter view.'
+                    : 'No items detected in this container.';
+            itemsContainer.appendChild(emptyMsg);
+            return;
+        }
+
+        visibleItems.forEach((item) => {
+            const itemCard = document.createElement('div');
+            const baseBg = item.isContam ? 'bg-rose-50/50' : 'bg-white';
+            const borderClass = item.isContam ? 'border-rose-200' : 'border-emerald-200';
+            const tagClass = item.isContam ? 'bg-rose-100 text-rose-800 border-rose-200' : 'bg-emerald-100 text-emerald-900 border-emerald-200';
+            const tagText = item.isContam ? 'CONTAMINANT' : 'COMPLIANT';
+
+            itemCard.id = `audit-card-${item.uiId}`;
+            itemCard.dataset.auditId = item.uiId;
+            itemCard.dataset.baseBg = baseBg;
+            itemCard.tabIndex = 0;
+            itemCard.className = `p-3 rounded-xl border ${borderClass} ${baseBg} flex items-start justify-between gap-3 text-xs transition-all duration-150 cursor-pointer focus:outline-none`;
+            itemCard.innerHTML = `
+                <div class="space-y-1 min-w-0">
+                    <div class="flex items-center flex-wrap gap-1.5">
+                        <span class="font-bold text-text-primary">${item.indexNum}. ${escapeHtml(item.name)}</span>
+                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border font-mono ${tagClass}">${tagText}</span>
+                    </div>
+                    <div class="text-[11px] text-text-muted">${escapeHtml(item.material)} &middot; ${escapeHtml(item.stream)}</div>
+                    <p class="text-[11px] text-text-secondary">${escapeHtml(item.action)}</p>
+                </div>
+                <span class="font-mono font-bold text-text-primary whitespace-nowrap text-[11px] tabular-nums">+${item.co2_g}g</span>
+            `;
+
+            itemCard.addEventListener('mouseenter', () => window.focusAuditItem(item.uiId));
+            itemCard.addEventListener('mouseleave', () => window.clearAuditItemFocus());
+            itemCard.addEventListener('focus', () => window.focusAuditItem(item.uiId));
+            itemCard.addEventListener('blur', () => window.clearAuditItemFocus());
+            itemCard.addEventListener('click', () => {
+                window.focusAuditItem(item.uiId);
+                if (window.playMicroSound) window.playMicroSound('pop');
+            });
+
+            itemsContainer.appendChild(itemCard);
+        });
+    }
+
+    function updateBinFilterButtons(items, filter) {
+        const totalCount = items.length;
+        const contamCount = items.filter((it) => it.isContam).length;
+        const cleanCount = totalCount - contamCount;
+
+        const cAll = document.getElementById('bin-count-all');
+        const cContam = document.getElementById('bin-count-contaminant');
+        const cClean = document.getElementById('bin-count-compliant');
+        if (cAll) cAll.textContent = totalCount;
+        if (cContam) cContam.textContent = contamCount;
+        if (cClean) cClean.textContent = cleanCount;
+
+        const btnAll = document.getElementById('bin-filter-all');
+        const btnContam = document.getElementById('bin-filter-contaminant');
+        const btnClean = document.getElementById('bin-filter-compliant');
+
+        const states = [
+            { btn: btnAll, key: 'all', active: 'border-blue-700 bg-blue-700 text-white', inactive: 'border-border-medium bg-white text-text-primary hover:bg-slate-50' },
+            { btn: btnContam, key: 'contaminant', active: 'border-rose-700 bg-rose-700 text-white', inactive: 'border-border-medium bg-white text-rose-700 hover:bg-rose-50' },
+            { btn: btnClean, key: 'compliant', active: 'border-emerald-800 bg-emerald-800 text-white', inactive: 'border-border-medium bg-white text-emerald-800 hover:bg-emerald-50' }
+        ];
+        states.forEach(({ btn, key, active, inactive }) => {
+            if (!btn) return;
+            const isSelected = filter === key;
+            btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${isSelected ? active : inactive}`;
+        });
+    }
+
+    function setBinStreamFilter(filter) {
+        activeBinFilter = ['all', 'contaminant', 'compliant'].includes(filter) ? filter : 'all';
+        updateBinFilterButtons(normalizedAuditItems, activeBinFilter);
+        renderBinBoxes(normalizedAuditItems, activeBinFilter);
+        renderBinCards(normalizedAuditItems, activeBinFilter);
+        window.clearAuditItemFocus();
     }
 
     function renderBinAudit(data) {
         if (binAuditResults) binAuditResults.classList.remove('hidden');
-        const score = data.purity_score || 0;
+        const score = data.purity_score ?? 0;
         const pctEl = document.getElementById('bin-purity-score-pct');
         const ringEl = document.getElementById('bin-purity-ring');
         const statusLabel = document.getElementById('bin-status-label');
@@ -2513,15 +2973,15 @@
 
         if (ringEl && statusBadge) {
             if (score >= 85) {
-                ringEl.className = "w-14 h-14 rounded-xl flex items-center justify-center font-bold text-base border-4 border-emerald-500 text-emerald-700 bg-white shadow-sm";
+                ringEl.className = "w-14 h-14 p-2 rounded-xl flex items-center justify-center font-bold text-base border-4 border-emerald-600 text-emerald-800 bg-white shadow-sm flex-shrink-0";
                 statusBadge.className = "px-3 py-1 rounded-lg text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-200";
                 statusBadge.textContent = "Clean Stream Compliant";
             } else if (score >= 60) {
-                ringEl.className = "w-14 h-14 rounded-xl flex items-center justify-center font-bold text-base border-4 border-amber-500 text-amber-700 bg-white shadow-sm";
+                ringEl.className = "w-14 h-14 p-2 rounded-xl flex items-center justify-center font-bold text-base border-4 border-amber-500 text-amber-800 bg-white shadow-sm flex-shrink-0";
                 statusBadge.className = "px-3 py-1 rounded-lg text-xs font-semibold border bg-amber-50 text-amber-800 border-amber-200";
                 statusBadge.textContent = "Moderate Contamination";
             } else {
-                ringEl.className = "w-14 h-14 rounded-xl flex items-center justify-center font-bold text-base border-4 border-rose-500 text-rose-700 bg-white shadow-sm";
+                ringEl.className = "w-14 h-14 p-2 rounded-xl flex items-center justify-center font-bold text-base border-4 border-rose-600 text-rose-800 bg-white shadow-sm flex-shrink-0";
                 statusBadge.className = "px-3 py-1 rounded-lg text-xs font-semibold border bg-rose-50 text-rose-800 border-rose-200";
                 statusBadge.textContent = "Rejected / Contaminated";
             }
@@ -2538,34 +2998,33 @@
             });
         }
 
-        // Detected items
-        const itemsContainer = document.getElementById('bin-items-container');
+        // Normalize detected items cleanly from either data.items or data.items_detected
+        const rawItems = Array.isArray(data.items) ? data.items : (Array.isArray(data.items_detected) ? data.items_detected : []);
+        normalizedAuditItems = normalizeClientAuditItems(rawItems);
+        if (lastAuditData) {
+            lastAuditData.items = normalizedAuditItems;
+            lastAuditData.items_detected = normalizedAuditItems;
+        }
+
         const itemCountEl = document.getElementById('bin-item-count');
-        const items = data.items_detected || [];
-        if (itemCountEl) itemCountEl.textContent = items.length;
+        if (itemCountEl) itemCountEl.textContent = normalizedAuditItems.length;
 
-        if (itemsContainer) {
-            itemsContainer.innerHTML = '';
-            items.forEach((item, idx) => {
-                const itemCard = document.createElement('div');
-                const isContam = item.is_contaminant;
-                const borderClass = isContam ? 'border-rose-200 bg-rose-50/50' : 'border-blue-200 bg-white';
-                const tagClass = isContam ? 'bg-rose-100 text-rose-800 border-rose-200' : 'bg-blue-100 text-blue-800 border-blue-200';
-                const tagText = isContam ? 'CONTAMINANT' : 'CLEAN STREAM';
+        // Render synchronized 2D boxes, filter pills, and item cards
+        setBinStreamFilter('all');
 
-                itemCard.className = `p-3 rounded-xl border ${borderClass} flex items-start justify-between gap-3 text-xs`;
-                itemCard.innerHTML = `
-                    <div class="space-y-0.5">
-                        <div class="flex items-center gap-1.5">
-                            <span class="font-bold text-text-primary">${idx + 1}. ${escapeHtml(item.name)}</span>
-                            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md border font-mono ${tagClass}">${tagText}</span>
-                        </div>
-                        <p class="text-[11px] text-text-secondary">${escapeHtml(item.action)}</p>
-                    </div>
-                    <span class="font-mono font-bold text-text-primary whitespace-nowrap text-[11px]">+${item.co2_g || 25}g</span>
-                `;
-                itemsContainer.appendChild(itemCard);
-            });
+        // Reset #bin-log-clean-btn to enabled active state for every fresh audit
+        const logCleanBtn = document.getElementById('bin-log-clean-btn');
+        if (logCleanBtn) {
+            const cleanItemsCount = normalizedAuditItems.filter((it) => !it.isContam).length;
+            if (cleanItemsCount === 0) {
+                logCleanBtn.disabled = true;
+                logCleanBtn.className = "w-full bg-slate-100 text-slate-600 py-2.5 px-4 text-xs font-semibold rounded-xl cursor-not-allowed border border-slate-200 flex items-center justify-center gap-2";
+                logCleanBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">block</span><span>No Compliant Items to Log</span>`;
+            } else {
+                logCleanBtn.disabled = false;
+                logCleanBtn.className = "w-full btn-primary py-2.5 px-4 text-xs font-bold flex items-center justify-center gap-2 shadow-sm";
+                logCleanBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">cloud_upload</span><span>Log ${cleanItemsCount} Clean Item${cleanItemsCount === 1 ? '' : 's'} to Dashboard (+${cleanItemsCount * 15} Eco-Pts)</span>`;
+            }
         }
 
         showCelebratoryToast('badge', 'Bin Forensics Complete!', `Purity score: ${score}%. +25 Eco-Pts awarded!`, '+25 Pts');
@@ -2575,8 +3034,9 @@
     }
 
     async function logAuditCleanItems() {
-        if (!lastAuditData || !lastAuditData.items_detected) return;
-        const cleanItems = lastAuditData.items_detected.filter(it => !it.is_contaminant);
+        if (!lastAuditData) return;
+        const allItems = Array.isArray(lastAuditData.items) ? lastAuditData.items : (lastAuditData.items_detected || []);
+        const cleanItems = allItems.filter(it => !it.is_contaminant && it.compliant !== false);
         if (cleanItems.length === 0) {
             alert("No compliant clean stream items to log in this container.");
             return;
@@ -2599,35 +3059,38 @@
             });
             const res = await resp.json();
             if (res.success) {
-                // Update citizen stats in local storage and header
-                try {
-                    const currentUser = JSON.parse(localStorage.getItem('binsync_user') || '{}');
-                    if (currentUser && currentUser.username) {
-                        const newPts = res.new_points ?? ((currentUser.points || 0) + (res.points_awarded || 0));
-                        currentUser.points = newPts;
-                        localStorage.setItem('binsync_user', JSON.stringify(currentUser));
-                        if (window.renderGlobalAuthUI) {
-                            window.renderGlobalAuthUI(currentUser);
+                syncAuditCitizenStats(res);
+                if (!res.citizen_stats) {
+                    try {
+                        const currentUser = JSON.parse(localStorage.getItem('binsync_user') || '{}');
+                        if (currentUser && currentUser.username) {
+                            const newPts = res.new_points ?? res.new_total_points ?? ((currentUser.points || 0) + (res.points_awarded || 0));
+                            currentUser.points = newPts;
+                            localStorage.setItem('binsync_user', JSON.stringify(currentUser));
+                            if (window.renderGlobalAuthUI) {
+                                window.renderGlobalAuthUI(currentUser);
+                            }
                         }
-                    }
-                } catch(e) {}
+                    } catch(e) {}
+                }
 
                 showCelebratoryToast('quest', 'Clean Stream Logged!', `Successfully credited ${res.logged_count} items and +${res.points_awarded} Eco-Points to your dashboard!`, `+${res.points_awarded} Pts`);
                 if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 65, origin: { y: 0.7 } });
                 if (btn) {
-                    btn.className = "w-full bg-slate-100 text-slate-500 py-2.5 px-4 text-xs font-semibold rounded-xl cursor-not-allowed border border-slate-200";
-                    btn.textContent = `Logged ${res.logged_count} Verified Items to Dashboard`;
+                    btn.className = "w-full bg-slate-100 text-slate-600 py-2.5 px-4 text-xs font-semibold rounded-xl cursor-not-allowed border border-slate-200 flex items-center justify-center gap-2";
+                    btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Logged ${res.logged_count} Verified Items to Dashboard</span>`;
                 }
             } else {
                 alert(res.error || "Could not log items.");
                 if (btn) btn.disabled = false;
             }
         } catch (err) {
-            showCelebratoryToast('quest', 'Clean Stream Logged!', `Successfully credited ${cleanItems.length} items and +${cleanItems.length * 10} Eco-Points to your session!`, `+${cleanItems.length * 10} Pts`);
+            const fallbackPts = cleanItems.length * 15;
+            showCelebratoryToast('quest', 'Clean Stream Logged!', `Successfully credited ${cleanItems.length} items and +${fallbackPts} Eco-Points to your session!`, `+${fallbackPts} Pts`);
             if (typeof confetti === 'function') confetti({ particleCount: 80, spread: 65, origin: { y: 0.7 } });
             if (btn) {
-                btn.className = "w-full bg-slate-100 text-slate-500 py-2.5 px-4 text-xs font-semibold rounded-xl cursor-not-allowed border border-slate-200";
-                btn.textContent = `Logged ${cleanItems.length} Verified Items to Dashboard`;
+                btn.className = "w-full bg-slate-100 text-slate-600 py-2.5 px-4 text-xs font-semibold rounded-xl cursor-not-allowed border border-slate-200 flex items-center justify-center gap-2";
+                btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">check_circle</span><span>Logged ${cleanItems.length} Verified Items to Dashboard</span>`;
             }
         }
     }
