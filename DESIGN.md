@@ -7,7 +7,7 @@ BinSync adopts a high-precision **Nordic Glacier Climate Tech** visual identity 
 1. **Precision & Objectivity**: Modern, clean, and free of greenwashing or heavy visual sludge. High legibility and crisp geometry communicate trustworthy, verified circular metrics.
 2. **Direct Action First Viewport**: An immediate central AI scanner and dropzone inspired by clean utility search interfaces, complete with one-click demo presets.
 3. **No Kicker/Eyebrow Pollution**: Headings carry their own typographic authority without decorative uppercase eyebrow pill badges floating above them.
-4. **Crisp Glacier Elevation**: Neutral, subtle elevation shadows (`0 2px 8px -2px rgba(0, 0, 0, 0.04)`) replace colored glow halos or harsh neobrutalist borders.
+4. **Crisp Glacier Elevation & Atmospheric Horizon**: An atmospheric ice-sky ground (`linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 38%, #F1F5F9 100%)`) paired with a fade-masked architectural dot grid (`28px` pitch) and hairline cards (`1px solid #E2E8F0` with neutral layered shadows `0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 12px 24px -8px rgba(15, 23, 42, 0.04)`) replace blurred neon blobs, white inset glare, and colored glow halos.
 
 ---
 
@@ -16,55 +16,57 @@ BinSync adopts a high-precision **Nordic Glacier Climate Tech** visual identity 
 ### Brand Core
 - **Electric Precision Cobalt (`#2563EB`)**:
   - RGB: `37, 99, 235`
-  - Role: Primary brand action color, primary CTA buttons (`.btn-primary`), key indicators, active navigation tabs.
+  - Role: Primary button fill (`.btn-primary`, 5.17:1 with `#FFFFFF`), focus indicators, progress bars.
 - **Deep Royal Cobalt (`#1D4ED8`)**:
   - RGB: `29, 78, 216`
-  - Role: Primary button hover states, high-emphasis active elements.
+  - Role: High-contrast primary ink (`.text-primary`, 6.7:1 on white / 6.1:1 on `#EFF6FF`), active solid containers (`.bg-primary` with `#FFFFFF` text), primary button hover states, accessible focus outlines (`2px solid #1D4ED8`).
 - **Ice Blue Tint (`#EFF6FF`)**:
   - RGB: `239, 246, 255`
-  - Role: Subtle pill backgrounds, active tab highlights, crystalline icon containers.
+  - Role: Subtle pill backgrounds, active tab highlights, crystalline icon containers, horizon top wash.
 - **Solar Amber Gold (`#F59E0B` / `#D97706`)**:
   - RGB: `245, 158, 11`
-  - Role: Streaks, fire indicators, milestone badges, secondary CTA (`.btn-solar`).
+  - Role: Streaks, milestone badges, secondary CTA (`.btn-solar` paired with high-contrast `#0F172A` obsidian slate ink for 9.2:1 WCAG AAA contrast).
 
 ### Surfaces & Grounds
 - **Glacier Ice-White Canvas (`#F8FAFC` / Slate-50)**:
-  - Role: Clean, airy page ground with subtle cool crystalline temperature.
-- **Pristine Card White (`#FFFFFF`)**:
-  - Role: Floating card surfaces (`.eco-card`), workstation panels, inputs.
+  - Role: Clean, airy page ground with subtle cool crystalline horizon wash (`#EFF6FF` -> `#F8FAFC` -> `#F1F5F9`).
+- **Pristine Card White (`#FFFFFF` / `rgba(255, 255, 255, 0.94)`)**:
+  - Role: Floating card surfaces (`.eco-card`, `.glass-card`, `.taste-card`), workstation panels, inputs.
 - **Ice Slate Inset (`#F1F5F9` / Slate-100)**:
-  - Role: Demo presets, table headers, secondary surfaces.
+  - Role: Demo presets, table headers, secondary surfaces, scrollbar track.
 - **Glacier Border Line (`#E2E8F0` / Slate-200 & `#CBD5E1` / Slate-300)**:
-  - Role: Soft dividing lines, input borders, card outlines.
+  - Role: Crisp `1px` hairline card outlines (`#E2E8F0`), hover border emphasis (`#CBD5E1` or `#93C5FD` on links), input borders.
 - **Obsidian Slate Footer (`#0B1120` / `#0F172A`)**:
   - Role: Deep high-contrast dark footer and dark status badges.
 
 ### Typography Colors
 - **Obsidian Graphite (`#0F172A` / Slate-900)**:
-  - Role: Headlines, titles, and high-impact numerals. 15:1 contrast against `#F8FAFC`.
+  - Role: Headlines, titles, `.btn-solar` ink, and high-impact numerals. 15:1+ contrast against `#F8FAFC`.
 - **Cool Charcoal Slate (`#334155` / Slate-700)**:
   - Role: Body paragraphs, secondary descriptions.
 - **Glacier Muted Slate (`#64748B` / Slate-500)**:
-  - Role: Captions, helper text, timestamps.
+  - Role: Captions, helper text, timestamps (using `#94A3B8` Slate-400 on dark `#0B1120` surfaces for >7:1 contrast).
 
 ### Municipal Waste Streams
-- **Recyclable (Curbside Blue)**: Text `#0284C7` · Ground `#F0F9FF` · Border `#BAE6FD`
-- **Compost (Glacier Teal)**: Text `#0D9488` · Ground `#F0FDFA` · Border `#99F6E4`
-- **Landfill (Managed Slate)**: Text `#475569` · Ground `#F8FAFC` · Border `#E2E8F0`
-- **Specialty / Drop-off (Solar Amber)**: Text `#D97706` · Ground `#FFFBEB` · Border `#FDE68A`
+- **Recyclable (Curbside Blue)**: Text `#0284C7` / `#1D4ED8` · Ground `#F0F9FF` · Border `#BAE6FD`
+- **Compost (Glacier Teal)**: Text `#0F766E` / `#0D9488` · Ground `#F0FDFA` · Border `#99F6E4`
+- **Landfill (Managed Slate)**: Text `#334155` / `#475569` · Ground `#F8FAFC` · Border `#E2E8F0`
+- **Specialty / Drop-off (Solar Amber)**: Text `#92400E` / `#B45309` · Ground `#FFFBEB` · Border `#FDE68A`
 
 ---
 
 ## Typography Hierarchy
-- **Primary Stack**: `Geist`, `Inter`, `-apple-system`, `sans-serif`
-- **Headlines**: Black/heavy weights (`font-black`), tracking tight (`tracking-tight`), leading `1.08` to `1.15`.
+- **Primary Stack**: `Plus Jakarta Sans`, `Inter`, `-apple-system`, `BlinkMacSystemFont`, `sans-serif`
+- **Headlines**: Semibold and bold weights (`font-semibold` / `font-bold`, 600–700), tight tracking (`-0.03em`), leading `1.12` to `1.2`.
 - **Body**: Regular and medium weights (`font-normal`, `font-medium`), comfortable leading for fast scanning.
-- **Monospace**: `ui-monospace`, `Menlo`, `monospace` for grams of CO₂, percentages, and citizen IDs.
+- **Monospace**: `JetBrains Mono`, `ui-monospace`, `SFMono-Regular`, `Menlo`, `monospace` with `tabular-nums` for grams of CO₂, percentages, and citizen points.
 
 ---
 
-## Reusable Utility Classes
-- `.eco-card`: Clean white container with `#E2E8F0` border, `rounded-2xl` or `rounded-3xl`, and neutral elevation shadow.
-- `.btn-primary`: Electric Precision Cobalt rounded pill with soft tactile lift on hover.
-- `.btn-secondary`: Crisp white rounded pill with slate border and hover state.
-- `.btn-solar`: Solar Amber button for energetic calls to action.
+## Browser Surfaces & Reusable Utility Classes
+- **Browser Surfaces**: Thin custom slate scrollbar (`#CBD5E1` thumb on `#F1F5F9` track), accessible `:focus-visible` outline (`2px solid #1D4ED8`, `2px` offset), `3px` underline offset on links, `#1D4ED8` input caret, and `tabular-nums` numerals.
+- `.eco-card`: Clean white container with `#E2E8F0` hairline border, `rounded-2xl` or `rounded-3xl`, and neutral elevation shadow.
+- `.glass-card`, `.taste-card`: Translucent white surface (`rgba(255, 255, 255, 0.94)` + `12px` blur), `1px solid #E2E8F0` hairline, neutral layered shadow, subtle `-2px` hover lift with `#CBD5E1` border (`#93C5FD` on interactive anchor cards).
+- `.btn-primary`: Precision Cobalt (`#2563EB` -> `#1D4ED8` hover) rounded button with `#FFFFFF` ink and soft neutral lift.
+- `.btn-secondary`: Crisp white button with `#CBD5E1` border and `#1D4ED8` hover state on `#EFF6FF`.
+- `.btn-solar`: Solar Amber (`#F59E0B` -> `#D97706` hover) button with `#0F172A` high-contrast ink (9.2:1).

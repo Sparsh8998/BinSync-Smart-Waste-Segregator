@@ -141,13 +141,14 @@
 
         /* ── Nordic Arctic Glacier Custom Utilities ── */
         .text-primary {
-            color: #2563EB !important;
+            color: #1D4ED8 !important;
         }
         .bg-primary {
-            background-color: #2563EB !important;
+            background-color: #1D4ED8 !important;
+            color: #FFFFFF;
         }
         .border-primary {
-            border-color: #2563EB !important;
+            border-color: #1D4ED8 !important;
         }
         .bg-primary-light {
             background-color: #EFF6FF !important;
@@ -158,7 +159,7 @@
             border: 1px solid #E2E8F0;
             border-radius: 1.5rem;
             box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .eco-card:hover {
             border-color: #CBD5E1;
@@ -181,7 +182,7 @@
         }
         .btn-primary:hover {
             background-color: #1D4ED8;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
             transform: translateY(-1px);
         }
         .btn-secondary {
@@ -194,43 +195,51 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
             cursor: pointer;
             min-height: 44px;
         }
         .btn-secondary:hover {
-            border-color: #2563EB;
+            border-color: #1D4ED8;
             background-color: #EFF6FF;
-            color: #2563EB;
+            color: #1D4ED8;
             transform: translateY(-1px);
         }
 
-        /* ── Boreal Aurora & Glassmorphic Depth System ── */
+        /* ── Nordic Glacier Atmospheric Horizon & Hairline Elevation ── */
         .aurora-mesh-canvas {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
-            background: radial-gradient(circle at 14% 16%, rgba(186, 230, 253, 0.5) 0%, transparent 45%),
-                        radial-gradient(circle at 86% 22%, rgba(204, 251, 241, 0.45) 0%, transparent 42%),
-                        radial-gradient(circle at 50% 68%, rgba(254, 243, 199, 0.38) 0%, transparent 48%),
-                        #F8FAFC;
+            background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 38%, #F1F5F9 100%);
+        }
+        .glacier-grid-layer {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 45%, transparent 82%);
+            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 45%, transparent 82%);
         }
 
         .glass-card, .taste-card {
-            background: rgba(255, 255, 255, 0.85) !important;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.75) !important;
-            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02) !important;
+            background: rgba(255, 255, 255, 0.94) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 12px 24px -8px rgba(15, 23, 42, 0.04) !important;
             border-radius: 1.25rem;
             transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
         }
         .glass-card:hover, .taste-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(37, 99, 235, 0.3) !important;
-            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 1), 0 16px 32px -6px rgba(15, 23, 42, 0.08), 0 6px 12px -2px rgba(15, 23, 42, 0.03) !important;
+            border-color: #CBD5E1 !important;
+            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03) !important;
+        }
+        a.glass-card:hover, a.taste-card:hover {
+            border-color: #93C5FD !important;
         }
         .taste-photo-frame {
             overflow: hidden;
@@ -246,20 +255,20 @@
         }
         .btn-solar {
             background-color: #F59E0B;
-            color: #FFFFFF;
+            color: #0F172A !important;
             padding: 0.65rem 1.4rem;
             border-radius: 0.75rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.15s ease, transform 0.15s ease;
+            transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
             cursor: pointer;
             min-height: 44px;
         }
         .btn-solar:hover {
             background-color: #D97706;
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
             transform: translateY(-1px);
         }
 
@@ -282,29 +291,50 @@
         .stagger-3 { animation-delay: 240ms; }
         .stagger-4 { animation-delay: 320ms; }
 
-        @keyframes shimmer-move {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(200%); }
-        }
         .progress-shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        .progress-shimmer::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-            animation: shimmer-move 2.2s infinite ease-in-out;
-            pointer-events-none;
+            transition: width 0.7s ease-out;
         }
 
-        @keyframes subtle-pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.75; transform: scale(0.98); }
+        .mobile-scan-fab {
+            width: 3.5rem;
+            height: 3.5rem;
+            padding: 0.75rem;
         }
-        .pulse-subtle {
-            animation: subtle-pulse 2.4s infinite ease-in-out;
+
+        /* ── Browser Surface Polish ── */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #CBD5E1 #F1F5F9;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+            border: 2px solid #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        a {
+            text-underline-offset: 3px;
+        }
+        input, textarea {
+            caret-color: #1D4ED8;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid #1D4ED8;
+            outline-offset: 2px;
         }
 
         /* ── Universal Scroll-Reveal Directions ── */
@@ -390,25 +420,23 @@
 </head>
 <body class="bg-surface text-text-primary font-sans min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-950">
 
-<!-- Top Fixed Glowing Progress Bar -->
-<div id="scroll-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-primary via-teal-500 to-solar z-[100] w-0 transition-[width] duration-75 ease-out pointer-events-none shadow-[0_0_12px_rgba(37,99,235,0.6)]"></div>
+<!-- Top Fixed Reading Progress Bar -->
+<div id="scroll-progress-bar" class="fixed top-0 left-0 h-[2px] bg-primary z-[100] w-0 transition-[width] duration-75 ease-out pointer-events-none"></div>
 
-<!-- Ambient Boreal Aurora Mesh Canvas -->
+<!-- Nordic Glacier Atmospheric Horizon Canvas -->
 <div id="aurora-mesh-canvas" class="aurora-mesh-canvas fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <div id="ambient-orb-1" class="absolute -top-[10%] -left-[10%] w-[55vw] h-[55vw] max-w-[750px] max-h-[750px] rounded-full bg-gradient-to-br from-[#BAE6FD]/45 via-[#99F6E4]/30 to-transparent blur-[90px] transform-gpu will-change-transform"></div>
-    <div id="ambient-orb-2" class="absolute top-[35%] -right-[15%] w-[60vw] h-[60vw] max-w-[850px] max-h-[850px] rounded-full bg-gradient-to-bl from-[#FEF08A]/28 via-[#BAE6FD]/35 to-transparent blur-[110px] transform-gpu will-change-transform"></div>
-    <div id="ambient-orb-3" class="absolute -bottom-[15%] left-[20%] w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full bg-gradient-to-tr from-[#99F6E4]/35 via-[#BAE6FD]/25 to-transparent blur-[100px] transform-gpu will-change-transform"></div>
+    <div class="glacier-grid-layer"></div>
 </div>
 
 <!-- Nordic Arctic Glacier Frosted Header -->
-<header id="main-header" class="sticky top-0 z-50 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-white/60 h-16 sm:h-20 flex items-center shadow-sm">
+<header id="main-header" class="sticky top-0 z-50 transition-[height,background-color,box-shadow] duration-300 bg-white/85 backdrop-blur-md border-b border-border-subtle h-16 sm:h-20 flex items-center shadow-sm">
     <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 w-full flex items-center justify-between">
         <!-- Brand Logo -->
         <a href="{{ url_for('home') }}" class="flex items-center gap-2.5 sm:gap-3 hover:opacity-90 transition-opacity flex-shrink-0">
             <img src="{{ url_for('static', filename='img/logo-icon.svg') }}" alt="BinSync Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-sm">
             <div class="flex flex-col">
                 <span class="text-lg sm:text-xl font-bold tracking-tight text-text-primary leading-none">Bin<span class="text-primary">Sync</span></span>
-                <span class="text-[9px] font-medium text-text-muted tracking-wider mt-0.5">Packaging Intelligence</span>
+                <span class="text-[10px] font-medium text-text-muted mt-0.5">Packaging Intelligence</span>
             </div>
         </a>
 
@@ -438,19 +466,19 @@
         <!-- Right Side: User Profile / Action -->
         <div class="flex items-center gap-2 sm:gap-3" id="header-user-slot">
             <div id="nav-auth-user" class="{% if not user %}hidden{% else %}flex{% endif %} items-center gap-2 sm:gap-3">
-                <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-border-subtle hover:border-primary/40 transition" id="nav-user-badge">
+                <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-border-subtle hover:border-primary/40 transition-colors" id="nav-user-badge">
                     <span id="nav-avatar-letter" class="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
                         {{ user.username[0]|upper if user else 'C' }}
                     </span>
                     <span id="nav-username" class="hidden sm:inline text-xs font-bold text-text-primary">{{ user.username if user else '' }}</span>
-                    <span id="nav-points-pill" class="text-xs font-mono font-semibold text-primary bg-primary-light px-2 py-0.5 rounded-md">{{ user.points if user else 0 }} pts</span>
+                    <span id="nav-points-pill" class="text-xs font-mono font-semibold text-primary bg-primary-light px-2 py-0.5 rounded-md tabular-nums">{{ user.points if user else 0 }} pts</span>
                 </a>
-                <button type="button" onclick="signOutCitizen(event)" title="Log out" class="hidden sm:inline text-xs font-semibold text-text-muted hover:text-rose-600 px-2 py-1 transition cursor-pointer" id="nav-signout-btn">
+                <button type="button" onclick="signOutCitizen(event)" title="Log out" class="hidden sm:inline text-xs font-semibold text-text-muted hover:text-rose-600 px-2 py-1 transition-colors cursor-pointer" id="nav-signout-btn">
                     Sign Out
                 </button>
             </div>
             <div id="nav-auth-guest" class="{% if user %}hidden{% else %}flex{% endif %} items-center gap-2 sm:gap-3">
-                <a href="{{ url_for('login') }}" class="text-xs sm:text-sm font-semibold text-text-secondary hover:text-primary px-2.5 sm:px-3 py-1.5 sm:py-2 transition" id="nav-signin-link">
+                <a href="{{ url_for('login') }}" class="text-xs sm:text-sm font-semibold text-text-secondary hover:text-primary px-2.5 sm:px-3 py-1.5 sm:py-2 transition-colors" id="nav-signin-link">
                     Sign In
                 </a>
                 <a href="{{ url_for('classifier') }}" class="hidden sm:inline-flex btn-primary py-2 px-4 sm:px-5 text-xs sm:text-sm font-bold items-center gap-1.5 shadow-sm" id="nav-scan-cta">
@@ -460,19 +488,19 @@
             </div>
 
             <!-- Web Audio Micro-Haptic Mute/Unmute Toggle -->
-            <button type="button" id="sound-toggle-btn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-surface-container border border-border-subtle hover:border-primary/40 text-text-secondary hover:text-primary transition flex items-center justify-center focus:outline-none" title="Toggle Sound Feedback">
+            <button type="button" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle Sound Feedback" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-surface-container border border-border-subtle hover:border-primary/40 text-text-secondary hover:text-primary transition-colors flex items-center justify-center" title="Toggle Sound Feedback">
                 <span class="material-symbols-outlined text-[18px]" id="sound-toggle-icon">volume_up</span>
             </button>
 
             <!-- Mobile Hamburger Button -->
-            <button type="button" id="mobile-menu-btn" class="md:hidden text-text-secondary hover:text-text-primary p-1.5 focus:outline-none rounded-xl hover:bg-surface-container" aria-label="Toggle Menu">
+            <button type="button" id="mobile-menu-btn" class="md:hidden text-text-secondary hover:text-text-primary p-1.5 rounded-xl hover:bg-surface-container transition-colors" aria-label="Toggle Menu">
                 <span class="material-symbols-outlined text-[24px]" id="mobile-menu-icon">menu</span>
             </button>
         </div>
     </div>
 
     <!-- Mobile Slide Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden absolute top-16 sm:top-20 left-0 right-0 bg-white/98 backdrop-blur-xl border-b border-border-subtle shadow-2xl px-5 py-4 space-y-2 z-50">
+    <div id="mobile-menu" class="hidden md:hidden absolute top-16 sm:top-20 left-0 right-0 bg-white/[0.98] backdrop-blur-xl border-b border-border-subtle shadow-2xl px-5 py-4 space-y-2 z-50">
         <div class="flex items-center gap-2.5 pb-3 mb-2 border-b border-border-subtle">
             <img src="{{ url_for('static', filename='img/logo-icon.svg') }}" alt="BinSync" class="w-7 h-7 rounded-lg">
             <span class="font-bold text-sm text-text-primary">BinSync Quick Navigation</span>
@@ -558,13 +586,13 @@
                         <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
                         Vision Inspection Active
                     </span>
-                    <span class="text-slate-500 text-xs">Verified Circular Infrastructure</span>
+                    <span class="text-slate-400 text-xs">Verified Circular Infrastructure</span>
                 </div>
             </div>
 
             <!-- Core Modules -->
             <div>
-                <h3 class="font-semibold text-slate-300 text-xs mb-4">Core Modules</h3>
+                <h3 class="font-semibold text-slate-200 text-xs mb-4">Core Modules</h3>
                 <ul class="space-y-2.5 text-sm text-slate-400">
                     <li><a href="{{ url_for('classifier') }}" class="hover:text-[#38BDF8] transition-colors">Material Inspector</a></li>
                     <li><a href="{{ url_for('rules') }}" class="hover:text-[#38BDF8] transition-colors">Drop-off Map &amp; Bylaws</a></li>
@@ -575,21 +603,21 @@
 
             <!-- Climate & Transparency -->
             <div>
-                <h3 class="font-semibold text-slate-300 text-xs mb-4">Climate &amp; Auditing</h3>
+                <h3 class="font-semibold text-slate-200 text-xs mb-4">Climate &amp; Auditing</h3>
                 <ul class="space-y-2.5 text-sm text-slate-400">
-                    <li><a href="{{ url_for('rules') }}#faq" class="hover:text-[#38BDF8] transition">Wishcycling Guide</a></li>
-                    <li><a href="{{ url_for('dashboard') }}" class="hover:text-[#38BDF8] transition">CO₂ Diversion Audit</a></li>
-                    <li><a href="{{ url_for('login') }}" class="hover:text-[#38BDF8] transition">Citizen Portal</a></li>
-                    <li><span class="text-slate-500">&copy; 2026 BinSync Inc.</span></li>
+                    <li><a href="{{ url_for('rules') }}#faq" class="hover:text-[#38BDF8] transition-colors">Wishcycling Guide</a></li>
+                    <li><a href="{{ url_for('dashboard') }}" class="hover:text-[#38BDF8] transition-colors">CO₂ Diversion Audit</a></li>
+                    <li><a href="{{ url_for('login') }}" class="hover:text-[#38BDF8] transition-colors">Citizen Portal</a></li>
+                    <li><span class="text-slate-400">&copy; 2026 BinSync Inc.</span></li>
                 </ul>
             </div>
         </div>
 
-        <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+        <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
             <p>Empowering eco-citizens and zero-waste cities with transparent, verifiable carbon diversion metrics.</p>
             <div class="flex items-center gap-6">
-                <a href="{{ url_for('rules') }}" class="hover:text-[#38BDF8] transition">Municipal Bylaws</a>
-                <a href="{{ url_for('classifications') }}" class="hover:text-[#38BDF8] transition">Taxonomy API</a>
+                <a href="{{ url_for('rules') }}" class="hover:text-[#38BDF8] transition-colors">Municipal Bylaws</a>
+                <a href="{{ url_for('classifications') }}" class="hover:text-[#38BDF8] transition-colors">Taxonomy API</a>
                 <span class="text-[#38BDF8] font-bold">Clean Planet First</span>
             </div>
         </div>
@@ -607,8 +635,8 @@
         <span>Rules</span>
     </a>
     <!-- Primary Floating Scanner Action Button -->
-    <a href="{{ url_for('classifier') }}" onclick="if(window.triggerFeedback) window.triggerFeedback('tap');" class="flex-1 flex flex-col items-center justify-center -mt-6 group focus:outline-none">
-        <div class="w-14 h-14 rounded-full bg-primary text-white shadow-xl shadow-primary/30 flex items-center justify-center border-4 border-white group-hover:scale-105 active:scale-95 transition-transform {% if request.endpoint == 'classifier' %}ring-2 ring-primary ring-offset-2{% endif %}">
+    <a href="{{ url_for('classifier') }}" onclick="if(window.triggerFeedback) window.triggerFeedback('tap');" aria-label="Scan Waste" class="flex-1 flex flex-col items-center justify-center -mt-6 group">
+        <div class="mobile-scan-fab w-14 h-14 p-3 rounded-full bg-primary text-white shadow-lg flex items-center justify-center border-4 border-white group-hover:scale-105 active:scale-95 transition-transform {% if request.endpoint == 'classifier' %}ring-2 ring-primary ring-offset-2{% endif %}">
             <span class="material-symbols-outlined text-[26px]">photo_camera</span>
         </div>
         <span class="text-[10px] font-bold {% if request.endpoint == 'classifier' %}text-primary{% else %}text-text-secondary{% endif %} mt-0.5">Scan Waste</span>
@@ -759,15 +787,12 @@
     };
 
     // ==========================================
-    // NORDIC GLACIER & AURORA SCROLL CHOREOGRAPHY
+    // NORDIC GLACIER SCROLL CHOREOGRAPHY
     // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
         const progressBar = document.getElementById('scroll-progress-bar');
         const mainHeader = document.getElementById('main-header');
         const backToTopBtn = document.getElementById('back-to-top-btn');
-        const orb1 = document.getElementById('ambient-orb-1');
-        const orb2 = document.getElementById('ambient-orb-2');
-        const orb3 = document.getElementById('ambient-orb-3');
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // Initialize sound toggle icon
@@ -782,7 +807,7 @@
             }
         });
 
-        // 1. Passive Scroll Handler (Progress Bar, Parallax Orbs, Sticky Header & Back-To-Top)
+        // 1. Passive Scroll Handler (Progress Bar, Sticky Header & Back-To-Top)
         let ticking = false;
         function onScroll() {
             if (!ticking) {
@@ -790,17 +815,10 @@
                     const scrollY = window.scrollY || window.pageYOffset;
                     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-                    // Luminous scroll progress bar
+                    // Top reading progress bar
                     if (progressBar) {
                         const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
                         progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
-                    }
-
-                    // Ambient Parallax Orbs Drift
-                    if (!prefersReducedMotion) {
-                        if (orb1) orb1.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
-                        if (orb2) orb2.style.transform = `translate3d(0, ${-scrollY * 0.12}px, 0)`;
-                        if (orb3) orb3.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0)`;
                     }
 
                     // Sticky header elevation & compacting
@@ -833,28 +851,6 @@
 
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
-
-        // 2. Cursor 3D Tilt Physics for Elements with [data-tilt="true"]
-        if (!prefersReducedMotion) {
-            document.addEventListener('mousemove', (e) => {
-                const tiltCard = e.target.closest('[data-tilt="true"]');
-                if (tiltCard) {
-                    const rect = tiltCard.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    const rotateX = (y / (rect.height / 2)) * -5;
-                    const rotateY = (x / (rect.width / 2)) * 5;
-                    tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
-                }
-            });
-
-            document.addEventListener('mouseout', (e) => {
-                const tiltCard = e.target.closest('[data-tilt="true"]');
-                if (tiltCard) {
-                    tiltCard.style.transform = '';
-                }
-            });
-        }
 
         if (backToTopBtn) {
             backToTopBtn.addEventListener('click', () => {
@@ -1026,7 +1022,7 @@
 </script>
 
 <!-- Floating Back to Top Button -->
-<button id="back-to-top-btn" type="button" aria-label="Back to top" class="fixed bottom-20 md:bottom-8 right-6 z-40 p-3 rounded-2xl bg-white hover:bg-surface-container text-primary border border-border-medium shadow-lg opacity-0 translate-y-4 scale-90 pointer-events-none transition-all duration-300 flex items-center justify-center group focus:outline-none focus:ring-2 focus:ring-primary/40">
+<button id="back-to-top-btn" type="button" aria-label="Back to top" class="fixed bottom-20 md:bottom-8 right-6 z-40 p-3 rounded-2xl bg-white hover:bg-surface-container text-primary border border-border-medium shadow-lg opacity-0 translate-y-4 scale-90 pointer-events-none transition-[opacity,transform,background-color] duration-300 flex items-center justify-center group">
     <span class="material-symbols-outlined text-[22px] group-hover:-translate-y-0.5 transition-transform">arrow_upward</span>
 </button>
 
