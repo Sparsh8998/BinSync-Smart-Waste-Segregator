@@ -9,3 +9,4 @@ python-dotenv
 Flask-Limiter
 serverless-wsgi
 psycopg2-binary
+psycopg[binary]
