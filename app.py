@@ -50,7 +50,22 @@ limiter = Limiter(
 
 # Database configuration (Cloud/Serverless Postgres and Local SQLite compatible)
 import tempfile
-from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse, quote_plus, unquote_plus
+
+def _normalize_pg_uri(raw_url: str) -> str:
+    uri = raw_url.replace("postgres://", "postgresql://", 1).strip()
+    if uri.startswith("postgresql://"):
+        scheme, rest = uri.split("://", 1)
+        if "@" in rest:
+            userinfo, hostpart = rest.rsplit("@", 1)
+            if ":" in userinfo:
+                user, pwd = userinfo.split(":", 1)
+                uri = f"{scheme}://{user}:{quote_plus(unquote_plus(pwd))}@{hostpart}"
+    if "supa=" in uri:
+        _parsed = urlparse(uri)
+        _qs = [(k, v) for k, v in parse_qsl(_parsed.query, keep_blank_values=True) if k != "supa"]
+        uri = urlunparse(_parsed._replace(query=urlencode(_qs)))
+    return uri
 
 raw_db_url = (
     os.environ.get("DATABASE_URL")
@@ -60,12 +75,7 @@ raw_db_url = (
 ).strip()
 
 if raw_db_url:
-    db_uri = raw_db_url.replace("postgres://", "postgresql://", 1)
-    # psycopg2 rejects unknown ?supa=... query params injected by legacy Supabase/Vercel connectors
-    if "supa=" in db_uri:
-        _parsed = urlparse(db_uri)
-        _qs = [(k, v) for k, v in parse_qsl(_parsed.query, keep_blank_values=True) if k != "supa"]
-        db_uri = urlunparse(_parsed._replace(query=urlencode(_qs)))
+    db_uri = _normalize_pg_uri(raw_db_url)
 elif os.environ.get("NETLIFY") or os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
     temp_dir = tempfile.gettempdir()
     db_uri = f'sqlite:///{os.path.join(temp_dir, "envirotech.db")}'

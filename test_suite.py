@@ -462,15 +462,17 @@ class BinSyncFeatureTestSuite(unittest.TestCase):
 
     def test_api_auth_and_dashboard_endpoints(self):
         # Verify JSON auth login, token /api/auth/me, dashboard stats, quest claim, and logout
+        import uuid as _uuid
+        uname = f'VercelEcoTester_{_uuid.uuid4().hex[:6]}'
         with self.client as c:
             res_login = c.post('/api/auth/login', json={
-                'username': 'VercelEcoTester',
+                'username': uname,
                 'community_hub': 'Green Tech Park'
             })
             self.assertEqual(res_login.status_code, 200)
             login_data = res_login.get_json()
             self.assertTrue(login_data['ok'])
-            self.assertEqual(login_data['user']['username'], 'VercelEcoTester')
+            self.assertEqual(login_data['user']['username'], uname)
             token = login_data['token']
 
             res_me = c.get('/api/auth/me', headers={'Authorization': f'Bearer {token}'})
@@ -481,7 +483,7 @@ class BinSyncFeatureTestSuite(unittest.TestCase):
             self.assertEqual(res_stats.status_code, 200)
             stats_data = res_stats.get_json()
             self.assertTrue(stats_data['ok'])
-            self.assertEqual(stats_data['user']['username'], 'VercelEcoTester')
+            self.assertEqual(stats_data['user']['username'], uname)
             self.assertIn('daily_quests', stats_data)
 
             res_claim = c.post('/api/claim_quest', json={'quest_key': 'daily_scan'})
