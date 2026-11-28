@@ -948,10 +948,10 @@ def _build_leaderboard_data(selected_hub='all'):
 
     selected_hub = (selected_hub or 'all').strip()
     if selected_hub != 'all' and selected_hub in COMMUNITY_HUBS:
-        top_users = User.query.filter_by(community_hub=selected_hub).order_by(User.points.desc()).all()
+        top_users = User.query.filter_by(community_hub=selected_hub).order_by(User.points.desc()).limit(50).all()
     else:
         selected_hub = 'all'
-        top_users = User.query.order_by(User.points.desc()).all()
+        top_users = User.query.order_by(User.points.desc()).limit(50).all()
 
     # Brand Circularity & Extended Producer Responsibility (EPR) Index
     all_db_scans = ScanLog.query.all()
