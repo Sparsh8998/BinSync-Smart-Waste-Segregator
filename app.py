@@ -312,62 +312,66 @@ class EventCampaign(db.Model):
         }
 
 with app.app_context():
-    db.create_all()
-    if db.engine.dialect.name == "sqlite":
-        # Migration safeguard for existing SQLite database
-        try:
-            user_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(user)")).fetchall()]
-            if "community_hub" not in user_cols:
-                db.session.execute(db.text("ALTER TABLE user ADD COLUMN community_hub VARCHAR(80) DEFAULT 'Global Network'"))
-            if "active_event_code" not in user_cols:
-                db.session.execute(db.text("ALTER TABLE user ADD COLUMN active_event_code VARCHAR(50) DEFAULT NULL"))
+    try:
+        db.create_all()
+        if db.engine.dialect.name == "sqlite":
+            # Migration safeguard for existing SQLite database
+            try:
+                user_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(user)")).fetchall()]
+                if "community_hub" not in user_cols:
+                    db.session.execute(db.text("ALTER TABLE user ADD COLUMN community_hub VARCHAR(80) DEFAULT 'Global Network'"))
+                if "active_event_code" not in user_cols:
+                    db.session.execute(db.text("ALTER TABLE user ADD COLUMN active_event_code VARCHAR(50) DEFAULT NULL"))
+                db.session.commit()
+
+                scan_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(scan_log)")).fetchall()]
+                if "brand_name" not in scan_cols:
+                    db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN brand_name VARCHAR(100) DEFAULT 'Generic / Unbranded'"))
+                if "recyclability_grade" not in scan_cols:
+                    db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN recyclability_grade VARCHAR(10) DEFAULT 'C'"))
+                if "estimated_weight_g" not in scan_cols:
+                    db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN estimated_weight_g FLOAT DEFAULT 15.0"))
+                if "scrap_value_usd" not in scan_cols:
+                    db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN scrap_value_usd FLOAT DEFAULT 0.02"))
+                if "upcycle_claimed" not in scan_cols:
+                    db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN upcycle_claimed BOOLEAN DEFAULT 0"))
+                db.session.commit()
+            except Exception as e:
+                db.session.rollback()
+                app.logger.warning(f"SQLite schema migration notice: {e}")
+
+        if EventCampaign.query.count() == 0:
+            c1 = EventCampaign(
+                code="CLEAN-CAMPUS-26",
+                title="Spring 2026 Campus Circularity Blitz",
+                target_co2_grams=100000.0,
+                current_co2_grams=41200.0,
+                participants_count=52,
+                ends_at="Nov 30, 2026"
+            )
+            c2 = EventCampaign(
+                code="ZERO-WASTE-WEEK",
+                title="Global Zero-Waste Week Challenge",
+                target_co2_grams=250000.0,
+                current_co2_grams=158400.0,
+                participants_count=194,
+                ends_at="Dec 15, 2026"
+            )
+            db.session.add(c1)
+            db.session.add(c2)
             db.session.commit()
 
-            scan_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(scan_log)")).fetchall()]
-            if "brand_name" not in scan_cols:
-                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN brand_name VARCHAR(100) DEFAULT 'Generic / Unbranded'"))
-            if "recyclability_grade" not in scan_cols:
-                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN recyclability_grade VARCHAR(10) DEFAULT 'C'"))
-            if "estimated_weight_g" not in scan_cols:
-                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN estimated_weight_g FLOAT DEFAULT 15.0"))
-            if "scrap_value_usd" not in scan_cols:
-                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN scrap_value_usd FLOAT DEFAULT 0.02"))
-            if "upcycle_claimed" not in scan_cols:
-                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN upcycle_claimed BOOLEAN DEFAULT 0"))
+        if CommunityDepot.query.count() == 0:
+            demo_depots = [
+                CommunityDepot(name="Safeway Soft-Plastic Return Bin", stream_type="Soft Plastics", description="Store entrance collection box for grocery films, bread bags & clean bubble wrap.", lat=37.7749, lon=-122.4194, submitted_by="LocalResident", upvotes=14),
+                CommunityDepot(name="Civic Center E-Waste & Battery Kiosk", stream_type="E-Waste & Batteries", description="Secure outdoor depot accepting AA, AAA, button cells, lithium batteries and discarded tech.", lat=37.7812, lon=-122.4162, submitted_by="GreenChampion", upvotes=29),
+                CommunityDepot(name="Neighborhood Community Compost Hub", stream_type="Organics & Food", description="Enclosed community tumblers accepting raw kitchen vegetable scraps and coffee grounds.", lat=37.7650, lon=-122.4280, submitted_by="UrbanGardenCoop", upvotes=42)
+            ]
+            db.session.add_all(demo_depots)
             db.session.commit()
-        except Exception as e:
-            db.session.rollback()
-            app.logger.warning(f"SQLite schema migration notice: {e}")
-
-    if EventCampaign.query.count() == 0:
-        c1 = EventCampaign(
-            code="CLEAN-CAMPUS-26",
-            title="Spring 2026 Campus Circularity Blitz",
-            target_co2_grams=100000.0,
-            current_co2_grams=41200.0,
-            participants_count=52,
-            ends_at="Nov 30, 2026"
-        )
-        c2 = EventCampaign(
-            code="ZERO-WASTE-WEEK",
-            title="Global Zero-Waste Week Challenge",
-            target_co2_grams=250000.0,
-            current_co2_grams=158400.0,
-            participants_count=194,
-            ends_at="Dec 15, 2026"
-        )
-        db.session.add(c1)
-        db.session.add(c2)
-        db.session.commit()
-
-    if CommunityDepot.query.count() == 0:
-        demo_depots = [
-            CommunityDepot(name="Safeway Soft-Plastic Return Bin", stream_type="Soft Plastics", description="Store entrance collection box for grocery films, bread bags & clean bubble wrap.", lat=37.7749, lon=-122.4194, submitted_by="LocalResident", upvotes=14),
-            CommunityDepot(name="Civic Center E-Waste & Battery Kiosk", stream_type="E-Waste & Batteries", description="Secure outdoor depot accepting AA, AAA, button cells, lithium batteries and discarded tech.", lat=37.7812, lon=-122.4162, submitted_by="GreenChampion", upvotes=29),
-            CommunityDepot(name="Neighborhood Community Compost Hub", stream_type="Organics & Food", description="Enclosed community tumblers accepting raw kitchen vegetable scraps and coffee grounds.", lat=37.7650, lon=-122.4280, submitted_by="UrbanGardenCoop", upvotes=42)
-        ]
-        db.session.add_all(demo_depots)
-        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        app.logger.error(f"Database startup initialization warning: {e}")
 
 # ==========================================
 # DYNAMIC MUNICIPAL BYLAWS & CURBSIDE ENGINE
@@ -734,6 +738,16 @@ def record_user_scan(user, data, base_points_recyclable=15, base_points_landfill
 # ==========================================
 # CORE ROUTES
 # ==========================================
+@app.route('/api/health', methods=['GET'])
+def api_health():
+    try:
+        db.session.execute(db.text("SELECT 1"))
+        return jsonify({"ok": True, "dialect": db.engine.dialect.name}), 200
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"ok": False, "dialect": db.engine.dialect.name, "error": str(e)}), 500
+
+
 @app.route('/')
 def home():
     user = None
