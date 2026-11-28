@@ -443,5 +443,22 @@ class BinSyncFeatureTestSuite(unittest.TestCase):
         self.assertEqual(noisy_res['items'][1]['points'], 0)
         self.assertEqual(noisy_res['items'][1]['box_2d'], [0, 100, 1000, 800])
 
+    def test_api_leaderboard_endpoint(self):
+        # Verify GET /api/leaderboard returns JSON schema matching Netlify function
+        res = self.client.get('/api/leaderboard?hub=all')
+        self.assertEqual(res.status_code, 200)
+        payload = res.get_json()
+        self.assertTrue(payload['ok'])
+        self.assertEqual(payload['selected_hub'], 'all')
+        self.assertIsInstance(payload['hub_leaderboard'], list)
+        self.assertIsInstance(payload['top_users'], list)
+        self.assertIsInstance(payload['brand_rankings'], list)
+        self.assertIsInstance(payload['active_campaigns'], list)
+        self.assertIn('clean_stream_ratio', payload['city_pulse'])
+
+        filtered = self.client.get('/api/leaderboard?hub=University+Campus')
+        self.assertEqual(filtered.status_code, 200)
+        self.assertEqual(filtered.get_json()['selected_hub'], 'University Campus')
+
 if __name__ == '__main__':
     unittest.main()

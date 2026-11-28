@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none">
+  <defs>
+    <linearGradient id="office-rim" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <radialGradient id="office-floor" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </radialGradient>
+    <linearGradient id="flat-cardboard" x1="176" y1="496" x2="804" y2="884" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0B584"/>
+      <stop offset="100%" stop-color="#C28852"/>
+    </linearGradient>
+    <linearGradient id="bubble-sheet" x1="572" y1="192" x2="868" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#F8FAFC" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural Slate Office Recycling Liner -->
+  <rect x="0" y="0" width="1000" height="1000" rx="48" fill="url(#office-rim)"/>
+  <rect x="28" y="28" width="944" height="944" rx="36" fill="#64748B" fill-opacity="0.28" stroke="#94A3B8" stroke-width="3"/>
+  <rect x="46" y="46" width="908" height="908" rx="28" fill="url(#office-floor)" stroke="#CBD5E1" stroke-width="4"/>
+
+  <!-- Subtle Architectural Liner Grid Lines -->
+  <g stroke="#E2E8F0" stroke-width="2">
+    <line x1="180" y1="70" x2="180" y2="930"/>
+    <line x1="340" y1="70" x2="340" y2="930"/>
+    <line x1="500" y1="70" x2="500" y2="930"/>
+    <line x1="660" y1="70" x2="660" y2="930"/>
+    <line x1="820" y1="70" x2="820" y2="930"/>
+  </g>
+  <rect x="380" y="10" width="240" height="16" rx="8" fill="#0F172A" stroke="#64748B" stroke-width="2"/>
+
+  <!-- ITEM 1: Clean Office Paper Bales [120, 120, 580, 520] -->
+  <g id="item-office-paper">
+    <!-- Stack shadow -->
+    <rect x="148" y="148" width="348" height="418" rx="6" fill="#94A3B8" fill-opacity="0.28"/>
+    <!-- Bottom A4 Sheet -->
+    <rect x="156" y="152" width="336" height="408" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+    <!-- Middle A4 Sheet -->
+    <rect x="146" y="144" width="336" height="408" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+    <!-- Top Crisp White A4 Sheet -->
+    <rect x="136" y="136" width="336" height="408" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="2.5"/>
+
+    <!-- Clean Printed Office Document Graphics -->
+    <rect x="166" y="166" width="144" height="14" rx="4" fill="#2563EB"/>
+    <rect x="166" y="190" width="240" height="8" rx="3" fill="#CBD5E1"/>
+    <g fill="#94A3B8" fill-opacity="0.65">
+      <rect x="166" y="220" width="276" height="7" rx="3"/>
+      <rect x="166" y="238" width="256" height="7" rx="3"/>
+      <rect x="166" y="256" width="268" height="7" rx="3"/>
+      <rect x="166" y="274" width="210" height="7" rx="3"/>
+    </g>
+    <!-- Mini Chart Block -->
+    <rect x="166" y="308" width="276" height="110" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+    <rect x="192" y="368" width="28" height="34" rx="3" fill="#93C5FD"/>
+    <rect x="234" y="348" width="28" height="54" rx="3" fill="#38BDF8"/>
+    <rect x="276" y="330" width="28" height="72" rx="3" fill="#2563EB"/>
+    <rect x="318" y="354" width="28" height="48" rx="3" fill="#60A5FA"/>
+    <rect x="360" y="324" width="28" height="78" rx="3" fill="#1D4ED8"/>
+
+    <g fill="#CBD5E1">
+      <rect x="166" y="442" width="276" height="7" rx="3"/>
+      <rect x="166" y="460" width="244" height="7" rx="3"/>
+      <rect x="166" y="478" width="192" height="7" rx="3"/>
+    </g>
+    <!-- Page stack thickness lines at bottom -->
+    <line x1="142" y1="548" x2="478" y2="548" stroke="#CBD5E1" stroke-width="2"/>
+    <line x1="150" y1="554" x2="486" y2="554" stroke="#94A3B8" stroke-width="2"/>
+  </g>
+
+  <!-- ITEM 2: Flattened Cardboard Box [480, 160, 900, 820] -->
+  <g id="item-flattened-cardboard">
+    <!-- Shadow -->
+    <rect x="184" y="504" width="620" height="384" rx="8" fill="#64748B" fill-opacity="0.22"/>
+    <!-- Extended Flattened Carton Silhouette -->
+    <path d="M 176 544 L 284 544 L 296 494 L 684 494 L 696 544 L 804 544 L 804 832 L 696 832 L 684 886 L 296 886 L 284 832 L 176 832 Z"
+          fill="url(#flat-cardboard)" stroke="#78350F" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Creased Fold Lines -->
+    <g stroke="#854D27" stroke-width="2.5" stroke-dasharray="10 7" stroke-opacity="0.75">
+      <line x1="284" y1="544" x2="696" y2="544"/>
+      <line x1="284" y1="832" x2="696" y2="832"/>
+      <line x1="284" y1="544" x2="284" y2="832"/>
+      <line x1="696" y1="544" x2="696" y2="832"/>
+    </g>
+    <!-- Middle Panel Crease -->
+    <line x1="490" y1="496" x2="490" y2="884" stroke="#78350F" stroke-width="2.5" stroke-opacity="0.5"/>
+    <!-- Clear Packing Tape Strip Across Center -->
+    <rect x="284" y="668" width="412" height="44" fill="#FDE68A" fill-opacity="0.55" stroke="#D97706" stroke-width="1.5" stroke-opacity="0.65"/>
+    <!-- Corrugated Edge Fluting Indicator -->
+    <rect x="296" y="874" width="388" height="10" fill="#9A6636"/>
+    <!-- Archive Label on Flat Flap -->
+    <rect x="526" y="572" width="136" height="72" rx="5" fill="#FFFBEB" stroke="#9A6636" stroke-width="2"/>
+    <rect x="540" y="588" width="84" height="7" rx="2" fill="#334155" fill-opacity="0.75"/>
+    <rect x="540" y="604" width="104" height="5" rx="2" fill="#64748B" fill-opacity="0.5"/>
+    <rect x="540" y="618" width="66" height="5" rx="2" fill="#64748B" fill-opacity="0.5"/>
+  </g>
+
+  <!-- ITEM 3: Plastic Bubble Wrap Sheet [180, 560, 460, 880] -->
+  <g id="item-bubble-wrap">
+    <!-- Shadow -->
+    <rect x="582" y="202" width="288" height="250" rx="14" fill="#64748B" fill-opacity="0.2"/>
+    <!-- Translucent Sheet Base -->
+    <path d="M 574 196 C 630 190 790 192 864 198 C 870 264 868 380 864 442 C 794 450 644 448 576 442 C 570 384 570 256 574 196 Z"
+          fill="url(#bubble-sheet)" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Staggered Honeycomb Air Cushion Bubbles -->
+    <g id="bubbles">
+      <!-- Row 1 -->
+      <g>
+        <circle cx="608" cy="230" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 597 224 A 12 12 0 0 1 612 218" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="656" cy="230" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 645 224 A 12 12 0 0 1 660 218" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="704" cy="230" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 693 224 A 12 12 0 0 1 708 218" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="752" cy="230" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 741 224 A 12 12 0 0 1 756 218" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="800" cy="230" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 789 224 A 12 12 0 0 1 804 218" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="840" cy="230" r="16" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+      </g>
+      <!-- Row 2 (staggered) -->
+      <g>
+        <circle cx="632" cy="274" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 621 268 A 12 12 0 0 1 636 262" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="680" cy="274" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 669 268 A 12 12 0 0 1 684 262" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="728" cy="274" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 717 268 A 12 12 0 0 1 732 262" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="776" cy="274" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 765 268 A 12 12 0 0 1 780 262" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="824" cy="274" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 813 268 A 12 12 0 0 1 828 262" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- Row 3 -->
+      <g>
+        <circle cx="608" cy="318" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 597 312 A 12 12 0 0 1 612 306" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="656" cy="318" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 645 312 A 12 12 0 0 1 660 306" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="704" cy="318" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 693 312 A 12 12 0 0 1 708 306" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="752" cy="318" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 741 312 A 12 12 0 0 1 756 306" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="800" cy="318" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 789 312 A 12 12 0 0 1 804 306" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="840" cy="318" r="16" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+      </g>
+      <!-- Row 4 (staggered) -->
+      <g>
+        <circle cx="632" cy="362" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 621 356 A 12 12 0 0 1 636 350" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="680" cy="362" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 669 356 A 12 12 0 0 1 684 350" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="728" cy="362" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 717 356 A 12 12 0 0 1 732 350" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="776" cy="362" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 765 356 A 12 12 0 0 1 780 350" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="824" cy="362" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 813 356 A 12 12 0 0 1 828 350" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- Row 5 -->
+      <g>
+        <circle cx="608" cy="406" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 597 400 A 12 12 0 0 1 612 394" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="656" cy="406" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 645 400 A 12 12 0 0 1 660 394" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="704" cy="406" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 693 400 A 12 12 0 0 1 708 394" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="752" cy="406" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 741 400 A 12 12 0 0 1 756 394" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="800" cy="406" r="19" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+        <path d="M 789 400 A 12 12 0 0 1 804 394" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="840" cy="406" r="16" fill="#BAE6FD" fill-opacity="0.55" stroke="#38BDF8" stroke-width="2"/>
+      </g>
+    </g>
+    <!-- Diagonal Plastic Film Glint -->
+    <path d="M 596 420 L 826 214" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-opacity="0.45"/>
+  </g>
+</svg>

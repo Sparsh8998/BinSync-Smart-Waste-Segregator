@@ -132,7 +132,7 @@
 
                     <!-- Quick Metro Hub Pills -->
                     <div class="pt-2 border-t border-border-subtle">
-                        <div class="text-[11px] font-semibold text-text-muted mb-2">Preset Municipal Grids:</div>
+                        <div class="text-xs font-semibold text-text-secondary mb-2">Preset Municipal Grids:</div>
                         <div class="flex flex-wrap gap-1.5" id="city-presets">
                             <button type="button" data-city="Seattle, WA" data-lat="47.6062" data-lon="-122.3321" class="city-pill text-[11px] font-semibold px-2.5 py-1 rounded-md bg-surface-container hover:bg-primary-light hover:text-primary transition">Seattle</button>
                             <button type="button" data-city="New York, NY" data-lat="40.7128" data-lon="-74.0060" class="city-pill text-[11px] font-semibold px-2.5 py-1 rounded-md bg-surface-container hover:bg-primary-light hover:text-primary transition">New York</button>
@@ -193,37 +193,37 @@
                             <span class="material-symbols-outlined text-teal-600 text-[18px]">verified</span>
                             <span id="bylaw-city-heading">Curbside Rules: Detecting…</span>
                         </h2>
-                        <p id="bylaw-authority-tag" class="text-[11px] text-text-muted mt-0.5">Municipal Waste Sorting Standard</p>
+                        <p id="bylaw-authority-tag" class="text-xs text-text-secondary mt-0.5">Municipal Waste Sorting Standard</p>
                     </div>
                 </div>
 
                 <div class="space-y-3 text-xs" id="bylaw-details-container">
                     <!-- Bin Terminology -->
-                    <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 space-y-1">
+                    <div class="space-y-1">
                         <span class="font-bold text-blue-900 block" id="bylaw-recycle-title">Recycling Stream:</span>
-                        <p id="bylaw-recycle-desc" class="text-blue-800 leading-relaxed">
+                        <p id="bylaw-recycle-desc" class="text-blue-900 leading-relaxed">
                             Clean paper, cardboard boxes, rigid containers. Keep completely loose—never bag in plastic.
                         </p>
                     </div>
 
                     <!-- Material Criteria Checklist -->
-                    <div class="p-3 rounded-xl bg-surface border border-border-subtle space-y-2">
+                    <div class="pt-3 border-t border-border-subtle space-y-2">
                         <span class="font-semibold text-text-primary block text-xs">Curbside Acceptance Criteria:</span>
                         <div class="grid grid-cols-2 gap-2 text-xs" id="bylaw-criteria-grid">
-                            <div class="flex items-center gap-1.5"><span id="badge-pp5" class="w-4 h-4 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">check</span></span> <span>PP #5 Plastic</span></div>
-                            <div class="flex items-center gap-1.5"><span id="badge-ps6" class="w-4 h-4 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">close</span></span> <span>PS #6 Foam</span></div>
-                            <div class="flex items-center gap-1.5"><span id="badge-cups" class="w-4 h-4 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">close</span></span> <span>Coffee Cups</span></div>
-                            <div class="flex items-center gap-1.5"><span id="badge-compost" class="w-4 h-4 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">check</span></span> <span>Organics Mandate</span></div>
+                            <div class="flex items-center gap-1.5"><span id="badge-pp5" class="w-5 h-5 p-0.5 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">check</span></span> <span>PP #5 Plastic</span></div>
+                            <div class="flex items-center gap-1.5"><span id="badge-ps6" class="w-5 h-5 p-0.5 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">close</span></span> <span>PS #6 Foam</span></div>
+                            <div class="flex items-center gap-1.5"><span id="badge-cups" class="w-5 h-5 p-0.5 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">close</span></span> <span>Coffee Cups</span></div>
+                            <div class="flex items-center gap-1.5"><span id="badge-compost" class="w-5 h-5 p-0.5 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]"><span class="material-symbols-outlined text-[13px]">check</span></span> <span>Organics Mandate</span></div>
                         </div>
                     </div>
 
                     <!-- Schedule Preview -->
-                    <div class="p-3 rounded-xl bg-teal-50 border border-teal-200 space-y-1.5">
+                    <div class="pt-3 border-t border-border-subtle space-y-1.5">
                         <span class="font-bold text-teal-900 block flex items-center gap-1">
                             <span class="material-symbols-outlined text-[15px]">calendar_month</span>
                             <span>Curbside Collection Schedule:</span>
                         </span>
-                        <div id="bylaw-schedule-list" class="space-y-1 text-[11px] text-teal-800"></div>
+                        <div id="bylaw-schedule-list" class="space-y-1 text-xs text-teal-900"></div>
                     </div>
 
                     <!-- Calendar .ics Download CTA -->
@@ -245,7 +245,7 @@
                 <iframe id="dynamic-map" width="100%" height="100%" frameborder="0" scrolling="no" src="" class="hidden w-full h-full"></iframe>
                 
                 <!-- Community Drop Bin Submission Button -->
-                <button type="button" id="toggle-submit-pin-btn" class="absolute top-3 left-3 z-[400] bg-solar hover:bg-amber-600 text-slate-900 font-bold px-3 sm:px-3.5 py-1.5 rounded-full border border-amber-600/30 shadow-md text-xs flex items-center gap-1.5 transition active:scale-95">
+                <button type="button" id="toggle-submit-pin-btn" class="absolute top-3 left-14 z-[400] bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-3 sm:px-3.5 py-1.5 rounded-full border border-amber-600/30 shadow-md text-xs flex items-center gap-1.5 transition active:scale-95">
                     <span class="material-symbols-outlined text-[16px]">add_location_alt</span>
                     <span id="submit-pin-btn-text"><span class="sm:hidden">+ Drop Bin</span><span class="hidden sm:inline">Submit Local Drop Bin (+20 Pts)</span></span>
                 </button>
@@ -359,11 +359,11 @@
                     </div>
                     <div class="space-y-1.5 text-text-secondary">
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✓</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✓</span>
                             <span><strong>Clean Lid:</strong> Tear off dry, cheese-free lid &rarr; <span class="font-semibold text-blue-700">Curbside Blue Bin</span></span>
                         </div>
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✓</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✓</span>
                             <span><strong>Greasy Base:</strong> Oil-soaked bottom &rarr; <span class="font-semibold text-teal-700">Curbside Green Bin (Compost)</span></span>
                         </div>
                     </div>
@@ -390,11 +390,11 @@
                     </div>
                     <div class="space-y-1.5 text-text-secondary">
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✓</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✓</span>
                             <span><strong>Lid &amp; Sleeve:</strong> Plastic lid and kraft sleeve &rarr; <span class="font-semibold text-blue-700">Curbside Blue Bin</span></span>
                         </div>
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✓</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✓</span>
                             <span><strong>Cup Vessel:</strong> Lined cup body &rarr; <span class="font-semibold text-slate-700">Curbside Black Bin (Landfill)</span></span>
                         </div>
                     </div>
@@ -421,11 +421,11 @@
                     </div>
                     <div class="space-y-1.5 text-text-secondary">
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✓</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✓</span>
                             <span><strong>100% Empty Cans:</strong> If completely depressurized &amp; empty &rarr; <span class="font-semibold text-blue-700">Curbside Blue Bin (Metal)</span></span>
                         </div>
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✓</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✓</span>
                             <span><strong>Contains Product:</strong> If any liquid or pressure remains &rarr; <span class="font-semibold text-amber-700">Municipal Hazmat Depot</span></span>
                         </div>
                     </div>
@@ -452,11 +452,11 @@
                     </div>
                     <div class="space-y-1.5 text-text-secondary">
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✕</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✕</span>
                             <span><strong>Curbside Bins:</strong> NEVER place loose or bagged plastic film in curbside blue bins.</span>
                         </div>
                         <div class="flex items-start gap-2">
-                            <span class="w-4 h-4 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-[10px] mt-0.5">✓</span>
+                            <span class="w-5 h-5 p-0.5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-[11px] mt-0.5">✓</span>
                             <span><strong>Drop-off Bin:</strong> Bundle clean and dry &rarr; <span class="font-semibold text-amber-700">Grocery Store Drop Vestibules</span></span>
                         </div>
                     </div>
@@ -476,7 +476,7 @@
                         <span class="material-symbols-outlined text-solar text-[20px]">add_location_alt</span>
                         Submit Local Drop-Off Pin
                     </h3>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">+20 Eco-Pts</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 border border-emerald-300">+20 Eco-Pts</span>
                 </div>
                 <p class="text-xs text-text-muted mt-1">Share a store drop bin, organics depot, or e-waste station with your community.</p>
             </div>
@@ -809,10 +809,10 @@
                 card.dataset.lon = fac.lon;
 
                 const statusBadge = fac.isCommunity
-                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Community Pin</span></span>`
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>Community Pin</span></span>`
                     : (fac.isOpen
-                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span><span>Open Now</span></span>`
-                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>Closed</span></span>`);
+                        ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span><span>Open Now</span></span>`
+                        : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>Closed</span></span>`);
 
                 card.innerHTML = `
                     <div class="flex items-start justify-between">
@@ -823,7 +823,7 @@
                             </div>
                             <p class="text-xs text-text-secondary mt-0.5">${fac.desc}</p>
                         </div>
-                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${fac.badgeClass}">${fac.type}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${fac.badgeClass}">${fac.type}</span>
                     </div>
 
                     <div class="text-xs text-text-muted space-y-1.5">
@@ -845,7 +845,7 @@
 
                     <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
                         <div class="flex flex-wrap items-center gap-1.5">
-                            ${fac.tags.map(t => `<span class="text-[10px] font-medium px-2 py-0.5 rounded bg-surface-container text-text-secondary">${t}</span>`).join('')}
+                            ${fac.tags.map(t => `<span class="text-[11px] font-medium px-2 py-0.5 rounded bg-surface-container text-text-secondary">${t}</span>`).join('')}
                             ${fac.isCommunity ? `
                                 <button type="button" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-bold border border-teal-200 transition" onclick="upvoteCommunityDepot(${fac.depotId}, event)">
                                     <span class="material-symbols-outlined text-[13px]">thumb_up</span>
@@ -898,10 +898,10 @@
             spotlightNavBtn.href = nearestVisible.directionsUrl;
 
             if (nearestVisible.isOpen) {
-                spotlightOpenBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200";
+                spotlightOpenBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200";
                 spotlightOpenBadge.textContent = "Open Now";
             } else {
-                spotlightOpenBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
+                spotlightOpenBadge.className = "text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200";
                 spotlightOpenBadge.textContent = "Closed Now";
             }
         } else {
@@ -1038,8 +1038,8 @@
             });
 
             const popupBadge = fac.isCommunity
-                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Community Pin</span>`
-                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded ${fac.isOpen ? 'bg-teal-50 text-teal-800' : 'bg-slate-100 text-slate-700'}">${fac.isOpen ? 'Open Now' : 'Closed'}</span>`;
+                ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">Community Pin</span>`
+                : `<span class="text-[11px] font-bold px-2 py-0.5 rounded ${fac.isOpen ? 'bg-teal-50 text-teal-800' : 'bg-slate-100 text-slate-700'}">${fac.isOpen ? 'Open Now' : 'Closed'}</span>`;
 
             const upvoteHtml = fac.isCommunity
                 ? `<button type="button" onclick="upvoteCommunityDepot(${fac.depotId}, event)" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-teal-50 hover:bg-teal-100 text-teal-800 text-[11px] font-semibold border border-teal-200">
@@ -1055,7 +1055,7 @@
                             <strong class="text-text-primary font-bold">${fac.name}</strong>
                             ${popupBadge}
                         </div>
-                        <p class="text-text-muted text-[11px]">${fac.desc}</p>
+                        <p class="text-text-muted text-xs">${fac.desc}</p>
                         <div class="flex items-center justify-between pt-1 font-mono text-primary font-bold">
                             <span>${fac.distance.toFixed(1)} miles away</span>
                             <div class="flex items-center gap-2">
@@ -1126,19 +1126,19 @@
 
                 if (badgePP5) {
                     badgePP5.innerHTML = bylaws.accepts_pp_5 ? '<span class="material-symbols-outlined text-[13px]">check</span>' : '<span class="material-symbols-outlined text-[13px]">close</span>';
-                    badgePP5.className = bylaws.accepts_pp_5 ? 'w-4 h-4 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-4 h-4 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]';
+                    badgePP5.className = bylaws.accepts_pp_5 ? 'w-5 h-5 p-0.5 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-5 h-5 p-0.5 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]';
                 }
                 if (badgePS6) {
                     badgePS6.innerHTML = bylaws.accepts_ps_6 ? '<span class="material-symbols-outlined text-[13px]">check</span>' : '<span class="material-symbols-outlined text-[13px]">close</span>';
-                    badgePS6.className = bylaws.accepts_ps_6 ? 'w-4 h-4 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-4 h-4 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]';
+                    badgePS6.className = bylaws.accepts_ps_6 ? 'w-5 h-5 p-0.5 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-5 h-5 p-0.5 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]';
                 }
                 if (badgeCups) {
                     badgeCups.innerHTML = bylaws.accepts_coffee_cups ? '<span class="material-symbols-outlined text-[13px]">check</span>' : '<span class="material-symbols-outlined text-[13px]">close</span>';
-                    badgeCups.className = bylaws.accepts_coffee_cups ? 'w-4 h-4 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-4 h-4 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]';
+                    badgeCups.className = bylaws.accepts_coffee_cups ? 'w-5 h-5 p-0.5 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-5 h-5 p-0.5 rounded-md bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-[11px]';
                 }
                 if (badgeCompost) {
                     badgeCompost.innerHTML = bylaws.compost_mandatory ? '<span class="material-symbols-outlined text-[13px]">check</span>' : '<span class="text-[12px] font-bold">—</span>';
-                    badgeCompost.className = bylaws.compost_mandatory ? 'w-4 h-4 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-4 h-4 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[11px]';
+                    badgeCompost.className = bylaws.compost_mandatory ? 'w-5 h-5 p-0.5 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-[11px]' : 'w-5 h-5 p-0.5 rounded-md bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-[11px]';
                 }
 
                 if (scheduleList) {
@@ -1349,13 +1349,13 @@
         const mapContainer = document.getElementById('leaflet-map');
         if (!toggleSubmitPinBtn) return;
         if (submitPinMode) {
-            toggleSubmitPinBtn.classList.remove('bg-solar', 'hover:bg-amber-600', 'text-slate-900', 'border-amber-600/30');
+            toggleSubmitPinBtn.classList.remove('bg-amber-500', 'hover:bg-amber-600', 'text-slate-900', 'border-amber-600/30');
             toggleSubmitPinBtn.classList.add('bg-primary', 'text-white', 'border-primary', 'ring-4', 'ring-primary/20');
             if (submitPinBtnText) submitPinBtnText.textContent = "Click Map to Drop Pin (Cancel)";
             if (mapContainer) mapContainer.style.cursor = 'crosshair';
         } else {
             toggleSubmitPinBtn.classList.remove('bg-primary', 'text-white', 'border-primary', 'ring-4', 'ring-primary/20');
-            toggleSubmitPinBtn.classList.add('bg-solar', 'hover:bg-amber-600', 'text-slate-900', 'border-amber-600/30');
+            toggleSubmitPinBtn.classList.add('bg-amber-500', 'hover:bg-amber-600', 'text-slate-900', 'border-amber-600/30');
             if (submitPinBtnText) submitPinBtnText.innerHTML = '<span class="sm:hidden">+ Drop Bin</span><span class="hidden sm:inline">Submit Local Drop Bin (+20 Pts)</span>';
             if (mapContainer) mapContainer.style.cursor = '';
         }

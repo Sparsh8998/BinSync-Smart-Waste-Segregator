@@ -917,11 +917,24 @@ def rules():
     user = db.session.get(User, session['user_id']) if 'user_id' in session else None
     return render_template('rules.html', user=user)
 
-@app.route('/leaderboard')
-def leaderboard():
-    user = db.session.get(User, session.get('user_id')) if 'user_id' in session else None
-    
-    # Hub Rankings Aggregation
+def _serialize_leaderboard_user(u):
+    if not u:
+        return None
+    return {
+        "id": u.id,
+        "username": u.username,
+        "points": int(u.points or 0),
+        "total_recycled": int(u.total_recycled or 0),
+        "total_co2_saved": round(float(u.total_co2_saved or 0.0), 1),
+        "current_streak": int(u.current_streak or 0),
+        "community_hub": u.community_hub or "Global Network",
+        "active_event_code": u.active_event_code,
+        "level_info": u.level_info,
+    }
+
+
+def _build_leaderboard_data(selected_hub='all'):
+    """Aggregates hub standings, user rankings, brand circularity, city pulse, and campaigns."""
     hub_leaderboard = []
     for hub in COMMUNITY_HUBS:
         h_users = User.query.filter_by(community_hub=hub).all()
@@ -933,8 +946,7 @@ def leaderboard():
         })
     hub_leaderboard.sort(key=lambda h: h["total_points"], reverse=True)
 
-    # Optional Hub Filtering for Individual Table
-    selected_hub = request.args.get('hub', 'all').strip()
+    selected_hub = (selected_hub or 'all').strip()
     if selected_hub != 'all' and selected_hub in COMMUNITY_HUBS:
         top_users = User.query.filter_by(community_hub=selected_hub).order_by(User.points.desc()).all()
     else:
@@ -953,7 +965,6 @@ def leaderboard():
             brand_dict[b_name]["clean"] += 1
         brand_dict[b_name]["grades"].append(getattr(s, 'recyclability_grade', 'C') or 'C')
 
-    # Seed baseline brand profiles if DB has sparse data
     baseline_brands = {
         "Patagonia Provisions": {"total": 42, "clean": 41, "grades": ["A+", "A", "A+"]},
         "Tetra Pak International": {"total": 65, "clean": 56, "grades": ["A", "B", "A"]},
@@ -989,7 +1000,6 @@ def leaderboard():
         })
     brand_rankings.sort(key=lambda x: (x["clean_stream_rate"], x["total_audited"]), reverse=True)
 
-    # City Pulse Waste Telemetry
     total_db_scans = max(1, len(all_db_scans))
     clean_db_scans = sum(1 for s in all_db_scans if s.category in ["Recyclable", "Compostable"])
     clean_stream_ratio = round((clean_db_scans / total_db_scans) * 100, 1) if all_db_scans else 86.4
@@ -1001,20 +1011,49 @@ def leaderboard():
         "top_wishcycled": "Multi-layer snack chip pouches & single-use coffee cups"
     }
 
-    # Active Community Cleanup / Zero-Waste Event Campaigns
     active_campaigns = [c.to_dict() for c in EventCampaign.query.all()]
+    return {
+        "selected_hub": selected_hub,
+        "hub_leaderboard": hub_leaderboard,
+        "top_users": top_users,
+        "brand_rankings": brand_rankings,
+        "city_pulse": city_pulse,
+        "active_campaigns": active_campaigns,
+    }
 
+
+@app.route('/leaderboard')
+def leaderboard():
+    user = db.session.get(User, session.get('user_id')) if 'user_id' in session else None
+    data = _build_leaderboard_data(request.args.get('hub', 'all'))
     return render_template(
-        'leaderboard.html', 
-        user=user, 
-        top_users=top_users, 
-        hub_leaderboard=hub_leaderboard, 
-        selected_hub=selected_hub, 
+        'leaderboard.html',
+        user=user,
+        top_users=data["top_users"],
+        hub_leaderboard=data["hub_leaderboard"],
+        selected_hub=data["selected_hub"],
         community_hubs=COMMUNITY_HUBS,
-        brand_rankings=brand_rankings,
-        city_pulse=city_pulse,
-        active_campaigns=active_campaigns
+        brand_rankings=data["brand_rankings"],
+        city_pulse=data["city_pulse"],
+        active_campaigns=data["active_campaigns"]
     )
+
+
+@app.route('/api/leaderboard', methods=['GET'])
+def api_leaderboard():
+    user = db.session.get(User, session.get('user_id')) if 'user_id' in session else None
+    data = _build_leaderboard_data(request.args.get('hub', 'all'))
+    return jsonify({
+        "ok": True,
+        "user": _serialize_leaderboard_user(user),
+        "selected_hub": data["selected_hub"],
+        "community_hubs": COMMUNITY_HUBS,
+        "hub_leaderboard": data["hub_leaderboard"],
+        "top_users": [_serialize_leaderboard_user(u) for u in data["top_users"]],
+        "brand_rankings": data["brand_rankings"],
+        "city_pulse": data["city_pulse"],
+        "active_campaigns": data["active_campaigns"],
+    }), 200
 
 @app.route('/api/update_hub', methods=['POST'])
 def api_update_hub():

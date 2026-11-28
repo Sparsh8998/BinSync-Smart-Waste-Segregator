@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none">
+  <defs>
+    <linearGradient id="blue-rim" x1="0" y1="0" x2="1000" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <radialGradient id="blue-floor" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="70%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </radialGradient>
+    <linearGradient id="pet-body" x1="196" y1="200" x2="384" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#BAE6FD" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="can-metal" x1="558" y1="200" x2="734" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="28%" stop-color="#F8FAFC"/>
+      <stop offset="65%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <linearGradient id="kraft-box" x1="156" y1="476" x2="504" y2="864" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFB17F"/>
+      <stop offset="100%" stop-color="#C0854E"/>
+    </linearGradient>
+    <linearGradient id="bag-film" x1="520" y1="540" x2="860" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#F1F5F9" stop-opacity="0.84"/>
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="cup-kraft" x1="738" y1="134" x2="876" y2="306" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFB17F"/>
+      <stop offset="100%" stop-color="#BA7E48"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Curbside Blue Cart Rim & Interior Chamber -->
+  <rect x="0" y="0" width="1000" height="1000" rx="48" fill="url(#blue-rim)"/>
+  <rect x="28" y="28" width="944" height="944" rx="36" fill="#3B82F6" fill-opacity="0.35" stroke="#93C5FD" stroke-width="3"/>
+  <rect x="46" y="46" width="908" height="908" rx="28" fill="url(#blue-floor)" stroke="#BFDBFE" stroke-width="4"/>
+
+  <!-- Subtle Molded Cart Floor Ribs -->
+  <g stroke="#CBD5E1" stroke-width="2" stroke-opacity="0.55">
+    <line x1="180" y1="70" x2="180" y2="930"/>
+    <line x1="340" y1="70" x2="340" y2="930"/>
+    <line x1="500" y1="70" x2="500" y2="930"/>
+    <line x1="660" y1="70" x2="660" y2="930"/>
+    <line x1="820" y1="70" x2="820" y2="930"/>
+  </g>
+  <!-- Cart Top Handle Lip Detail -->
+  <rect x="380" y="10" width="240" height="16" rx="8" fill="#1E40AF" stroke="#60A5FA" stroke-width="2"/>
+
+  <!-- ITEM 1: Clean PET Beverage Bottle [120, 160, 480, 420] -->
+  <g id="item-pet-bottle">
+    <!-- Ground shadow -->
+    <ellipse cx="298" cy="462" rx="92" ry="12" fill="#94A3B8" fill-opacity="0.32"/>
+    <!-- Cobalt Screw Cap -->
+    <rect x="256" y="130" width="68" height="32" rx="6" fill="#1D4ED8" stroke="#1E3A8A" stroke-width="2.5"/>
+    <g stroke="#93C5FD" stroke-width="2" stroke-opacity="0.6">
+      <line x1="268" y1="134" x2="268" y2="158"/>
+      <line x1="279" y1="134" x2="279" y2="158"/>
+      <line x1="290" y1="134" x2="290" y2="158"/>
+      <line x1="301" y1="134" x2="301" y2="158"/>
+      <line x1="312" y1="134" x2="312" y2="158"/>
+    </g>
+    <!-- Tamper ring -->
+    <rect x="252" y="162" width="76" height="9" rx="4" fill="#2563EB" stroke="#1E3A8A" stroke-width="2"/>
+    <!-- Translucent PET Bottle Silhouette -->
+    <path d="M 262 171 L 318 171 L 326 196 C 344 212 384 226 384 252 L 384 440 C 384 456 370 468 352 468 L 228 468 C 210 468 196 456 196 440 L 196 252 C 196 226 236 212 254 196 Z"
+          fill="url(#pet-body)" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Molded structural ribs -->
+    <line x1="202" y1="266" x2="378" y2="266" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.65"/>
+    <line x1="202" y1="382" x2="378" y2="382" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.65"/>
+    <line x1="202" y1="414" x2="378" y2="414" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.65"/>
+    <!-- Minimalist Cobalt Label Band -->
+    <rect x="197" y="284" width="186" height="78" fill="#2563EB" fill-opacity="0.9"/>
+    <rect x="197" y="295" width="186" height="10" fill="#38BDF8" fill-opacity="0.85"/>
+    <path d="M 230 335 Q 260 320 290 335 T 350 335" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <!-- Translucent Specular Glassy Highlight -->
+    <path d="M 216 254 C 216 238 242 222 260 206 L 266 206 L 266 446 C 266 452 246 454 228 450 C 219 448 216 442 216 434 Z"
+          fill="#FFFFFF" fill-opacity="0.48"/>
+    <rect x="220" y="294" width="12" height="58" rx="6" fill="#FFFFFF" fill-opacity="0.65"/>
+  </g>
+
+  <!-- ITEM 2: Aluminum Soda Can [180, 520, 440, 780] -->
+  <g id="item-soda-can">
+    <!-- Ground shadow -->
+    <ellipse cx="648" cy="426" rx="88" ry="12" fill="#94A3B8" fill-opacity="0.34"/>
+    <!-- Can Tapered Bottom & Body -->
+    <path d="M 564 218 L 574 202 L 710 202 L 720 218 L 720 402 C 720 416 704 424 688 424 L 596 424 C 580 424 564 416 564 402 Z"
+          fill="url(#can-metal)" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Crimson Stripe Accent Band -->
+    <path d="M 565 268 L 719 252 L 719 348 L 565 364 Z" fill="#DC2626"/>
+    <path d="M 565 294 L 719 278 L 719 292 L 565 308 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+    <path d="M 565 332 L 719 316 L 719 326 L 565 342 Z" fill="#FCA5A5" fill-opacity="0.7"/>
+    <!-- Top Silver Rim & Pull-Tab Surface -->
+    <ellipse cx="642" cy="204" rx="72" ry="17" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/>
+    <ellipse cx="642" cy="204" rx="60" ry="12" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+    <!-- Sip Opening -->
+    <ellipse cx="662" cy="205" rx="14" ry="5.5" fill="#334155"/>
+    <!-- Pull Tab -->
+    <rect x="615" y="198" width="32" height="11" rx="5.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.8"/>
+    <circle cx="640" cy="203.5" r="2.5" fill="#64748B"/>
+    <!-- Vertical Specular Shine -->
+    <rect x="594" y="222" width="16" height="190" rx="8" fill="#FFFFFF" fill-opacity="0.45"/>
+  </g>
+
+  <!-- ITEM 5: Disposable Coffee Cup with PE Liner [80, 680, 320, 900] -->
+  <g id="item-coffee-cup">
+    <!-- Cup shadow -->
+    <ellipse cx="808" cy="306" rx="56" ry="9" fill="#94A3B8" fill-opacity="0.34"/>
+    <!-- Tapered Kraft Cup Body -->
+    <polygon points="738,134 876,134 854,304 760,304" fill="url(#cup-kraft)" stroke="#78350F" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Corrugated Kraft Heat Sleeve -->
+    <polygon points="745,180 869,180 861,258 753,258" fill="#9A6B43" stroke="#78350F" stroke-width="2"/>
+    <g stroke="#78350F" stroke-width="1.5" stroke-opacity="0.45">
+      <line x1="768" y1="184" x2="772" y2="254"/>
+      <line x1="788" y1="184" x2="790" y2="254"/>
+      <line x1="808" y1="184" x2="808" y2="254"/>
+      <line x1="828" y1="184" x2="826" y2="254"/>
+      <line x1="848" y1="184" x2="844" y2="254"/>
+    </g>
+    <circle cx="807" cy="219" r="18" fill="#FEF3C7" fill-opacity="0.88" stroke="#78350F" stroke-width="1.5"/>
+    <circle cx="807" cy="219" r="9" fill="#9A6B43" fill-opacity="0.7"/>
+    <!-- White PE Plastic Sip Lid -->
+    <path d="M 730 120 C 730 105 748 92 768 92 L 846 92 C 866 92 884 105 884 120 Z" fill="#F8FAFC" stroke="#475569" stroke-width="2.5"/>
+    <rect x="724" y="120" width="166" height="16" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="2.5"/>
+    <line x1="734" y1="128" x2="880" y2="128" stroke="#CBD5E1" stroke-width="2"/>
+    <!-- Lid Sip Spout Notch -->
+    <rect x="844" y="90" width="22" height="12" rx="4" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+    <rect x="850" y="93" width="10" height="4" rx="2" fill="#334155"/>
+  </g>
+
+  <!-- ITEM 3: Corrugated Shipping Box [460, 140, 880, 520] -->
+  <g id="item-cardboard-box">
+    <!-- Box Shadow -->
+    <rect x="166" y="490" width="346" height="378" rx="10" fill="#94A3B8" fill-opacity="0.32"/>
+    <!-- Main Kraft Box Shell -->
+    <rect x="156" y="486" width="348" height="376" rx="8" fill="url(#kraft-box)" stroke="#78350F" stroke-width="3.5"/>
+    <!-- Folded Top Flaps -->
+    <rect x="156" y="476" width="166" height="100" rx="4" fill="#E6BE91" stroke="#854D27" stroke-width="2.5"/>
+    <rect x="338" y="476" width="166" height="100" rx="4" fill="#D4A373" stroke="#854D27" stroke-width="2.5"/>
+    <!-- Center Seam Shadow -->
+    <rect x="322" y="476" width="16" height="386" fill="#5C3417" fill-opacity="0.28"/>
+    <!-- Packing Tape Line -->
+    <rect x="302" y="474" width="56" height="390" rx="3" fill="#FDE68A" fill-opacity="0.62" stroke="#D97706" stroke-width="1.5" stroke-opacity="0.7"/>
+    <!-- Corrugated Edge Flutes -->
+    <rect x="156" y="848" width="348" height="14" rx="2" fill="#9A6636"/>
+    <g stroke="#F3D2A2" stroke-width="2" stroke-opacity="0.5">
+      <line x1="176" y1="850" x2="176" y2="860"/>
+      <line x1="196" y1="850" x2="196" y2="860"/>
+      <line x1="216" y1="850" x2="216" y2="860"/>
+      <line x1="236" y1="850" x2="236" y2="860"/>
+      <line x1="256" y1="850" x2="256" y2="860"/>
+      <line x1="276" y1="850" x2="276" y2="860"/>
+      <line x1="384" y1="850" x2="384" y2="860"/>
+      <line x1="404" y1="850" x2="404" y2="860"/>
+      <line x1="424" y1="850" x2="424" y2="860"/>
+      <line x1="444" y1="850" x2="444" y2="860"/>
+      <line x1="464" y1="850" x2="464" y2="860"/>
+      <line x1="484" y1="850" x2="484" y2="860"/>
+    </g>
+    <!-- Crisp Shipping Label & Handling Arrows -->
+    <rect x="182" y="608" width="102" height="72" rx="5" fill="#FFFBEB" stroke="#9A6636" stroke-width="2"/>
+    <g fill="#334155" fill-opacity="0.75">
+      <rect x="194" y="620" width="52" height="6" rx="2"/>
+      <rect x="194" y="632" width="76" height="4" rx="2" fill-opacity="0.4"/>
+      <rect x="194" y="646" width="5" height="22"/>
+      <rect x="203" y="646" width="3" height="22"/>
+      <rect x="210" y="646" width="7" height="22"/>
+      <rect x="221" y="646" width="3" height="22"/>
+      <rect x="228" y="646" width="6" height="22"/>
+      <rect x="238" y="646" width="4" height="22"/>
+      <rect x="246" y="646" width="8" height="22"/>
+      <rect x="258" y="646" width="3" height="22"/>
+    </g>
+    <!-- Printed Box Up-Arrows -->
+    <g stroke="#78350F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+      <line x1="428" y1="785" x2="428" y2="755"/>
+      <polyline points="420,765 428,755 436,765"/>
+      <line x1="452" y1="785" x2="452" y2="755"/>
+      <polyline points="444,765 452,755 460,765"/>
+      <line x1="418" y1="794" x2="462" y2="794"/>
+    </g>
+  </g>
+
+  <!-- ITEM 4: Crinkled Translucent Soft Plastic Shopping Bag [520, 500, 920, 880] -->
+  <g id="item-plastic-bag">
+    <!-- Shadow -->
+    <path d="M 556 645 C 538 710 524 810 536 882 C 556 904 832 908 860 882 C 874 806 854 708 836 645 Z" fill="#94A3B8" fill-opacity="0.28"/>
+    <!-- Plastic Bag Body + Dual Handles -->
+    <path d="M 578 542 C 594 532 618 536 626 560 L 638 622 C 668 634 714 634 744 622 L 758 560 C 766 536 792 532 806 544 C 824 560 826 606 832 642 C 852 706 870 790 860 874 C 856 894 824 906 790 896 C 756 908 712 894 690 902 C 664 892 618 908 588 896 C 552 906 524 890 520 868 C 512 786 528 706 548 642 C 556 602 560 554 578 542 Z"
+          fill="url(#bag-film)" stroke="#64748B" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Left Handle Cutout -->
+    <path d="M 588 562 C 594 556 606 558 610 572 L 618 624 L 580 622 Z" fill="#EFF6FF" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Right Handle Cutout -->
+    <path d="M 794 562 C 788 556 776 558 772 572 L 764 624 L 802 622 Z" fill="#EFF6FF" stroke="#64748B" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Soft LDPE Crinkle Fold Creases & Specular Streaks -->
+    <g stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" fill="none">
+      <path d="M 562 674 C 602 720 626 774 606 844"/>
+      <path d="M 648 656 C 674 716 664 786 688 852"/>
+      <path d="M 744 660 C 724 726 756 790 734 862"/>
+      <path d="M 818 672 C 796 734 812 800 834 858"/>
+      <path d="M 568 762 Q 690 784 824 752" stroke-opacity="0.5"/>
+    </g>
+    <!-- Faint Blue Retail Bag Stripe -->
+    <path d="M 582 724 Q 690 738 804 718" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" stroke-opacity="0.35"/>
+    <path d="M 594 748 Q 690 762 792 742" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-opacity="0.25"/>
+  </g>
+</svg>

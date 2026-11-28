@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" class="h-full">
+
 <head>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
     <script>
         // Strictly light mode enforcement — remove any legacy dark theme traces
         try {
             document.documentElement.classList.remove('dark');
             localStorage.removeItem('binsync_theme');
-        } catch(e) {}
+        } catch (e) { }
     </script>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Material Classifications &amp; Sorting Taxonomy — BinSync</title>
     <link rel="icon" type="image/svg+xml" href="/static/img/logo-icon.svg">
     <link rel="apple-touch-icon" href="/static/img/logo-icon.svg">
@@ -17,84 +18,85 @@
     <meta name="theme-color" content="#2563EB">
 
     <!-- Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
 
     <!-- Tailwind CSS with Nordic Arctic Glacier Design Tokens -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script>
-        tailwind = {
-            config: {
-                theme: {
-                    extend: {
-                        colors: {
-                            primary: {
-                                DEFAULT: "#2563EB",   /* Electric Precision Cobalt */
-                                hover:   "#1D4ED8",   /* Deep Royal Cobalt */
-                                light:   "#EFF6FF",   /* Ice Blue Tint */
-                                container: "#0F172A", /* Obsidian Graphite */
-                                fixed:   "#38BDF8"    /* Glacier Sky */
-                            },
-                            solar: {
-                                DEFAULT: "#F59E0B",
-                                hover:   "#D97706",
-                                light:   "#FEF3C7",
-                                dark:    "#B45309"
-                            },
-                            surface: {
-                                DEFAULT: "#F8FAFC",   /* Glacier Ice-White Canvas */
-                                card:    "#FFFFFF",   /* Pristine Card White */
-                                container: "#F1F5F9", /* Ice Slate Inset */
-                                subtle:  "#E2E8F0"    /* Glacier Border Line */
-                            },
-                            text: {
-                                primary:   "#0F172A", /* Obsidian Slate — 15:1 contrast */
-                                secondary: "#334155", /* Cool Charcoal Slate */
-                                muted:     "#64748B"  /* Glacier Muted Slate */
-                            },
-                            border: {
-                                subtle: "#E2E8F0",   /* Glacier Border Line */
-                                medium: "#CBD5E1",   /* Slate Medium Input Border */
-                                hover:  "#2563EB"    /* Active Precision Cobalt */
-                            },
-                            bin: {
-                                recycle:        "#0284C7", /* Curbside Blue */
-                                recycleLight:   "#F0F9FF",
-                                recycleBorder:  "#BAE6FD",
-                                compost:        "#0D9488", /* Glacier Teal */
-                                compostLight:   "#F0FDFA",
-                                compostBorder:  "#99F6E4",
-                                landfill:       "#475569", /* Managed Slate */
-                                landfillLight:  "#F8FAFC",
-                                landfillBorder: "#E2E8F0",
-                                specialty:      "#D97706",
-                                specialtyLight: "#FFFBEB",
-                                specialtyBorder:"#FDE68A",
-                                hazmat:         "#DC2626", /* Hazmat Red */
-                                hazmatLight:    "#FEF2F2",
-                                hazmatBorder:   "#FECACA"
-                            }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: "#2563EB",   /* Electric Precision Cobalt */
+                            hover: "#1D4ED8",   /* Deep Royal Cobalt */
+                            light: "#EFF6FF",   /* Ice Blue Tint */
+                            container: "#0F172A", /* Obsidian Graphite */
+                            fixed: "#38BDF8"    /* Glacier Sky */
                         },
-                        fontFamily: {
-                            sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                        solar: {
+                            DEFAULT: "#F59E0B",
+                            hover: "#D97706",
+                            light: "#FEF3C7",
+                            dark: "#B45309"
                         },
-                        maxWidth: {
-                            container: 'min(96vw, 1720px)'
+                        surface: {
+                            DEFAULT: "#F8FAFC",   /* Glacier Ice-White Canvas */
+                            card: "#FFFFFF",   /* Pristine Card White */
+                            container: "#F1F5F9", /* Ice Slate Inset */
+                            subtle: "#E2E8F0"    /* Glacier Border Line */
                         },
-                        boxShadow: {
-                            'glacier': '0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02)',
-                            'glacier-hover': '0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.03)',
-                            'botanical': '0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02)',
-                            'botanical-hover': '0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.03)'
+                        text: {
+                            primary: "#0F172A", /* Obsidian Slate — 15:1 contrast */
+                            secondary: "#334155", /* Cool Charcoal Slate */
+                            muted: "#64748B"  /* Glacier Muted Slate */
+                        },
+                        border: {
+                            subtle: "#E2E8F0",   /* Glacier Border Line */
+                            medium: "#CBD5E1",   /* Slate Medium Input Border */
+                            hover: "#2563EB"    /* Active Precision Cobalt */
+                        },
+                        bin: {
+                            recycle: "#0284C7", /* Curbside Blue */
+                            recycleLight: "#F0F9FF",
+                            recycleBorder: "#BAE6FD",
+                            compost: "#0D9488", /* Glacier Teal */
+                            compostLight: "#F0FDFA",
+                            compostBorder: "#99F6E4",
+                            landfill: "#475569", /* Managed Slate */
+                            landfillLight: "#F8FAFC",
+                            landfillBorder: "#E2E8F0",
+                            specialty: "#D97706",
+                            specialtyLight: "#FFFBEB",
+                            specialtyBorder: "#FDE68A",
+                            hazmat: "#DC2626", /* Hazmat Red */
+                            hazmatLight: "#FEF2F2",
+                            hazmatBorder: "#FECACA"
                         }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    },
+                    maxWidth: {
+                        container: 'min(96vw, 1720px)'
+                    },
+                    boxShadow: {
+                        'glacier': '0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02)',
+                        'glacier-hover': '0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.03)',
+                        'botanical': '0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02)',
+                        'botanical-hover': '0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.03)'
                     }
                 }
             }
         };
     </script>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 
     <style>
         /* ── Fluid Dynamic Typography & Viewport Scaling ── */
@@ -102,21 +104,25 @@
             font-size: 16px;
             -webkit-text-size-adjust: 100%;
         }
+
         @media (min-width: 1280px) {
             html {
                 font-size: 16.5px;
             }
         }
+
         @media (min-width: 1536px) {
             html {
                 font-size: 17.5px;
             }
         }
+
         @media (min-width: 1920px) {
             html {
                 font-size: 18.5px;
             }
         }
+
         @media (min-width: 2560px) {
             html {
                 font-size: 20px;
@@ -129,10 +135,21 @@
         }
 
         /* ── Editorial Tight Tracking Standards ── */
-        h1, h2, h3, .font-heading {
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-heading {
             letter-spacing: -0.03em;
+            text-wrap: balance;
         }
-        .meta-tag, .tech-tag {
+
+        p {
+            text-wrap: pretty;
+        }
+
+        .meta-tag,
+        .tech-tag {
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             letter-spacing: 0.12em;
@@ -141,16 +158,37 @@
 
         /* ── Nordic Arctic Glacier Custom Utilities ── */
         .text-primary {
-            color: #2563EB !important;
+            color: #1D4ED8 !important;
         }
+
         .bg-primary {
-            background-color: #2563EB !important;
+            background-color: #1D4ED8 !important;
+            color: #FFFFFF;
         }
+
         .border-primary {
-            border-color: #2563EB !important;
+            border-color: #1D4ED8 !important;
         }
+
         .bg-primary-light {
             background-color: #EFF6FF !important;
+        }
+
+        .bg-solar {
+            background-color: #F59E0B !important;
+            color: #0F172A;
+        }
+
+        .text-solar {
+            color: #D97706 !important;
+        }
+
+        .bg-solar-light {
+            background-color: #FEF3C7 !important;
+        }
+
+        .text-solar-dark {
+            color: #B45309 !important;
         }
 
         .eco-card {
@@ -158,8 +196,9 @@
             border: 1px solid #E2E8F0;
             border-radius: 1.5rem;
             box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .eco-card:hover {
             border-color: #CBD5E1;
             box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.03);
@@ -179,11 +218,13 @@
             min-height: 44px;
             border: 1px solid transparent;
         }
+
         .btn-primary:hover {
             background-color: #1D4ED8;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
             transform: translateY(-1px);
         }
+
         .btn-secondary {
             background-color: #FFFFFF;
             color: #0F172A;
@@ -194,72 +235,96 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
             cursor: pointer;
             min-height: 44px;
         }
+
         .btn-secondary:hover {
-            border-color: #2563EB;
+            border-color: #1D4ED8;
             background-color: #EFF6FF;
-            color: #2563EB;
+            color: #1D4ED8;
             transform: translateY(-1px);
         }
 
-        /* ── Boreal Aurora & Glassmorphic Depth System ── */
+        /* ── Nordic Glacier Atmospheric Horizon & Hairline Elevation ── */
         .aurora-mesh-canvas {
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 0;
             overflow: hidden;
-            background: radial-gradient(circle at 14% 16%, rgba(186, 230, 253, 0.5) 0%, transparent 45%),
-                        radial-gradient(circle at 86% 22%, rgba(204, 251, 241, 0.45) 0%, transparent 42%),
-                        radial-gradient(circle at 50% 68%, rgba(254, 243, 199, 0.38) 0%, transparent 48%),
-                        #F8FAFC;
+            background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 38%, #F1F5F9 100%);
         }
 
-        .glass-card, .taste-card {
-            background: rgba(255, 255, 255, 0.85) !important;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.75) !important;
-            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02) !important;
+        .glacier-grid-layer {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 45%, transparent 82%);
+            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 45%, transparent 82%);
+        }
+
+        .glass-card,
+        .taste-card {
+            background: rgba(255, 255, 255, 0.94) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0 !important;
+            box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 12px 24px -8px rgba(15, 23, 42, 0.04) !important;
             border-radius: 1.25rem;
             transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
         }
-        .glass-card:hover, .taste-card:hover {
+
+        .glass-card:hover,
+        .taste-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(37, 99, 235, 0.3) !important;
-            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 1), 0 16px 32px -6px rgba(15, 23, 42, 0.08), 0 6px 12px -2px rgba(15, 23, 42, 0.03) !important;
+            border-color: #CBD5E1 !important;
+            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03) !important;
         }
+
+        a.glass-card:hover,
+        a.taste-card:hover {
+            border-color: #93C5FD !important;
+        }
+
         .taste-photo-frame {
             overflow: hidden;
         }
+
         .taste-photo-frame img {
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .taste-photo-frame:hover img {
             transform: scale(1.025);
         }
-        button:active, .btn-primary:active, .btn-secondary:active, .btn-solar:active {
+
+        button:active,
+        .btn-primary:active,
+        .btn-secondary:active,
+        .btn-solar:active {
             transform: scale(0.98) !important;
         }
+
         .btn-solar {
             background-color: #F59E0B;
-            color: #FFFFFF;
+            color: #0F172A !important;
             padding: 0.65rem 1.4rem;
             border-radius: 0.75rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.15s ease, transform 0.15s ease;
+            transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
             cursor: pointer;
             min-height: 44px;
         }
+
         .btn-solar:hover {
             background-color: #D97706;
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
             transform: translateY(-1px);
         }
 
@@ -269,42 +334,92 @@
                 opacity: 0;
                 transform: translateY(14px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         .animate-fade-up {
             animation: fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
-        .stagger-1 { animation-delay: 80ms; }
-        .stagger-2 { animation-delay: 160ms; }
-        .stagger-3 { animation-delay: 240ms; }
-        .stagger-4 { animation-delay: 320ms; }
 
-        @keyframes shimmer-move {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(200%); }
-        }
-        .progress-shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-        .progress-shimmer::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-            animation: shimmer-move 2.2s infinite ease-in-out;
-            pointer-events-none;
+        .stagger-1 {
+            animation-delay: 80ms;
         }
 
-        @keyframes subtle-pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.75; transform: scale(0.98); }
+        .stagger-2 {
+            animation-delay: 160ms;
         }
-        .pulse-subtle {
-            animation: subtle-pulse 2.4s infinite ease-in-out;
+
+        .stagger-3 {
+            animation-delay: 240ms;
+        }
+
+        .stagger-4 {
+            animation-delay: 320ms;
+        }
+
+        .mobile-scan-fab {
+            width: 3.5rem;
+            height: 3.5rem;
+            padding: 0.75rem;
+        }
+
+        /* ── Browser Surface Polish ── */
+        html {
+            scrollbar-width: thin;
+            scrollbar-color: #CBD5E1 #F1F5F9;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+            border: 2px solid #F1F5F9;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        a {
+            text-underline-offset: 3px;
+        }
+
+        input,
+        textarea {
+            caret-color: #1D4ED8;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        summary:focus-visible {
+            outline: 2px solid #1D4ED8;
+            outline-offset: 2px;
+        }
+
+        #cta-banner a:focus-visible,
+        footer a:focus-visible,
+        .bg-primary a:focus-visible,
+        .bg-primary button:focus-visible {
+            outline-color: #FFFFFF;
+        }
+
+        .group:hover .mobile-scan-fab {
+            background-color: #1E40AF !important;
         }
 
         /* ── Universal Scroll-Reveal Directions ── */
@@ -315,6 +430,7 @@
                 transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
                 will-change: opacity, transform;
             }
+
             .reveal-on-scroll.is-visible {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -326,6 +442,7 @@
                 transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
                 will-change: opacity, transform;
             }
+
             .reveal-left.is-visible {
                 opacity: 1;
                 transform: translateX(0);
@@ -337,6 +454,7 @@
                 transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
                 will-change: opacity, transform;
             }
+
             .reveal-right.is-visible {
                 opacity: 1;
                 transform: translateX(0);
@@ -348,6 +466,7 @@
                 transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
                 will-change: opacity, transform;
             }
+
             .reveal-scale.is-visible {
                 opacity: 1;
                 transform: scale(1);
@@ -356,13 +475,20 @@
 
         /* ── Accessibility: Reduced Motion Standards ── */
         @media (prefers-reduced-motion: reduce) {
-            *, ::before, ::after {
+
+            *,
+            ::before,
+            ::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
                 scroll-behavior: auto !important;
             }
-            .reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale {
+
+            .reveal-on-scroll,
+            .reveal-left,
+            .reveal-right,
+            .reveal-scale {
                 opacity: 1 !important;
                 transform: none !important;
                 transition: none !important;
@@ -371,16 +497,22 @@
 
         /* ── Mobile Input Zoom Prevention & Safe Area Standards ── */
         @media (max-width: 768px) {
-            input, select, textarea {
+
+            input,
+            select,
+            textarea {
                 font-size: 16px !important;
             }
         }
+
         .safe-bottom-nav {
             padding-bottom: max(0.65rem, env(safe-area-inset-bottom, 0.65rem));
         }
+
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
+
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
@@ -388,137 +520,176 @@
     </style>
     
 </head>
-<body class="bg-surface text-text-primary font-sans min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-950">
 
-<!-- Top Fixed Glowing Progress Bar -->
-<div id="scroll-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-primary via-teal-500 to-solar z-[100] w-0 transition-[width] duration-75 ease-out pointer-events-none shadow-[0_0_12px_rgba(37,99,235,0.6)]"></div>
+<body
+    class="bg-surface text-text-primary font-sans min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-950">
 
-<!-- Ambient Boreal Aurora Mesh Canvas -->
-<div id="aurora-mesh-canvas" class="aurora-mesh-canvas fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <div id="ambient-orb-1" class="absolute -top-[10%] -left-[10%] w-[55vw] h-[55vw] max-w-[750px] max-h-[750px] rounded-full bg-gradient-to-br from-[#BAE6FD]/45 via-[#99F6E4]/30 to-transparent blur-[90px] transform-gpu will-change-transform"></div>
-    <div id="ambient-orb-2" class="absolute top-[35%] -right-[15%] w-[60vw] h-[60vw] max-w-[850px] max-h-[850px] rounded-full bg-gradient-to-bl from-[#FEF08A]/28 via-[#BAE6FD]/35 to-transparent blur-[110px] transform-gpu will-change-transform"></div>
-    <div id="ambient-orb-3" class="absolute -bottom-[15%] left-[20%] w-[50vw] h-[50vw] max-w-[700px] max-h-[700px] rounded-full bg-gradient-to-tr from-[#99F6E4]/35 via-[#BAE6FD]/25 to-transparent blur-[100px] transform-gpu will-change-transform"></div>
-</div>
+    <!-- Top Fixed Reading Progress Bar -->
+    <div id="scroll-progress-bar"
+        class="fixed top-0 left-0 h-[2px] bg-primary z-[100] w-0 transition-[width] duration-75 ease-out pointer-events-none">
+    </div>
 
-<!-- Nordic Arctic Glacier Frosted Header -->
-<header id="main-header" class="sticky top-0 z-50 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-white/60 h-16 sm:h-20 flex items-center shadow-sm">
-    <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 w-full flex items-center justify-between">
-        <!-- Brand Logo -->
-        <a href="/" class="flex items-center gap-2.5 sm:gap-3 hover:opacity-90 transition-opacity flex-shrink-0">
-            <img src="/static/img/logo-icon.svg" alt="BinSync Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-sm">
-            <div class="flex flex-col">
-                <span class="text-lg sm:text-xl font-bold tracking-tight text-text-primary leading-none">Bin<span class="text-primary">Sync</span></span>
-                <span class="text-[9px] font-medium text-text-muted tracking-wider mt-0.5">Packaging Intelligence</span>
-            </div>
-        </a>
+    <!-- Nordic Glacier Atmospheric Horizon Canvas -->
+    <div id="aurora-mesh-canvas" class="aurora-mesh-canvas fixed inset-0 pointer-events-none z-0 overflow-hidden"
+        aria-hidden="true">
+        <div class="glacier-grid-layer"></div>
+    </div>
 
-        <!-- Desktop Navigation Tabs -->
-        <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
-            <a href="/" class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container">
-                Home
+    <!-- Nordic Arctic Glacier Frosted Header -->
+    <header id="main-header"
+        class="sticky top-0 z-50 transition-[height,background-color,box-shadow] duration-300 bg-white/85 backdrop-blur-md border-b border-border-subtle h-16 sm:h-20 flex items-center shadow-sm">
+        <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 w-full flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="/"
+                class="flex items-center gap-2.5 sm:gap-3 hover:opacity-90 transition-opacity flex-shrink-0">
+                <img src="/static/img/logo-icon.svg" alt="BinSync Logo"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-sm">
+                <div class="flex flex-col">
+                    <span class="text-lg sm:text-xl font-bold tracking-tight text-text-primary leading-none">Bin<span
+                            class="text-primary">Sync</span></span>
+                    <span class="text-[11px] font-medium text-text-muted mt-0.5">Packaging Intelligence</span>
+                </div>
             </a>
-            <a href="/classifier" class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-[18px]">photo_camera</span>
-                <span>Waste Sorter</span>
-            </a>
-            <a href="/rules" class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container">
-                Rules &amp; Map
-            </a>
-            <a href="/classifications" class="px-3.5 py-2 rounded-lg transition-colors text-primary bg-primary-light font-semibold">
-                Taxonomy
-            </a>
-            <a href="/leaderboard" class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container">
-                Leaderboard
-            </a>
-            <a href="/dashboard" id="desktop-nav-dashboard" class="px-3.5 py-2 rounded-lg transition-colors  text-text-secondary hover:text-text-primary hover:bg-surface-container">
-                Dashboard
-            </a>
-        </nav>
 
-        <!-- Right Side: User Profile / Action -->
-        <div class="flex items-center gap-2 sm:gap-3" id="header-user-slot">
-            <div id="nav-auth-user" class="flex items-center gap-2 sm:gap-3">
-                <a href="/dashboard" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-border-subtle hover:border-primary/40 transition" id="nav-user-badge">
-                    <span id="nav-avatar-letter" class="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
-                        C
-                    </span>
-                    <span id="nav-username" class="hidden sm:inline text-xs font-bold text-text-primary">Citizen_4186ead84d</span>
-                    <span id="nav-points-pill" class="text-xs font-mono font-semibold text-primary bg-primary-light px-2 py-0.5 rounded-md">0 pts</span>
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+                <a href="/"
+                    class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container">
+                    Home
                 </a>
-                <button type="button" onclick="signOutCitizen(event)" title="Log out" class="hidden sm:inline text-xs font-semibold text-text-muted hover:text-rose-600 px-2 py-1 transition cursor-pointer" id="nav-signout-btn">
-                    Sign Out
+                <a href="/classifier"
+                    class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                    <span>Waste Sorter</span>
+                </a>
+                <a href="/rules"
+                    class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container">
+                    Rules &amp; Map
+                </a>
+                <a href="/classifications"
+                    class="px-3.5 py-2 rounded-lg transition-colors text-primary bg-primary-light font-semibold">
+                    Taxonomy
+                </a>
+                <a href="/leaderboard"
+                    class="px-3.5 py-2 rounded-lg transition-colors text-text-secondary hover:text-text-primary hover:bg-surface-container">
+                    Leaderboard
+                </a>
+                <a href="/dashboard" id="desktop-nav-dashboard"
+                    class="px-3.5 py-2 rounded-lg transition-colors  text-text-secondary hover:text-text-primary hover:bg-surface-container">
+                    Dashboard
+                </a>
+            </nav>
+
+            <!-- Right Side: User Profile / Action -->
+            <div class="flex items-center gap-2 sm:gap-3" id="header-user-slot">
+                <div id="nav-auth-user"
+                    class="flex items-center gap-2 sm:gap-3">
+                    <a href="/dashboard"
+                        class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container border border-border-subtle hover:border-primary/40 transition-colors"
+                        id="nav-user-badge">
+                        <span id="nav-avatar-letter"
+                            class="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
+                            C
+                        </span>
+                        <span id="nav-username" class="hidden sm:inline text-xs font-bold text-text-primary">Citizen_e583541e7b</span>
+                        <span id="nav-points-pill"
+                            class="text-xs font-mono font-semibold text-primary bg-primary-light px-2 py-0.5 rounded-md tabular-nums">0 pts</span>
+                    </a>
+                    <button type="button" onclick="signOutCitizen(event)" title="Log out"
+                        class="hidden sm:inline text-xs font-semibold text-text-muted hover:text-rose-600 px-2 py-1 transition-colors cursor-pointer"
+                        id="nav-signout-btn">
+                        Sign Out
+                    </button>
+                </div>
+                <div id="nav-auth-guest"
+                    class="hidden items-center gap-2 sm:gap-3">
+                    <a href="/login"
+                        class="text-xs sm:text-sm font-semibold text-text-secondary hover:text-primary px-2.5 sm:px-3 py-1.5 sm:py-2 transition-colors"
+                        id="nav-signin-link">
+                        Sign In
+                    </a>
+                    <a href="/classifier"
+                        class="hidden sm:inline-flex btn-primary py-2 px-4 sm:px-5 text-xs sm:text-sm font-bold items-center gap-1.5 shadow-sm"
+                        id="nav-scan-cta">
+                        <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                        <span>Scan Waste</span>
+                    </a>
+                </div>
+
+                <!-- Web Audio Micro-Haptic Mute/Unmute Toggle -->
+                <button type="button" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle Sound Feedback"
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-surface-container border border-border-subtle hover:border-primary/40 text-text-secondary hover:text-primary transition-colors flex items-center justify-center"
+                    title="Toggle Sound Feedback">
+                    <span class="material-symbols-outlined text-[18px]" id="sound-toggle-icon">volume_up</span>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button type="button" id="mobile-menu-btn"
+                    class="md:hidden text-text-secondary hover:text-text-primary p-1.5 rounded-xl hover:bg-surface-container transition-colors"
+                    aria-label="Toggle Menu">
+                    <span class="material-symbols-outlined text-[24px]" id="mobile-menu-icon">menu</span>
                 </button>
             </div>
-            <div id="nav-auth-guest" class="hidden items-center gap-2 sm:gap-3">
-                <a href="/login" class="text-xs sm:text-sm font-semibold text-text-secondary hover:text-primary px-2.5 sm:px-3 py-1.5 sm:py-2 transition" id="nav-signin-link">
-                    Sign In
+        </div>
+
+        <!-- Mobile Slide Drawer -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-16 sm:top-20 left-0 right-0 bg-white border-b border-border-subtle shadow-2xl px-5 py-4 space-y-2 z-50">
+            <div class="flex items-center gap-2.5 pb-3 mb-2 border-b border-border-subtle">
+                <img src="/static/img/logo-icon.svg" alt="BinSync"
+                    class="w-7 h-7 rounded-lg">
+                <span class="font-bold text-sm text-text-primary">BinSync Quick Navigation</span>
+            </div>
+            <a href="/"
+                class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[20px]">home</span>
+                <span>Home</span>
+            </a>
+            <a href="/classifier"
+                class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[20px] text-primary">photo_camera</span>
+                <span>AI Waste Sorter</span>
+            </a>
+            <a href="/rules"
+                class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[20px]">map</span>
+                <span>Rules &amp; Municipal Map</span>
+            </a>
+            <a href="/classifications"
+                class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-primary-light text-primary font-bold">
+                <span class="material-symbols-outlined text-[20px]">account_tree</span>
+                <span>Taxonomy Directory</span>
+            </a>
+            <a href="/leaderboard"
+                class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
+                <span class="material-symbols-outlined text-[20px]">leaderboard</span>
+                <span>Community Leaderboard</span>
+            </a>
+            <div id="mobile-nav-auth-user" class=" space-y-2">
+                <a href="/dashboard"
+                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span id="mobile-nav-points-text">My Dashboard (0 pts)</span>
                 </a>
-                <a href="/classifier" class="hidden sm:inline-flex btn-primary py-2 px-4 sm:px-5 text-xs sm:text-sm font-bold items-center gap-1.5 shadow-sm" id="nav-scan-cta">
-                    <span class="material-symbols-outlined text-[18px]">photo_camera</span>
-                    <span>Scan Waste</span>
+                <button type="button" onclick="signOutCitizen(event)"
+                    class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 cursor-pointer">
+                    <span class="material-symbols-outlined text-[20px]">logout</span>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+            <div id="mobile-nav-auth-guest" class="hidden">
+                <a href="/login"
+                    class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-primary hover:bg-primary-light">
+                    <span class="material-symbols-outlined text-[20px]">login</span>
+                    <span>Sign In / Profile</span>
                 </a>
             </div>
-
-            <!-- Web Audio Micro-Haptic Mute/Unmute Toggle -->
-            <button type="button" id="sound-toggle-btn" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-surface-container border border-border-subtle hover:border-primary/40 text-text-secondary hover:text-primary transition flex items-center justify-center focus:outline-none" title="Toggle Sound Feedback">
-                <span class="material-symbols-outlined text-[18px]" id="sound-toggle-icon">volume_up</span>
-            </button>
-
-            <!-- Mobile Hamburger Button -->
-            <button type="button" id="mobile-menu-btn" class="md:hidden text-text-secondary hover:text-text-primary p-1.5 focus:outline-none rounded-xl hover:bg-surface-container" aria-label="Toggle Menu">
-                <span class="material-symbols-outlined text-[24px]" id="mobile-menu-icon">menu</span>
-            </button>
         </div>
-    </div>
+    </header>
 
-    <!-- Mobile Slide Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden absolute top-16 sm:top-20 left-0 right-0 bg-white/98 backdrop-blur-xl border-b border-border-subtle shadow-2xl px-5 py-4 space-y-2 z-50">
-        <div class="flex items-center gap-2.5 pb-3 mb-2 border-b border-border-subtle">
-            <img src="/static/img/logo-icon.svg" alt="BinSync" class="w-7 h-7 rounded-lg">
-            <span class="font-bold text-sm text-text-primary">BinSync Quick Navigation</span>
-        </div>
-        <a href="/" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
-            <span class="material-symbols-outlined text-[20px]">home</span>
-            <span>Home</span>
-        </a>
-        <a href="/classifier" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
-            <span class="material-symbols-outlined text-[20px] text-primary">photo_camera</span>
-            <span>AI Waste Sorter</span>
-        </a>
-        <a href="/rules" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
-            <span class="material-symbols-outlined text-[20px]">map</span>
-            <span>Rules &amp; Municipal Map</span>
-        </a>
-        <a href="/classifications" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium bg-primary-light text-primary font-bold">
-            <span class="material-symbols-outlined text-[20px]">account_tree</span>
-            <span>Taxonomy Directory</span>
-        </a>
-        <a href="/leaderboard" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
-            <span class="material-symbols-outlined text-[20px]">leaderboard</span>
-            <span>Community Leaderboard</span>
-        </a>
-        <div id="mobile-nav-auth-user" class=" space-y-2">
-            <a href="/dashboard" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-surface-container">
-                <span class="material-symbols-outlined text-[20px]">dashboard</span>
-                <span id="mobile-nav-points-text">My Dashboard (0 pts)</span>
-            </a>
-            <button type="button" onclick="signOutCitizen(event)" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50 cursor-pointer">
-                <span class="material-symbols-outlined text-[20px]">logout</span>
-                <span>Sign Out</span>
-            </button>
-        </div>
-        <div id="mobile-nav-auth-guest" class="hidden">
-            <a href="/login" class="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-primary hover:bg-primary-light">
-                <span class="material-symbols-outlined text-[20px]">login</span>
-                <span>Sign In / Profile</span>
-            </a>
-        </div>
-    </div>
-</header>
-
-<!-- Main Body Slot -->
-<main class="relative z-10 flex-grow pb-24 md:pb-0">
-    
+    <!-- Main Body Slot -->
+    <main class="relative z-10 flex-grow pb-24 md:pb-0">
+        
 <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-10 md:py-16 space-y-12">
 
     <!-- Header (No Eyebrows/Kickers per craft floor) -->
@@ -557,7 +728,7 @@
                 <label class="block text-xs sm:text-sm font-bold text-text-primary">
                     1. Packaging Physical Form
                 </label>
-                <select id="wiz-form" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <select id="wiz-form" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:border-primary focus:ring-2 focus:ring-primary/20">
                     <option value="rigid-bottle">Rigid Bottle / Tub / Jug</option>
                     <option value="crinkly-film">Thin Crinkly Film / Foil Wrapper</option>
                     <option value="cardboard-box">Cardboard Box / Clean Paper</option>
@@ -573,7 +744,7 @@
                 <label class="block text-xs sm:text-sm font-bold text-text-primary">
                     2. Cleanliness &amp; Contamination
                 </label>
-                <select id="wiz-clean" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <select id="wiz-clean" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:border-primary focus:ring-2 focus:ring-primary/20">
                     <option value="clean-dry">Completely Clean &amp; Dry</option>
                     <option value="light-rinse">Light residue (Rinsed out)</option>
                     <option value="greasy-oily">Heavily soaked with oil / grease</option>
@@ -586,7 +757,7 @@
                 <label class="block text-xs sm:text-sm font-bold text-text-primary">
                     3. Stamped Code / Composition
                 </label>
-                <select id="wiz-code" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <select id="wiz-code" class="w-full text-xs sm:text-sm p-3.5 rounded-xl border border-border-medium bg-white focus:border-primary focus:ring-2 focus:ring-primary/20">
                     <option value="code-1-2">#1 PET or #2 HDPE (Clear or Opaque)</option>
                     <option value="code-5">#5 PP (Polypropylene tub/cup)</option>
                     <option value="code-foil">Shiny Foil / Metalized plastic lining</option>
@@ -629,10 +800,6 @@
 
     <!-- 60-Second "Beat Wishcycling" Sorting Arcade Mini-Game -->
     <div id="arcade-container" class="taste-card glass-card p-6 sm:p-9 space-y-6 border-2 border-primary/20 bg-white/85 relative overflow-hidden shadow-sm">
-        <!-- Ambient decorative background circles -->
-        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-primary/5 blur-2xl pointer-events-none"></div>
-        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-solar/5 blur-2xl pointer-events-none"></div>
-
         <!-- Arcade Header & Live Status Bar -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-subtle relative z-10">
             <div class="flex items-center gap-3">
@@ -686,7 +853,7 @@
                         Every day, millions toss coffee cups, greasy pizza boxes, and plastic grocery bags into blue bins thinking they're helping—shutting down sorting facilities. Can you achieve zero contamination?
                     </p>
                 </div>
-                <button type="button" id="start-arcade-btn" class="btn-primary py-3 px-8 text-sm font-bold shadow-lg hover:scale-105 transition-all inline-flex items-center gap-2">
+                <button type="button" id="start-arcade-btn" class="btn-primary py-3 px-8 text-sm font-bold shadow-lg hover:-translate-y-0.5 hover:shadow-xl transition-[transform,box-shadow,background-color] inline-flex items-center gap-2">
                     <span class="material-symbols-outlined text-[20px]">play_arrow</span>
                     <span>Start 60-Second Challenge</span>
                 </button>
@@ -726,7 +893,7 @@
                             </div>
                             <div>
                                 <span class="block text-xs font-bold text-blue-950 group-hover:text-blue-700">Curbside Blue</span>
-                                <span class="block text-[10px] text-blue-800/80 font-medium">Clean paper, bottles, cans</span>
+                                <span class="block text-[10px] text-blue-800 font-medium">Clean paper, bottles, cans</span>
                             </div>
                         </button>
 
@@ -737,7 +904,7 @@
                             </div>
                             <div>
                                 <span class="block text-xs font-bold text-teal-950 group-hover:text-teal-700">Organics / Compost</span>
-                                <span class="block text-[10px] text-teal-800/80 font-medium">Greasy paper, food scraps</span>
+                                <span class="block text-[10px] text-teal-800 font-medium">Greasy paper, food scraps</span>
                             </div>
                         </button>
 
@@ -748,7 +915,7 @@
                             </div>
                             <div>
                                 <span class="block text-xs font-bold text-amber-950 group-hover:text-amber-700">Store / Depot</span>
-                                <span class="block text-[10px] text-amber-800/80 font-medium">Soft films, batteries, e-waste</span>
+                                <span class="block text-[10px] text-amber-900 font-medium">Soft films, batteries, e-waste</span>
                             </div>
                         </button>
 
@@ -804,7 +971,7 @@
     <div class="taste-card glass-card p-6 space-y-4">
         <div class="relative">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted text-[22px]">search</span>
-            <input type="text" id="taxonomy-search" list="packaging-suggestions" placeholder="Search by polymer name, packaging type, or resin code (#1, #2, #5, BOPP, Carton)…" class="w-full text-sm pl-12 pr-4 py-3.5 rounded-full border border-border-medium focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition bg-surface placeholder:text-text-muted">
+            <input type="text" id="taxonomy-search" list="packaging-suggestions" placeholder="Search by polymer name, packaging type, or resin code (#1, #2, #5, BOPP, Carton)…" class="w-full text-sm pl-12 pr-4 py-3.5 rounded-full border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 transition bg-surface placeholder:text-text-muted">
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -834,7 +1001,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="taxonomy-grid">
         
         <!-- 1. PET Bottles -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="pet soda bottle plastic water beverage clear resin 1">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="pet soda bottle plastic water beverage clear resin 1">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Pure Polymer</span>
@@ -858,7 +1025,7 @@
         </div>
 
         <!-- 2. HDPE Milk Jugs -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="hdpe milk jug detergent shampoo bottle opaque resin 2">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="hdpe milk jug detergent shampoo bottle opaque resin 2">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Pure Polymer</span>
@@ -882,7 +1049,7 @@
         </div>
 
         <!-- 3. PP Food Tubs -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="polypropylene yogurt tub butter container takeout resin 5 pp">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="polypropylene yogurt tub butter container takeout resin 5 pp">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Rigid Polymer</span>
@@ -906,7 +1073,7 @@
         </div>
 
         <!-- 4. LDPE Soft Film & Bubble Wrap -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Drop-off" data-keywords="soft plastic bubble wrap grocery bag stretch film ldpe pe-ld resin 4">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Drop-off" data-keywords="soft plastic bubble wrap grocery bag stretch film ldpe pe-ld resin 4">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Flexible Film</span>
@@ -924,13 +1091,13 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Crucial:</span>
-                    <span class="font-bold text-rose-600">Never put loose in blue bin</span>
+                    <span class="font-bold text-rose-700">Never put loose in blue bin</span>
                 </div>
             </div>
         </div>
 
         <!-- 5. Laminated Snack Pouch -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Drop-off" data-keywords="snack wrapper potato chips foil metalized polymer laminate bopp al">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Drop-off" data-keywords="snack wrapper potato chips foil metalized polymer laminate bopp al">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Composite Pouch</span>
@@ -948,13 +1115,13 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Contamination Risk:</span>
-                    <span class="font-bold text-rose-600">High (Jams MRF Belts)</span>
+                    <span class="font-bold text-rose-700">High (Jams MRF Belts)</span>
                 </div>
             </div>
         </div>
 
         <!-- 6. Tetra Pak / Beverage Cartons -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="tetra pak aseptic milk carton juice box multi-layer paperboard">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="tetra pak aseptic milk carton juice box multi-layer paperboard">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Aseptic Carton</span>
@@ -978,7 +1145,7 @@
         </div>
 
         <!-- 7. Corrugated Shipping Box -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="cardboard shipping box amazon carton brown paper corrugated">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="cardboard shipping box amazon carton brown paper corrugated">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Pure Fiber</span>
@@ -1002,7 +1169,7 @@
         </div>
 
         <!-- 8. Greasy Pizza Box Base -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Landfill" data-keywords="greasy pizza box oil soaked liner cheese paper cardboard">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Landfill" data-keywords="greasy pizza box oil soaked liner cheese paper cardboard">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-200">Contaminated Fiber</span>
@@ -1026,7 +1193,7 @@
         </div>
 
         <!-- 9. Disposable Hot Coffee Cup -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Landfill" data-keywords="paper coffee cup starbucks hot drink polyethylene liner">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Landfill" data-keywords="paper coffee cup starbucks hot drink polyethylene liner">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Plastic-Lined Fiber</span>
@@ -1044,13 +1211,13 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Common Mistake:</span>
-                    <span class="font-bold text-rose-600">Top 3 Wishcycling Contaminant</span>
+                    <span class="font-bold text-rose-700">Top 3 Wishcycling Contaminant</span>
                 </div>
             </div>
         </div>
 
         <!-- 10. Polystyrene Styrofoam (#6) -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Landfill" data-keywords="styrofoam eps expanded polystyrene takeout cup packaging peanut #6 ps">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Landfill" data-keywords="styrofoam eps expanded polystyrene takeout cup packaging peanut #6 ps">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200">Brittle Foam</span>
@@ -1074,7 +1241,7 @@
         </div>
 
         <!-- 11. Aluminum Cans & Trays -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Recyclable" data-keywords="aluminum can soda beverage foil tray tin metal infinitely recyclable">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Recyclable" data-keywords="aluminum can soda beverage foil tray tin metal infinitely recyclable">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Infinite Metal</span>
@@ -1098,7 +1265,7 @@
         </div>
 
         <!-- 12. Household Batteries & E-Waste -->
-        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-tilt="true" data-cat="Drop-off" data-keywords="battery lithium alkaline aa aaa ewaste fire hazard electronics">
+        <div class="tax-card taste-card glass-card p-5 space-y-3 transition hover:border-primary" data-cat="Drop-off" data-keywords="battery lithium alkaline aa aaa ewaste fire hazard electronics">
             <div class="flex items-start justify-between">
                 <div>
                     <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200">Fire Hazard</span>
@@ -1116,7 +1283,7 @@
                 </div>
                 <div class="flex justify-between items-center text-[11px] text-text-muted">
                     <span>Safety Step:</span>
-                    <span class="font-bold text-rose-600">Tape terminal ends with clear tape</span>
+                    <span class="font-bold text-rose-700">Tape terminal ends with clear tape</span>
                 </div>
             </div>
         </div>
@@ -1124,518 +1291,511 @@
     </div>
 </div>
 
-</main>
+    </main>
 
-<!-- Global Autocomplete Datalist for Waste & Packaging Items -->
-<datalist id="packaging-suggestions">
-    <option value="Starbucks Hot Coffee Cup with Lid">
-    <option value="Delivery Corrugated Pizza Box">
-    <option value="Clear Plastic Water Bottle (PET #1)">
-    <option value="Multi-Layer Potato Chips Pouch (BOPP #7)">
-    <option value="Corrugated Shipping Box">
-    <option value="Aluminum Beverage Can">
-    <option value="Household AA / Lithium Battery">
-    <option value="Aseptic Gable-Top Milk Carton">
-    <option value="Glass Pickle Jar with Metal Lid">
-    <option value="Styrofoam Clamshell Container (PS #6)">
-    <option value="Air Cushion Bubble Wrap (LDPE #4)">
-    <option value="Organic Food Remnants & Produce Scraps">
-    <option value="HDPE Milk Jug with Cap">
-    <option value="Broken Smartphone / Cable E-Waste">
-    <option value="Aerosol Spray Can">
-</datalist>
+    <!-- Global Autocomplete Datalist for Waste & Packaging Items -->
+    <datalist id="packaging-suggestions">
+        <option value="Starbucks Hot Coffee Cup with Lid">
+        <option value="Delivery Corrugated Pizza Box">
+        <option value="Clear Plastic Water Bottle (PET #1)">
+        <option value="Multi-Layer Potato Chips Pouch (BOPP #7)">
+        <option value="Corrugated Shipping Box">
+        <option value="Aluminum Beverage Can">
+        <option value="Household AA / Lithium Battery">
+        <option value="Aseptic Gable-Top Milk Carton">
+        <option value="Glass Pickle Jar with Metal Lid">
+        <option value="Styrofoam Clamshell Container (PS #6)">
+        <option value="Air Cushion Bubble Wrap (LDPE #4)">
+        <option value="Organic Food Remnants & Produce Scraps">
+        <option value="HDPE Milk Jug with Cap">
+        <option value="Broken Smartphone / Cable E-Waste">
+        <option value="Aerosol Spray Can">
+    </datalist>
 
-<!-- Nordic Arctic Glacier Obsidian & Ice Slate Footer -->
-<footer class="bg-[#0B1120] text-slate-400 border-t border-slate-800 mt-24 pt-16 pb-20 text-sm">
-    <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
-            <!-- Brand Column -->
-            <div class="md:col-span-2 space-y-4">
-                <div class="flex items-center gap-3 font-bold text-xl">
-                    <img src="/static/img/logo-icon.svg" alt="BinSync Logo" class="w-8 h-8 rounded-lg shadow-sm">
-                    <span class="tracking-tight text-xl font-bold text-white">Bin<span class="text-[#38BDF8]">Sync</span></span>
+    <!-- Nordic Arctic Glacier Obsidian & Ice Slate Footer -->
+    <footer class="bg-[#0B1120] text-slate-400 border-t border-slate-800 mt-24 pt-16 pb-20 text-sm">
+        <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand Column -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3 font-bold text-xl">
+                        <img src="/static/img/logo-icon.svg" alt="BinSync Logo"
+                            class="w-8 h-8 rounded-lg shadow-sm">
+                        <span class="tracking-tight text-xl font-bold text-white">Bin<span
+                                class="text-[#38BDF8]">Sync</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm max-w-md leading-relaxed font-normal">
+                        Precision packaging decomposition and verified municipal diversion intelligence. Transforming
+                        confusing packaging into circular resources.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2 text-xs">
+                        <span
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-950/80 border border-blue-800/60 text-[#38BDF8] font-medium text-xs">
+                            <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+                            Vision Inspection Active
+                        </span>
+                        <span class="text-slate-400 text-xs">Verified Circular Infrastructure</span>
+                    </div>
                 </div>
-                <p class="text-slate-400 text-sm max-w-md leading-relaxed font-normal">
-                    Precision packaging decomposition and verified municipal diversion intelligence. Transforming confusing packaging into circular resources.
+
+                <!-- Core Modules -->
+                <div>
+                    <h3 class="font-semibold text-slate-200 text-xs mb-4">Core Modules</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="/classifier"
+                                class="hover:text-[#38BDF8] transition-colors">Material Inspector</a></li>
+                        <li><a href="/rules" class="hover:text-[#38BDF8] transition-colors">Drop-off Map
+                                &amp; Bylaws</a></li>
+                        <li><a href="/classifications"
+                                class="hover:text-[#38BDF8] transition-colors">Material Taxonomy</a></li>
+                        <li><a href="/leaderboard"
+                                class="hover:text-[#38BDF8] transition-colors">Community Leaderboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Climate & Transparency -->
+                <div>
+                    <h3 class="font-semibold text-slate-200 text-xs mb-4">Climate &amp; Auditing</h3>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="/rules#faq"
+                                class="hover:text-[#38BDF8] transition-colors">Wishcycling Guide</a></li>
+                        <li><a href="/dashboard" class="hover:text-[#38BDF8] transition-colors">CO₂
+                                Diversion Audit</a></li>
+                        <li><a href="/login" class="hover:text-[#38BDF8] transition-colors">Citizen
+                                Portal</a></li>
+                        <li><span class="text-slate-400">&copy; 2026 BinSync Inc.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+                <p>Empowering eco-citizens and zero-waste cities with transparent, verifiable carbon diversion metrics.
                 </p>
-                <div class="flex items-center gap-3 pt-2 text-xs">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-950/80 border border-blue-800/60 text-[#38BDF8] font-medium text-xs">
-                        <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
-                        Vision Inspection Active
-                    </span>
-                    <span class="text-slate-500 text-xs">Verified Circular Infrastructure</span>
+                <div class="flex items-center gap-6">
+                    <a href="/rules" class="hover:text-[#38BDF8] transition-colors">Municipal Bylaws</a>
+                    <a href="/classifications" class="hover:text-[#38BDF8] transition-colors">Taxonomy
+                        API</a>
+                    <span class="text-[#38BDF8] font-bold">Clean Planet First</span>
                 </div>
             </div>
-
-            <!-- Core Modules -->
-            <div>
-                <h3 class="font-semibold text-slate-300 text-xs mb-4">Core Modules</h3>
-                <ul class="space-y-2.5 text-sm text-slate-400">
-                    <li><a href="/classifier" class="hover:text-[#38BDF8] transition-colors">Material Inspector</a></li>
-                    <li><a href="/rules" class="hover:text-[#38BDF8] transition-colors">Drop-off Map &amp; Bylaws</a></li>
-                    <li><a href="/classifications" class="hover:text-[#38BDF8] transition-colors">Material Taxonomy</a></li>
-                    <li><a href="/leaderboard" class="hover:text-[#38BDF8] transition-colors">Community Leaderboard</a></li>
-                </ul>
-            </div>
-
-            <!-- Climate & Transparency -->
-            <div>
-                <h3 class="font-semibold text-slate-300 text-xs mb-4">Climate &amp; Auditing</h3>
-                <ul class="space-y-2.5 text-sm text-slate-400">
-                    <li><a href="/rules#faq" class="hover:text-[#38BDF8] transition">Wishcycling Guide</a></li>
-                    <li><a href="/dashboard" class="hover:text-[#38BDF8] transition">CO₂ Diversion Audit</a></li>
-                    <li><a href="/login" class="hover:text-[#38BDF8] transition">Citizen Portal</a></li>
-                    <li><span class="text-slate-500">&copy; 2026 BinSync Inc.</span></li>
-                </ul>
-            </div>
         </div>
+    </footer>
 
-        <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
-            <p>Empowering eco-citizens and zero-waste cities with transparent, verifiable carbon diversion metrics.</p>
-            <div class="flex items-center gap-6">
-                <a href="/rules" class="hover:text-[#38BDF8] transition">Municipal Bylaws</a>
-                <a href="/classifications" class="hover:text-[#38BDF8] transition">Taxonomy API</a>
-                <span class="text-[#38BDF8] font-bold">Clean Planet First</span>
+    <!-- Mobile Bottom Navigation Bar (Light Arctic Glacier with Elevated Scanner Action) -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-border-subtle z-40 pt-1.5 safe-bottom-nav px-2 flex justify-around items-end shadow-2xl">
+        <a href="/"
+            class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+            <span>Home</span>
+        </a>
+        <a href="/rules"
+            class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[22px]">map</span>
+            <span>Rules</span>
+        </a>
+        <!-- Primary Floating Scanner Action Button -->
+        <a href="/classifier" onclick="if(window.triggerFeedback) window.triggerFeedback('tap');"
+            aria-label="Scan Waste" class="flex-1 flex flex-col items-center justify-center -mt-6 group">
+            <div
+                class="mobile-scan-fab w-14 h-14 p-3 rounded-full bg-primary text-white shadow-lg flex items-center justify-center border-4 border-white group-hover:bg-blue-800 active:scale-95 transition-colors ">
+                <span class="material-symbols-outlined text-[26px]">photo_camera</span>
             </div>
-        </div>
-    </div>
-</footer>
+            <span
+                class="text-[11px] font-bold text-text-secondary mt-0.5">Scan
+                Waste</span>
+        </a>
+        <a href="/leaderboard"
+            class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[22px]">leaderboard</span>
+            <span>Rank</span>
+        </a>
+        <a href="/dashboard"
+            class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
+            <span class="material-symbols-outlined text-[22px]">account_circle</span>
+            <span>Profile</span>
+        </a>
+    </nav>
 
-<!-- Mobile Bottom Navigation Bar (Light Arctic Glacier with Elevated Scanner Action) -->
-<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-border-subtle z-40 pt-1.5 safe-bottom-nav px-2 flex justify-around items-end shadow-2xl">
-    <a href="/" class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
-        <span class="material-symbols-outlined text-[22px]">home</span>
-        <span>Home</span>
-    </a>
-    <a href="/rules" class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
-        <span class="material-symbols-outlined text-[22px]">map</span>
-        <span>Rules</span>
-    </a>
-    <!-- Primary Floating Scanner Action Button -->
-    <a href="/classifier" onclick="if(window.triggerFeedback) window.triggerFeedback('tap');" class="flex-1 flex flex-col items-center justify-center -mt-6 group focus:outline-none">
-        <div class="w-14 h-14 rounded-full bg-primary text-white shadow-xl shadow-primary/30 flex items-center justify-center border-4 border-white group-hover:scale-105 active:scale-95 transition-transform ">
-            <span class="material-symbols-outlined text-[26px]">photo_camera</span>
-        </div>
-        <span class="text-[10px] font-bold text-text-secondary mt-0.5">Scan Waste</span>
-    </a>
-    <a href="/leaderboard" class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
-        <span class="material-symbols-outlined text-[22px]">leaderboard</span>
-        <span>Rank</span>
-    </a>
-    <a href="/dashboard" class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
-        <span class="material-symbols-outlined text-[22px]">account_circle</span>
-        <span>Profile</span>
-    </a>
-</nav>
-
-<!-- Mobile Menu Toggle Script & Feedback + PWA -->
-<script>
-    // Universal Haptic & Audio Feedback Helper
-    window.triggerFeedback = function(type = 'success') {
-        try {
-            if ('vibrate' in navigator) {
-                if (type === 'success') navigator.vibrate([40, 30, 60]);
-                else if (type === 'error') navigator.vibrate([80, 50, 80]);
-                else navigator.vibrate(35);
-            }
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (AudioCtx) {
-                const ctx = new AudioCtx();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                const now = ctx.currentTime;
-                if (type === 'success') {
-                    osc.frequency.setValueAtTime(587.33, now); // D5
-                    osc.frequency.setValueAtTime(880, now + 0.09); // A5
-                    gain.gain.setValueAtTime(0.06, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
-                    osc.start(now);
-                    osc.stop(now + 0.28);
-                } else if (type === 'error') {
-                    osc.frequency.setValueAtTime(329.63, now); // E4
-                    osc.frequency.setValueAtTime(220, now + 0.1); // A3
-                    gain.gain.setValueAtTime(0.08, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-                    osc.start(now);
-                    osc.stop(now + 0.28);
-                } else {
-                    osc.frequency.setValueAtTime(659.25, now); // E5
-                    gain.gain.setValueAtTime(0.04, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                    osc.start(now);
-                    osc.stop(now + 0.14);
+    <!-- Mobile Menu Toggle Script & Feedback + PWA -->
+    <script>
+        // Universal Haptic & Audio Feedback Helper
+        window.triggerFeedback = function (type = 'success') {
+            try {
+                if ('vibrate' in navigator) {
+                    if (type === 'success') navigator.vibrate([40, 30, 60]);
+                    else if (type === 'error') navigator.vibrate([80, 50, 80]);
+                    else navigator.vibrate(35);
                 }
-            }
-        } catch(e) {}
-    };
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    const ctx = new AudioCtx();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    const now = ctx.currentTime;
+                    if (type === 'success') {
+                        osc.frequency.setValueAtTime(587.33, now); // D5
+                        osc.frequency.setValueAtTime(880, now + 0.09); // A5
+                        gain.gain.setValueAtTime(0.06, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                        osc.start(now);
+                        osc.stop(now + 0.28);
+                    } else if (type === 'error') {
+                        osc.frequency.setValueAtTime(329.63, now); // E4
+                        osc.frequency.setValueAtTime(220, now + 0.1); // A3
+                        gain.gain.setValueAtTime(0.08, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                        osc.start(now);
+                        osc.stop(now + 0.28);
+                    } else {
+                        osc.frequency.setValueAtTime(659.25, now); // E5
+                        gain.gain.setValueAtTime(0.04, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                        osc.start(now);
+                        osc.stop(now + 0.14);
+                    }
+                }
+            } catch (e) { }
+        };
 
-    const menuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('mobile-menu-icon');
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('mobile-menu-icon');
 
-    if (menuBtn && mobileMenu) {
-        menuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            if (isHidden) {
-                mobileMenu.classList.remove('hidden');
-                if (menuIcon) menuIcon.textContent = 'close';
-            } else {
-                mobileMenu.classList.add('hidden');
-                if (menuIcon) menuIcon.textContent = 'menu';
-            }
-        });
-    }
-
-    // Register PWA Service Worker for Offline Resilience
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js').catch(err => {
-                console.log('SW registration note:', err);
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    if (menuIcon) menuIcon.textContent = 'close';
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    if (menuIcon) menuIcon.textContent = 'menu';
+                }
             });
-        });
-    }
-
-    // ==========================================
-    // NATIVE WEB AUDIO MICRO-HAPTIC SYNTHESIZER
-    // ==========================================
-    let audioCtx = null;
-    let soundEnabled = localStorage.getItem('binsync_sound') !== 'off';
-
-    function initAudioContext() {
-        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-            const AudioClass = window.AudioContext || window.webkitAudioContext;
-            audioCtx = new AudioClass();
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
+
+        // Register PWA Service Worker for Offline Resilience
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => {
+                    console.log('SW registration note:', err);
+                });
+            });
         }
-    }
 
-    window.playMicroSound = function(type = 'pop') {
-        if (!soundEnabled) return;
-        try {
-            initAudioContext();
-            if (!audioCtx) return;
+        // ==========================================
+        // NATIVE WEB AUDIO MICRO-HAPTIC SYNTHESIZER
+        // ==========================================
+        let audioCtx = null;
+        let soundEnabled = localStorage.getItem('binsync_sound') !== 'off';
 
-            const now = audioCtx.currentTime;
+        function initAudioContext() {
+            if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+                const AudioClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => { });
+            }
+        }
 
-            if (type === 'pop') {
-                // Tactile wooden pop (80Hz -> 240Hz sweep, 35ms duration)
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(80, now);
-                osc.frequency.exponentialRampToValueAtTime(240, now + 0.035);
-                gain.gain.setValueAtTime(0.12, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + 0.035);
-            } else if (type === 'chime') {
-                // Harmonic dual crystal chime (523Hz -> 659Hz, 180ms duration)
-                const freqs = [523.25, 659.25];
-                freqs.forEach((freq, i) => {
+        window.playMicroSound = function (type = 'pop') {
+            if (!soundEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'pop') {
+                    // Tactile wooden pop (80Hz -> 240Hz sweep, 35ms duration)
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now + i * 0.07);
-                    gain.gain.setValueAtTime(0.1, now + i * 0.07);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(80, now);
+                    osc.frequency.exponentialRampToValueAtTime(240, now + 0.035);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
                     osc.connect(gain);
                     gain.connect(audioCtx.destination);
-                    osc.start(now + i * 0.07);
-                    osc.stop(now + 0.25);
-                });
+                    osc.start(now);
+                    osc.stop(now + 0.035);
+                } else if (type === 'chime') {
+                    // Harmonic dual crystal chime (523Hz -> 659Hz, 180ms duration)
+                    const freqs = [523.25, 659.25];
+                    freqs.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.07);
+                        gain.gain.setValueAtTime(0.1, now + i * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.07);
+                        osc.stop(now + 0.25);
+                    });
+                }
+            } catch (e) { }
+        };
+
+        window.toggleSound = function () {
+            soundEnabled = !soundEnabled;
+            localStorage.setItem('binsync_sound', soundEnabled ? 'on' : 'off');
+            const icon = document.getElementById('sound-toggle-icon');
+            if (icon) {
+                icon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
             }
-        } catch(e) {}
-    };
+            if (soundEnabled) window.playMicroSound('pop');
+        };
 
-    window.toggleSound = function() {
-        soundEnabled = !soundEnabled;
-        localStorage.setItem('binsync_sound', soundEnabled ? 'on' : 'off');
-        const icon = document.getElementById('sound-toggle-icon');
-        if (icon) {
-            icon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
-        }
-        if (soundEnabled) window.playMicroSound('pop');
-    };
+        // ==========================================
+        // NORDIC GLACIER SCROLL CHOREOGRAPHY
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBar = document.getElementById('scroll-progress-bar');
+            const mainHeader = document.getElementById('main-header');
+            const backToTopBtn = document.getElementById('back-to-top-btn');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // ==========================================
-    // NORDIC GLACIER & AURORA SCROLL CHOREOGRAPHY
-    // ==========================================
-    document.addEventListener('DOMContentLoaded', () => {
-        const progressBar = document.getElementById('scroll-progress-bar');
-        const mainHeader = document.getElementById('main-header');
-        const backToTopBtn = document.getElementById('back-to-top-btn');
-        const orb1 = document.getElementById('ambient-orb-1');
-        const orb2 = document.getElementById('ambient-orb-2');
-        const orb3 = document.getElementById('ambient-orb-3');
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            // Initialize sound toggle icon
+            const soundIcon = document.getElementById('sound-toggle-icon');
+            if (soundIcon) soundIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
 
-        // Initialize sound toggle icon
-        const soundIcon = document.getElementById('sound-toggle-icon');
-        if (soundIcon) soundIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
-
-        // Add subtle click sound to interactive buttons
-        document.body.addEventListener('click', (e) => {
-            const btn = e.target.closest('button, .btn-primary, .btn-secondary, .btn-solar, a[href]');
-            if (btn && soundEnabled && btn.id !== 'sound-toggle-btn') {
-                window.playMicroSound('pop');
-            }
-        });
-
-        // 1. Passive Scroll Handler (Progress Bar, Parallax Orbs, Sticky Header & Back-To-Top)
-        let ticking = false;
-        function onScroll() {
-            if (!ticking) {
-                requestAnimationFrame(() => {
-                    const scrollY = window.scrollY || window.pageYOffset;
-                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-
-                    // Luminous scroll progress bar
-                    if (progressBar) {
-                        const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
-                        progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
-                    }
-
-                    // Ambient Parallax Orbs Drift
-                    if (!prefersReducedMotion) {
-                        if (orb1) orb1.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
-                        if (orb2) orb2.style.transform = `translate3d(0, ${-scrollY * 0.12}px, 0)`;
-                        if (orb3) orb3.style.transform = `translate3d(0, ${scrollY * 0.08}px, 0)`;
-                    }
-
-                    // Sticky header elevation & compacting
-                    if (mainHeader) {
-                        if (scrollY > 24) {
-                            mainHeader.classList.remove('h-20', 'bg-white/85');
-                            mainHeader.classList.add('h-16', 'bg-white/95', 'shadow-md');
-                        } else {
-                            mainHeader.classList.remove('h-16', 'bg-white/95', 'shadow-md');
-                            mainHeader.classList.add('h-20', 'bg-white/85');
-                        }
-                    }
-
-                    // Floating Back to Top Button
-                    if (backToTopBtn) {
-                        if (scrollY > 450) {
-                            backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'scale-90', 'pointer-events-none');
-                            backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'scale-100', 'pointer-events-auto');
-                        } else {
-                            backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'scale-90', 'pointer-events-none');
-                            backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'scale-100', 'pointer-events-auto');
-                        }
-                    }
-
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }
-
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        // 2. Cursor 3D Tilt Physics for Elements with [data-tilt="true"]
-        if (!prefersReducedMotion) {
-            document.addEventListener('mousemove', (e) => {
-                const tiltCard = e.target.closest('[data-tilt="true"]');
-                if (tiltCard) {
-                    const rect = tiltCard.getBoundingClientRect();
-                    const x = e.clientX - rect.left - rect.width / 2;
-                    const y = e.clientY - rect.top - rect.height / 2;
-                    const rotateX = (y / (rect.height / 2)) * -5;
-                    const rotateY = (x / (rect.width / 2)) * 5;
-                    tiltCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+            // Add subtle click sound to interactive buttons
+            document.body.addEventListener('click', (e) => {
+                const btn = e.target.closest('button, .btn-primary, .btn-secondary, .btn-solar, a[href]');
+                if (btn && soundEnabled && btn.id !== 'sound-toggle-btn') {
+                    window.playMicroSound('pop');
                 }
             });
 
-            document.addEventListener('mouseout', (e) => {
-                const tiltCard = e.target.closest('[data-tilt="true"]');
-                if (tiltCard) {
-                    tiltCard.style.transform = '';
-                }
-            });
-        }
+            // 1. Passive Scroll Handler (Progress Bar, Sticky Header & Back-To-Top)
+            let ticking = false;
+            function onScroll() {
+                if (!ticking) {
+                    requestAnimationFrame(() => {
+                        const scrollY = window.scrollY || window.pageYOffset;
+                        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
 
-        if (backToTopBtn) {
-            backToTopBtn.addEventListener('click', () => {
-                window.scrollTo({
-                    top: 0,
-                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
-                });
-                if (window.triggerFeedback) window.triggerFeedback('tap');
-            });
-        }
+                        // Top reading progress bar
+                        if (progressBar) {
+                            const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+                            progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+                        }
 
-        // 2. Universal IntersectionObserver Scroll-Reveal Engine
-        if ('IntersectionObserver' in window && !prefersReducedMotion) {
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, {
-                root: null,
-                rootMargin: '0px 0px -40px 0px',
-                threshold: 0.1
-            });
-
-            window.observeScrollReveals = function(root = document) {
-                const candidates = root.querySelectorAll('.eco-card, section h1, section h2, .tax-card, .facility-card, tbody tr, .reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale');
-                const winH = window.innerHeight;
-
-                candidates.forEach((el) => {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top < winH - 20) {
-                        el.classList.add('is-visible');
-                        return;
-                    }
-
-                    if (!el.classList.contains('reveal-left') && 
-                        !el.classList.contains('reveal-right') && 
-                        !el.classList.contains('reveal-scale') && 
-                        !el.classList.contains('reveal-on-scroll')) {
-                        el.classList.add('reveal-on-scroll');
-                    }
-
-                    if (!el.style.transitionDelay) {
-                        const parent = el.parentElement;
-                        if (parent) {
-                            const siblings = Array.from(parent.children);
-                            const indexInRow = siblings.indexOf(el);
-                            if (indexInRow >= 0) {
-                                el.style.transitionDelay = `${(indexInRow % 4) * 90}ms`;
+                        // Sticky header elevation & compacting
+                        if (mainHeader) {
+                            if (scrollY > 24) {
+                                mainHeader.classList.remove('h-20', 'bg-white/85');
+                                mainHeader.classList.add('h-16', 'bg-white/95', 'shadow-md');
+                            } else {
+                                mainHeader.classList.remove('h-16', 'bg-white/95', 'shadow-md');
+                                mainHeader.classList.add('h-20', 'bg-white/85');
                             }
                         }
-                    }
 
-                    revealObserver.observe(el);
+                        // Floating Back to Top Button
+                        if (backToTopBtn) {
+                            if (scrollY > 450) {
+                                backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'scale-90', 'pointer-events-none');
+                                backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'scale-100', 'pointer-events-auto');
+                            } else {
+                                backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'scale-90', 'pointer-events-none');
+                                backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'scale-100', 'pointer-events-auto');
+                            }
+                        }
+
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                    });
+                    if (window.triggerFeedback) window.triggerFeedback('tap');
                 });
+            }
+
+            // 2. Universal IntersectionObserver Scroll-Reveal Engine
+            if ('IntersectionObserver' in window && !prefersReducedMotion) {
+                const revealObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    root: null,
+                    rootMargin: '0px 0px -40px 0px',
+                    threshold: 0.1
+                });
+
+                window.observeScrollReveals = function (root = document) {
+                    const candidates = root.querySelectorAll('.eco-card, section h1, section h2, .tax-card, .facility-card, tbody tr, .reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale');
+                    const winH = window.innerHeight;
+
+                    candidates.forEach((el) => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < winH - 20) {
+                            el.classList.add('is-visible');
+                            return;
+                        }
+
+                        if (!el.classList.contains('reveal-left') &&
+                            !el.classList.contains('reveal-right') &&
+                            !el.classList.contains('reveal-scale') &&
+                            !el.classList.contains('reveal-on-scroll')) {
+                            el.classList.add('reveal-on-scroll');
+                        }
+
+                        if (!el.style.transitionDelay) {
+                            const parent = el.parentElement;
+                            if (parent) {
+                                const siblings = Array.from(parent.children);
+                                const indexInRow = siblings.indexOf(el);
+                                if (indexInRow >= 0) {
+                                    el.style.transitionDelay = `${(indexInRow % 4) * 90}ms`;
+                                }
+                            }
+                        }
+
+                        revealObserver.observe(el);
+                    });
+                };
+
+                window.observeScrollReveals(document);
+            } else {
+                document.querySelectorAll('.reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+                    el.classList.add('is-visible');
+                });
+                window.observeScrollReveals = function () { };
+            }
+
+            // Global Citizen Auth Synchronization
+            window.renderGlobalAuthUI = function (user) {
+                const desktopDashboard = document.getElementById('desktop-nav-dashboard');
+                const navAuthUser = document.getElementById('nav-auth-user');
+                const navAuthGuest = document.getElementById('nav-auth-guest');
+                const mobileNavUser = document.getElementById('mobile-nav-auth-user');
+                const mobileNavGuest = document.getElementById('mobile-nav-auth-guest');
+                const avatarLetter = document.getElementById('nav-avatar-letter');
+                const usernameEl = document.getElementById('nav-username');
+                const pointsPill = document.getElementById('nav-points-pill');
+                const mobilePointsText = document.getElementById('mobile-nav-points-text');
+
+                if (user && user.username) {
+                    if (desktopDashboard) desktopDashboard.classList.remove('hidden');
+                    if (navAuthUser) {
+                        navAuthUser.classList.remove('hidden');
+                        navAuthUser.classList.add('flex');
+                    }
+                    if (navAuthGuest) {
+                        navAuthGuest.classList.add('hidden');
+                        navAuthGuest.classList.remove('flex');
+                    }
+                    if (mobileNavUser) mobileNavUser.classList.remove('hidden');
+                    if (mobileNavGuest) mobileNavGuest.classList.add('hidden');
+
+                    const letter = (user.username[0] || 'C').toUpperCase();
+                    if (avatarLetter) avatarLetter.textContent = letter;
+                    if (usernameEl) usernameEl.textContent = user.username;
+                    const pts = user.points !== undefined ? user.points : 0;
+                    if (pointsPill) pointsPill.textContent = `${pts} pts`;
+                    if (mobilePointsText) mobilePointsText.textContent = `My Dashboard (${pts} pts)`;
+                } else {
+                    if (desktopDashboard) desktopDashboard.classList.add('hidden');
+                    if (navAuthUser) {
+                        navAuthUser.classList.add('hidden');
+                        navAuthUser.classList.remove('flex');
+                    }
+                    if (navAuthGuest) {
+                        navAuthGuest.classList.remove('hidden');
+                        navAuthGuest.classList.add('flex');
+                    }
+                    if (mobileNavUser) mobileNavUser.classList.add('hidden');
+                    if (mobileNavGuest) mobileNavGuest.classList.remove('hidden');
+                }
             };
 
-            window.observeScrollReveals(document);
-        } else {
-            document.querySelectorAll('.reveal-on-scroll, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
-                el.classList.add('is-visible');
-            });
-            window.observeScrollReveals = function() {};
-        }
-
-        // Global Citizen Auth Synchronization
-        window.renderGlobalAuthUI = function(user) {
-            const desktopDashboard = document.getElementById('desktop-nav-dashboard');
-            const navAuthUser = document.getElementById('nav-auth-user');
-            const navAuthGuest = document.getElementById('nav-auth-guest');
-            const mobileNavUser = document.getElementById('mobile-nav-auth-user');
-            const mobileNavGuest = document.getElementById('mobile-nav-auth-guest');
-            const avatarLetter = document.getElementById('nav-avatar-letter');
-            const usernameEl = document.getElementById('nav-username');
-            const pointsPill = document.getElementById('nav-points-pill');
-            const mobilePointsText = document.getElementById('mobile-nav-points-text');
-
-            if (user && user.username) {
-                if (desktopDashboard) desktopDashboard.classList.remove('hidden');
-                if (navAuthUser) {
-                    navAuthUser.classList.remove('hidden');
-                    navAuthUser.classList.add('flex');
+            window.signOutCitizen = async function (event) {
+                if (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
                 }
-                if (navAuthGuest) {
-                    navAuthGuest.classList.add('hidden');
-                    navAuthGuest.classList.remove('flex');
-                }
-                if (mobileNavUser) mobileNavUser.classList.remove('hidden');
-                if (mobileNavGuest) mobileNavGuest.classList.add('hidden');
-
-                const letter = (user.username[0] || 'C').toUpperCase();
-                if (avatarLetter) avatarLetter.textContent = letter;
-                if (usernameEl) usernameEl.textContent = user.username;
-                const pts = user.points !== undefined ? user.points : 0;
-                if (pointsPill) pointsPill.textContent = `${pts} pts`;
-                if (mobilePointsText) mobilePointsText.textContent = `My Dashboard (${pts} pts)`;
-            } else {
-                if (desktopDashboard) desktopDashboard.classList.add('hidden');
-                if (navAuthUser) {
-                    navAuthUser.classList.add('hidden');
-                    navAuthUser.classList.remove('flex');
-                }
-                if (navAuthGuest) {
-                    navAuthGuest.classList.remove('hidden');
-                    navAuthGuest.classList.add('flex');
-                }
-                if (mobileNavUser) mobileNavUser.classList.add('hidden');
-                if (mobileNavGuest) mobileNavGuest.classList.remove('hidden');
-            }
-        };
-
-        window.signOutCitizen = async function(event) {
-            if (event) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-            try {
-                localStorage.removeItem('binsync_user');
-                localStorage.removeItem('binsync_token');
-            } catch(e) {}
-            try {
-                await fetch('/api/auth/logout', { method: 'POST' });
-            } catch(e) {}
-            window.location.href = '/login';
-        };
-
-        window.syncGlobalAuth = async function() {
-            let user = null;
-            try {
-                const stored = localStorage.getItem('binsync_user');
-                if (stored) {
-                    user = JSON.parse(stored);
-                }
-            } catch(e) {}
-
-            const token = localStorage.getItem('binsync_token');
-            if (token) {
                 try {
-                    const res = await fetch('/api/auth/me', {
-                        headers: { 'Authorization': 'Bearer ' + token }
-                    });
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data.authenticated && data.user) {
-                            user = data.user;
-                            try {
-                                localStorage.setItem('binsync_user', JSON.stringify(user));
-                            } catch(e) {}
-                        } else if (data.authenticated === false) {
-                            try {
-                                localStorage.removeItem('binsync_user');
-                                localStorage.removeItem('binsync_token');
-                            } catch(e) {}
-                            user = null;
-                        }
+                    localStorage.removeItem('binsync_user');
+                    localStorage.removeItem('binsync_token');
+                } catch (e) { }
+                try {
+                    await fetch('/api/auth/logout', { method: 'POST' });
+                } catch (e) { }
+                window.location.href = '/login';
+            };
+
+            window.syncGlobalAuth = async function () {
+                let user = null;
+                try {
+                    const stored = localStorage.getItem('binsync_user');
+                    if (stored) {
+                        user = JSON.parse(stored);
                     }
-                } catch(e) {
-                    // Offline or local fallback
+                } catch (e) { }
+
+                const token = localStorage.getItem('binsync_token');
+                if (token) {
+                    try {
+                        const res = await fetch('/api/auth/me', {
+                            headers: { 'Authorization': 'Bearer ' + token }
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data.authenticated && data.user) {
+                                user = data.user;
+                                try {
+                                    localStorage.setItem('binsync_user', JSON.stringify(user));
+                                } catch (e) { }
+                            } else if (data.authenticated === false) {
+                                try {
+                                    localStorage.removeItem('binsync_user');
+                                    localStorage.removeItem('binsync_token');
+                                } catch (e) { }
+                                user = null;
+                            }
+                        }
+                    } catch (e) {
+                        // Offline or local fallback
+                    }
                 }
-            }
 
-            window.renderGlobalAuthUI(user);
-        };
+                window.renderGlobalAuthUI(user);
+            };
 
-        window.syncGlobalAuth();
-    });
-</script>
+            window.syncGlobalAuth();
+        });
+    </script>
 
-<!-- Floating Back to Top Button -->
-<button id="back-to-top-btn" type="button" aria-label="Back to top" class="fixed bottom-20 md:bottom-8 right-6 z-40 p-3 rounded-2xl bg-white hover:bg-surface-container text-primary border border-border-medium shadow-lg opacity-0 translate-y-4 scale-90 pointer-events-none transition-all duration-300 flex items-center justify-center group focus:outline-none focus:ring-2 focus:ring-primary/40">
-    <span class="material-symbols-outlined text-[22px] group-hover:-translate-y-0.5 transition-transform">arrow_upward</span>
-</button>
+    <!-- Floating Back to Top Button -->
+    <button id="back-to-top-btn" type="button" aria-label="Back to top"
+        class="fixed bottom-20 md:bottom-8 right-6 z-40 p-3 rounded-2xl bg-white hover:bg-surface-container text-primary border border-border-medium shadow-lg opacity-0 translate-y-4 scale-90 pointer-events-none transition-[opacity,transform,background-color] duration-300 flex items-center justify-center group">
+        <span
+            class="material-symbols-outlined text-[22px] group-hover:-translate-y-0.5 transition-transform">arrow_upward</span>
+    </button>
 
-
+    
 <script>
     // Taxonomy Search & Filtering
     const searchInput = document.getElementById('taxonomy-search');
@@ -1741,7 +1901,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-800 border border-rose-200";
             verdictBadge.textContent = "Severe Fire Hazard in Curbside";
             verdictPrep.textContent = "Tape terminal contact points with clear electrical/scotch tape. Take to depot or hardware store drop bin.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "CRITICAL: Crushing batteries in trucks causes recycling facility fires!";
             return;
         }
@@ -1754,7 +1914,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-300";
             verdictBadge.textContent = "Curbside Contaminant";
             verdictPrep.textContent = "Grease cannot be washed out of cardboard fiber or paper. Dispose safely to prevent contaminating clean recyclables.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "High Risk: Oils ruin chemical pulping vats at paper mills.";
             return;
         }
@@ -1793,7 +1953,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300";
             verdictBadge.textContent = "Not Curbside Recyclable";
             verdictPrep.textContent = "Break down into trash bag to avoid lightweight beads blowing away into waterways.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "High Risk: Static foam beads stick to paper and ruin recycling bales.";
             return;
         }
@@ -1806,7 +1966,7 @@
             verdictBadge.className = "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-300";
             verdictBadge.textContent = "Split Stream Required";
             verdictPrep.textContent = "Detach the rigid plastic lid (#5 or #6) for the blue bin. The cup body has bonded plastic liner and goes to landfill.";
-            verdictRisk.className = "font-bold text-rose-600 mt-0.5";
+            verdictRisk.className = "font-bold text-rose-700 mt-0.5";
             verdictRisk.textContent = "Frequent Wishcycling Item: 95% of cities cannot pulp hot coffee cups.";
             return;
         }
@@ -1988,7 +2148,7 @@
             arcadeTimerBar.style.width = `${pct}%`;
 
             if (arcadeTimeLeft <= 15) {
-                arcadeTimerBar.className = "h-1.5 bg-rose-500 rounded-full transition-all duration-300 animate-pulse";
+                arcadeTimerBar.className = "h-1.5 bg-rose-600 rounded-full transition-all duration-300";
             }
 
             if (arcadeTimeLeft <= 0) {
@@ -2088,4 +2248,5 @@
 </script>
 
 </body>
+
 </html>
