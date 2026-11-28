@@ -460,5 +460,37 @@ class BinSyncFeatureTestSuite(unittest.TestCase):
         self.assertEqual(filtered.status_code, 200)
         self.assertEqual(filtered.get_json()['selected_hub'], 'University Campus')
 
+    def test_api_auth_and_dashboard_endpoints(self):
+        # Verify JSON auth login, token /api/auth/me, dashboard stats, quest claim, and logout
+        with self.client as c:
+            res_login = c.post('/api/auth/login', json={
+                'username': 'VercelEcoTester',
+                'community_hub': 'Green Tech Park'
+            })
+            self.assertEqual(res_login.status_code, 200)
+            login_data = res_login.get_json()
+            self.assertTrue(login_data['ok'])
+            self.assertEqual(login_data['user']['username'], 'VercelEcoTester')
+            token = login_data['token']
+
+            res_me = c.get('/api/auth/me', headers={'Authorization': f'Bearer {token}'})
+            self.assertEqual(res_me.status_code, 200)
+            self.assertTrue(res_me.get_json()['authenticated'])
+
+            res_stats = c.get('/api/dashboard/stats', headers={'Authorization': f'Bearer {token}'})
+            self.assertEqual(res_stats.status_code, 200)
+            stats_data = res_stats.get_json()
+            self.assertTrue(stats_data['ok'])
+            self.assertEqual(stats_data['user']['username'], 'VercelEcoTester')
+            self.assertIn('daily_quests', stats_data)
+
+            res_claim = c.post('/api/claim_quest', json={'quest_key': 'daily_scan'})
+            self.assertEqual(res_claim.status_code, 200)
+            self.assertTrue(res_claim.get_json()['ok'])
+
+            res_logout = c.post('/api/auth/logout')
+            self.assertEqual(res_logout.status_code, 200)
+            self.assertTrue(res_logout.get_json()['ok'])
+
 if __name__ == '__main__':
     unittest.main()

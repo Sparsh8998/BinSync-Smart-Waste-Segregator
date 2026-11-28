@@ -1,5 +1,6 @@
 import os
 import json
+import base64
 import datetime
 import io
 import uuid
@@ -47,11 +48,24 @@ limiter = Limiter(
     storage_uri="memory://"
 )
 
-# Database configuration (Cloud/Serverless and Local compatible)
+# Database configuration (Cloud/Serverless Postgres and Local SQLite compatible)
 import tempfile
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 
-if os.environ.get("DATABASE_URL"):
-    db_uri = os.environ.get("DATABASE_URL").replace("postgres://", "postgresql://", 1)
+raw_db_url = (
+    os.environ.get("DATABASE_URL")
+    or os.environ.get("POSTGRES_URL")
+    or os.environ.get("POSTGRES_URL_NON_POOLING")
+    or ""
+).strip()
+
+if raw_db_url:
+    db_uri = raw_db_url.replace("postgres://", "postgresql://", 1)
+    # psycopg2 rejects unknown ?supa=... query params injected by legacy Supabase/Vercel connectors
+    if "supa=" in db_uri:
+        _parsed = urlparse(db_uri)
+        _qs = [(k, v) for k, v in parse_qsl(_parsed.query, keep_blank_values=True) if k != "supa"]
+        db_uri = urlunparse(_parsed._replace(query=urlencode(_qs)))
 elif os.environ.get("NETLIFY") or os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
     temp_dir = tempfile.gettempdir()
     db_uri = f'sqlite:///{os.path.join(temp_dir, "envirotech.db")}'
@@ -61,6 +75,11 @@ else:
 
 app.config['SQLALCHEMY_DATABASE_URI'] = db_uri
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+if db_uri.startswith("postgresql"):
+    app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  # 10MB upload limit
 db = SQLAlchemy(app)
 
@@ -86,12 +105,55 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'webp'}
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
+def _create_citizen_token(user):
+    payload = json.dumps({"id": str(user.id), "username": str(user.username)}).encode("utf-8")
+    return base64.urlsafe_b64encode(payload).decode("ascii").rstrip("=")
+
+
+def _decode_citizen_token(token):
+    if not token or not isinstance(token, str):
+        return None
+    token = token.strip()
+    try:
+        padded = token + "=" * ((4 - len(token) % 4) % 4)
+        return json.loads(base64.urlsafe_b64decode(padded.encode("ascii")).decode("utf-8"))
+    except Exception:
+        return None
+
+
+def _resolve_token_user():
+    token = ""
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.lower().startswith("bearer "):
+        token = auth_header[7:].strip()
+    if not token:
+        token = (request.headers.get("x-citizen-token") or request.cookies.get("binsync_session") or request.args.get("token") or "").strip()
+    if not token:
+        return None
+    decoded = _decode_citizen_token(token)
+    user = None
+    if isinstance(decoded, dict):
+        uid = decoded.get("id")
+        if uid is not None and str(uid).isdigit():
+            user = db.session.get(User, int(uid))
+        if not user and decoded.get("username"):
+            user = User.query.filter_by(username=str(decoded["username"]).strip()).first()
+    if not user and token.isdigit():
+        user = db.session.get(User, int(token))
+    return user
+
+
 def get_or_create_current_user():
     """Returns authenticated citizen or auto-provisions a seamless guest session"""
     if 'user_id' in session:
         user = db.session.get(User, session['user_id'])
         if user:
             return user
+    token_user = _resolve_token_user()
+    if token_user:
+        session['user_id'] = token_user.id
+        session['is_guest'] = str(token_user.username or "").startswith("Citizen_")
+        return token_user
     # Auto-provision guest so scanning is 100% friction-free without login gates
     for _ in range(5):
         guest_name = f"Citizen_{uuid.uuid4().hex[:10]}"
@@ -251,29 +313,31 @@ class EventCampaign(db.Model):
 
 with app.app_context():
     db.create_all()
-    # Migration safeguard for existing SQLite database
-    try:
-        user_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(user)")).fetchall()]
-        if "community_hub" not in user_cols:
-            db.session.execute(db.text("ALTER TABLE user ADD COLUMN community_hub VARCHAR(80) DEFAULT 'Global Network'"))
-        if "active_event_code" not in user_cols:
-            db.session.execute(db.text("ALTER TABLE user ADD COLUMN active_event_code VARCHAR(50) DEFAULT NULL"))
-        db.session.commit()
-            
-        scan_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(scan_log)")).fetchall()]
-        if "brand_name" not in scan_cols:
-            db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN brand_name VARCHAR(100) DEFAULT 'Generic / Unbranded'"))
-        if "recyclability_grade" not in scan_cols:
-            db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN recyclability_grade VARCHAR(10) DEFAULT 'C'"))
-        if "estimated_weight_g" not in scan_cols:
-            db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN estimated_weight_g FLOAT DEFAULT 15.0"))
-        if "scrap_value_usd" not in scan_cols:
-            db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN scrap_value_usd FLOAT DEFAULT 0.02"))
-        if "upcycle_claimed" not in scan_cols:
-            db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN upcycle_claimed BOOLEAN DEFAULT 0"))
-        db.session.commit()
-    except Exception as e:
-        app.logger.warning(f"SQLite schema migration notice: {e}")
+    if db.engine.dialect.name == "sqlite":
+        # Migration safeguard for existing SQLite database
+        try:
+            user_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(user)")).fetchall()]
+            if "community_hub" not in user_cols:
+                db.session.execute(db.text("ALTER TABLE user ADD COLUMN community_hub VARCHAR(80) DEFAULT 'Global Network'"))
+            if "active_event_code" not in user_cols:
+                db.session.execute(db.text("ALTER TABLE user ADD COLUMN active_event_code VARCHAR(50) DEFAULT NULL"))
+            db.session.commit()
+
+            scan_cols = [row[1] for row in db.session.execute(db.text("PRAGMA table_info(scan_log)")).fetchall()]
+            if "brand_name" not in scan_cols:
+                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN brand_name VARCHAR(100) DEFAULT 'Generic / Unbranded'"))
+            if "recyclability_grade" not in scan_cols:
+                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN recyclability_grade VARCHAR(10) DEFAULT 'C'"))
+            if "estimated_weight_g" not in scan_cols:
+                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN estimated_weight_g FLOAT DEFAULT 15.0"))
+            if "scrap_value_usd" not in scan_cols:
+                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN scrap_value_usd FLOAT DEFAULT 0.02"))
+            if "upcycle_claimed" not in scan_cols:
+                db.session.execute(db.text("ALTER TABLE scan_log ADD COLUMN upcycle_claimed BOOLEAN DEFAULT 0"))
+            db.session.commit()
+        except Exception as e:
+            db.session.rollback()
+            app.logger.warning(f"SQLite schema migration notice: {e}")
 
     if EventCampaign.query.count() == 0:
         c1 = EventCampaign(
@@ -691,53 +755,115 @@ def home():
 
     return render_template('index.html', user=user, stats=stats)
 
+def _serialize_user_profile(u):
+    if not u:
+        return None
+    return {
+        "id": u.id,
+        "username": u.username,
+        "points": int(u.points or 0),
+        "total_recycled": int(u.total_recycled or 0),
+        "total_co2_saved": round(float(u.total_co2_saved or 0.0), 1),
+        "current_streak": int(u.current_streak or 0),
+        "badges": u.badges or "Newbie Recycler",
+        "badge_list": u.badge_list,
+        "community_hub": u.community_hub or "Global Network",
+        "active_event_code": u.active_event_code,
+        "level_info": u.level_info,
+    }
+
+
+def _authenticate_or_merge_user(username, community_hub):
+    """Signs in or creates a citizen profile, seamlessly merging any active guest session."""
+    username = (username or "").strip()
+    community_hub = (community_hub or "Global Network").strip()
+    if community_hub not in COMMUNITY_HUBS:
+        community_hub = "Global Network"
+
+    existing_user = User.query.filter_by(username=username).first()
+    current_user_id = session.get('user_id')
+    is_guest = session.get('is_guest', False)
+
+    if is_guest and current_user_id:
+        guest_user = db.session.get(User, current_user_id)
+        if guest_user:
+            if existing_user and existing_user.id != guest_user.id:
+                ScanLog.query.filter_by(user_id=guest_user.id).update({'user_id': existing_user.id})
+                existing_user.points += guest_user.points
+                existing_user.total_recycled += guest_user.total_recycled
+                existing_user.total_co2_saved += guest_user.total_co2_saved
+                existing_user.community_hub = community_hub
+                db.session.delete(guest_user)
+                db.session.commit()
+                session['user_id'] = existing_user.id
+                session.pop('is_guest', None)
+                return existing_user
+            guest_user.username = username
+            guest_user.community_hub = community_hub
+            db.session.commit()
+            session['user_id'] = guest_user.id
+            session.pop('is_guest', None)
+            return guest_user
+
+    if not existing_user:
+        existing_user = User(username=username, points=0, badges="First Explorer, Newbie Recycler", community_hub=community_hub)
+        db.session.add(existing_user)
+        db.session.commit()
+    else:
+        existing_user.community_hub = community_hub
+        db.session.commit()
+
+    session['user_id'] = existing_user.id
+    session.pop('is_guest', None)
+    return existing_user
+
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
         community_hub = request.form.get('community_hub', 'Global Network').strip()
-        if community_hub not in COMMUNITY_HUBS:
-            community_hub = "Global Network"
-
         if username:
-            existing_user = User.query.filter_by(username=username).first()
-            current_user_id = session.get('user_id')
-            is_guest = session.get('is_guest', False)
-
-            if is_guest and current_user_id:
-                guest_user = db.session.get(User, current_user_id)
-                if guest_user:
-                    if existing_user and existing_user.id != guest_user.id:
-                        # Seamlessly merge all guest scans and points into the existing citizen profile
-                        ScanLog.query.filter_by(user_id=guest_user.id).update({'user_id': existing_user.id})
-                        existing_user.points += guest_user.points
-                        existing_user.total_recycled += guest_user.total_recycled
-                        existing_user.total_co2_saved += guest_user.total_co2_saved
-                        existing_user.community_hub = community_hub
-                        db.session.delete(guest_user)
-                        db.session.commit()
-                        session['user_id'] = existing_user.id
-                    else:
-                        # Claim this guest account permanently
-                        guest_user.username = username
-                        guest_user.community_hub = community_hub
-                        db.session.commit()
-                        session['user_id'] = guest_user.id
-                    session.pop('is_guest', None)
-                    return redirect(url_for('dashboard'))
-
-            if not existing_user:
-                existing_user = User(username=username, points=0, badges="First Explorer, Newbie Recycler", community_hub=community_hub)
-                db.session.add(existing_user)
-                db.session.commit()
-            else:
-                existing_user.community_hub = community_hub
-                db.session.commit()
-
-            session['user_id'] = existing_user.id
-            session.pop('is_guest', None)
+            _authenticate_or_merge_user(username, community_hub)
             return redirect(url_for('dashboard'))
     return render_template('login.html', is_guest=session.get('is_guest', False), community_hubs=COMMUNITY_HUBS)
+
+
+@app.route('/api/auth/login', methods=['POST'])
+def api_auth_login():
+    data = request.get_json(silent=True) or request.form or {}
+    username = str(data.get('username') or '').strip()
+    if not username:
+        return jsonify({"ok": False, "error": "Username is required"}), 400
+    community_hub = str(data.get('community_hub') or 'Global Network').strip()
+    user = _authenticate_or_merge_user(username, community_hub)
+    token = _create_citizen_token(user)
+    resp = jsonify({"ok": True, "user": _serialize_user_profile(user), "token": token})
+    resp.set_cookie("binsync_session", token, path="/", samesite="Lax", max_age=2592000)
+    return resp, 200
+
+
+@app.route('/api/auth/me', methods=['GET', 'POST'])
+@app.route('/api/auth', methods=['GET', 'POST'])
+def api_auth_me():
+    user = _resolve_token_user()
+    if not user and 'user_id' in session:
+        candidate = db.session.get(User, session['user_id'])
+        if candidate and not session.get('is_guest', False):
+            user = candidate
+    if user:
+        return jsonify({"ok": True, "authenticated": True, "user": _serialize_user_profile(user)}), 200
+    return jsonify({"ok": True, "authenticated": False, "user": None}), 200
+
+
+@app.route('/api/auth/logout', methods=['POST'])
+def api_auth_logout():
+    session.pop('user_id', None)
+    session.pop('is_guest', None)
+    resp = jsonify({"ok": True, "message": "Logged out successfully"})
+    resp.set_cookie("binsync_session", "", path="/", expires=0)
+    return resp, 200
+
 
 @app.route('/logout')
 def logout():
@@ -745,12 +871,42 @@ def logout():
     session.pop('is_guest', None)
     return redirect(url_for('home'))
 
-@app.route('/dashboard')
-def dashboard():
-    user = get_or_create_current_user()
+
+_FLASK_QUEST_REWARDS = {
+    "daily_scan": 10,
+    "clean_stream": 15,
+    "streak_keeper": 25,
+    "diversion_hero": 35,
+    "zero_wishcycle": 20,
+}
+
+
+def _serialize_scan_for_dashboard(scan):
+    steps = getattr(scan, 'parsed_components', None)
+    if steps is None:
+        try:
+            steps = json.loads(scan.disposal_steps or "[]")
+        except Exception:
+            steps = []
+    return {
+        "id": scan.id,
+        "item_name": scan.item_name,
+        "material": scan.material,
+        "category": scan.category,
+        "co2_saved": round(float(scan.co2_saved or 0.0), 1),
+        "disposal_steps": scan.disposal_steps or "[]",
+        "parsed_components": steps,
+        "timestamp": scan.timestamp.strftime('%Y-%m-%d %H:%M') if scan.timestamp else "",
+        "brand_name": getattr(scan, 'brand_name', 'Generic / Unbranded') or 'Generic / Unbranded',
+        "recyclability_grade": getattr(scan, 'recyclability_grade', 'C') or 'C',
+        "estimated_weight_g": float(getattr(scan, 'estimated_weight_g', 15.0) or 15.0),
+        "scrap_value_usd": float(getattr(scan, 'scrap_value_usd', 0.02) or 0.02),
+        "upcycle_claimed": bool(getattr(scan, 'upcycle_claimed', False)),
+    }
+
+
+def _compute_dashboard_core(user):
     recent_scans = ScanLog.query.filter_by(user_id=user.id).order_by(ScanLog.timestamp.desc()).all()
-    
-    # Parse structured components for display
     for scan in recent_scans:
         try:
             scan.parsed_components = json.loads(scan.disposal_steps or "[]")
@@ -762,11 +918,9 @@ def dashboard():
         "Compostable": sum(1 for s in recent_scans if s.category == "Compostable"),
         "Landfill": sum(1 for s in recent_scans if s.category == "Landfill"),
     }
-    
     smartphone_charges = int(user.total_co2_saved / 8.22)
     ev_miles = round(user.total_co2_saved / 150.0, 1)
 
-    # Dynamic Daily Climate Quests with persistent claims
     today = datetime.date.today()
     scanned_today = any(s.timestamp.date() == today for s in recent_scans)
     diverted_today = any(s.timestamp.date() == today and s.category in ["Recyclable", "Compostable"] for s in recent_scans)
@@ -780,6 +934,7 @@ def dashboard():
             "desc": "Inspect at least 1 packaging item today",
             "completed": scanned_today or "daily_scan" in today_claims,
             "claimed": "daily_scan" in today_claims,
+            "reward_points": 10,
             "reward": "+10 Eco-Pts"
         },
         {
@@ -789,6 +944,7 @@ def dashboard():
             "desc": "Divert an item into recycling or compost",
             "completed": diverted_today or "clean_stream" in today_claims,
             "claimed": "clean_stream" in today_claims,
+            "reward_points": 15,
             "reward": "+15 Eco-Pts"
         },
         {
@@ -798,9 +954,81 @@ def dashboard():
             "desc": "Maintain an active sorting streak of 2+ days",
             "completed": user.current_streak >= 2 or "streak_keeper" in today_claims,
             "claimed": "streak_keeper" in today_claims,
+            "reward_points": 25,
             "reward": "+25 Eco-Pts"
         }
     ]
+    return {
+        "recent_scans": recent_scans,
+        "category_counts": category_counts,
+        "smartphone_charges": smartphone_charges,
+        "ev_miles": ev_miles,
+        "today": today,
+        "daily_quests": daily_quests,
+    }
+
+
+@app.route('/api/dashboard/stats', methods=['GET'])
+@app.route('/api/dashboard', methods=['GET'])
+def api_dashboard_stats():
+    user = _resolve_token_user()
+    if not user and 'user_id' in session:
+        user = db.session.get(User, session['user_id'])
+    if not user:
+        return jsonify({"ok": False, "error": "Authentication required"}), 401
+    core = _compute_dashboard_core(user)
+    return jsonify({
+        "ok": True,
+        "user": _serialize_user_profile(user),
+        "level_info": user.level_info,
+        "stats": {
+            "smartphone_charges": core["smartphone_charges"],
+            "ev_miles": core["ev_miles"],
+        },
+        "recent_scans": [_serialize_scan_for_dashboard(s) for s in core["recent_scans"][:20]],
+        "category_counts": core["category_counts"],
+        "daily_quests": core["daily_quests"],
+    }), 200
+
+
+@app.route('/api/claim_quest', methods=['POST'])
+def api_claim_quest():
+    user = _resolve_token_user()
+    if not user:
+        user = get_or_create_current_user()
+    data = request.get_json(silent=True) or request.form or {}
+    quest_key = str(data.get('quest_key') or '').strip()
+    if not quest_key or quest_key not in _FLASK_QUEST_REWARDS:
+        return jsonify({"ok": False, "error": "Invalid or missing quest_key"}), 400
+
+    today = datetime.date.today()
+    already = QuestClaim.query.filter_by(user_id=user.id, quest_key=quest_key, claimed_date=today).first()
+    if already:
+        return jsonify({"ok": False, "error": "Quest already claimed today"}), 400
+
+    points_awarded = _FLASK_QUEST_REWARDS[quest_key]
+    claim = QuestClaim(user_id=user.id, quest_key=quest_key, claimed_date=today, points_awarded=points_awarded)
+    db.session.add(claim)
+    user.points = int(user.points or 0) + points_awarded
+    db.session.commit()
+    return jsonify({
+        "ok": True,
+        "points_awarded": points_awarded,
+        "new_points": user.points,
+        "quest_key": quest_key,
+    }), 200
+
+
+@app.route('/dashboard')
+def dashboard():
+    user = get_or_create_current_user()
+    core = _compute_dashboard_core(user)
+    recent_scans = core["recent_scans"]
+    category_counts = core["category_counts"]
+    smartphone_charges = core["smartphone_charges"]
+    ev_miles = core["ev_miles"]
+    today = core["today"]
+    daily_quests = core["daily_quests"]
 
     # Interactive Chart.js Analytics: 7-Day Carbon Diversion Series
     daily_co2_series = []
