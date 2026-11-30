@@ -25,7 +25,7 @@ BinSync adopts a high-precision **Nordic Glacier Climate Tech** visual identity 
   - Role: Subtle pill backgrounds, active tab highlights, crystalline icon containers, horizon top wash.
 - **Solar Amber Gold (`#F59E0B` / `#D97706`)**:
   - RGB: `245, 158, 11`
-  - Role: Streaks, milestone badges, secondary CTA (`.btn-solar` paired with high-contrast `#0F172A` obsidian slate ink for 8.31:1 WCAG AAA contrast).
+  - Role: Streaks, milestone badges, secondary CTA (`.btn-solar` paired with high-contrast `#0F172A` obsidian slate ink for 9.2:1 WCAG AAA contrast).
 
 ### Surfaces & Grounds
 - **Glacier Ice-White Canvas (`#F8FAFC` / Slate-50)**:
@@ -69,4 +69,18 @@ BinSync adopts a high-precision **Nordic Glacier Climate Tech** visual identity 
 - `.glass-card`, `.taste-card`: Translucent white surface (`rgba(255, 255, 255, 0.94)` + `12px` blur), `1px solid #E2E8F0` hairline, neutral layered shadow, subtle `-2px` hover lift with `#CBD5E1` border (`#93C5FD` on interactive anchor cards).
 - `.btn-primary`: Precision Cobalt (`#2563EB` -> `#1D4ED8` hover) rounded button with `#FFFFFF` ink and soft neutral lift.
 - `.btn-secondary`: Crisp white button with `#CBD5E1` border and `#1D4ED8` hover state on `#EFF6FF`.
-- `.btn-solar`: Solar Amber (`#F59E0B` -> `#D97706` hover) button with `#0F172A` high-contrast ink (8.31:1).
+- `.btn-solar`: Solar Amber (`#F59E0B` -> `#D97706` hover) button with `#0F172A` high-contrast ink (9.2:1).
+
+
+---
+
+## Polar Night Glacier (Dark & System Mode)
+
+BinSync supports **Light**, **Dark**, and **System** (`prefers-color-scheme`) appearance modes via `darkMode: 'class'` on `<html>` (`html.dark`), persisted in `localStorage` under `binsync_theme` and applied synchronously in `<head>` to avoid FOUC.
+
+- **Surfaces**: Page Canvas `#0B1120` (`--bs-surface-rgb`), Elevated Card `#0F172A` (`--bs-card-rgb`), Inset / Pill `#1E293B` (`--bs-inset-rgb`), Footer plinth `#070B14`.
+- **Borders & Hairlines**: Subtle `#1E293B` (`--bs-border-subtle-rgb`), Medium `#334155` (`--bs-border-medium-rgb`).
+- **Ink**: Primary `#F8FAFC`, Secondary `#CBD5E1`, Muted `#94A3B8` (all maintaining `>= 4.5:1` WCAG AA contrast on `#0B1120` / `#0F172A` / `#1E293B`).
+- **Accents**: Primary Glacier Blue `#3B82F6` / ink `#60A5FA` (`--bs-primary-light-rgb: 23 37 84`), Solar Amber `#F59E0B` (`text-slate-900` dark ink preserved on solid fills; `#FCD34D` ink on translucent dark amber tints).
+- **Protected Surfaces**: Camera viewfinder (`#drop-zone` / `#preview-wrapper`), `#cta-banner a.bg-white`, and printable `#kitchen-fridge-sheet` (`.force-light-sheet`) preserve their functional high-contrast palettes regardless of active theme.
+- **Interactive Widgets**: Chart.js instances (`streamShareChart`, `co2TrendChart`) and Leaflet map tiles/popups (`#leaflet-map`) react live via the `binsync-theme-change` custom event and `html.dark` styles.

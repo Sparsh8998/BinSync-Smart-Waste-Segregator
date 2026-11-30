@@ -9,38 +9,48 @@
     <section class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 text-center">
 
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-text-primary leading-[1.12] max-w-4xl mx-auto">
-                Sort packaging with precision.<br class="hidden sm:inline"/>
+            <h1
+                class="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-text-primary leading-[1.12] max-w-4xl mx-auto">
+                Sort packaging with precision.<br class="hidden sm:inline" />
                 <span class="text-primary">Protect the planet we share.</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto mt-4 sm:mt-5 leading-relaxed font-normal">
-                Wishcycling contaminates recycling streams. BinSync isolates every packaging layer in seconds to give you exact municipal sorting directions.
+            <p
+                class="text-base sm:text-lg text-text-secondary max-w-2xl mx-auto mt-4 sm:mt-5 leading-relaxed font-normal">
+                Wishcycling contaminates recycling streams. BinSync isolates every packaging layer in seconds to give
+                you exact municipal sorting directions.
             </p>
 
             <!-- Center-Stage Inspection Box -->
             <div class="mt-8 sm:mt-10 w-full max-w-3xl lg:max-w-4xl mx-auto">
                 <div class="glass-card p-5 sm:p-8 text-left">
-                    
+
                     <!-- Search/Scan Action Bar -->
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-5 border-b border-border-subtle">
+                    <div
+                        class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-5 border-b border-border-subtle">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center flex-shrink-0">
-                                <span class="material-symbols-outlined text-[24px] sm:text-[28px] text-primary">document_scanner</span>
+                            <div
+                                class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center flex-shrink-0">
+                                <span
+                                    class="material-symbols-outlined text-[24px] sm:text-[28px] text-primary">document_scanner</span>
                             </div>
                             <div>
-                                <h2 class="text-base sm:text-lg font-semibold text-text-primary">Inspect packaging to sort</h2>
-                                <p class="text-xs sm:text-sm text-text-muted">Multi-layer physical decomposition &bull; EPA WARM Standard</p>
+                                <h2 class="text-base sm:text-lg font-semibold text-text-primary">Inspect packaging to
+                                    sort</h2>
+                                <p class="text-xs sm:text-sm text-text-muted">Multi-layer physical decomposition &bull;
+                                    EPA WARM Standard</p>
                             </div>
                         </div>
 
                         <!-- Direct Launch Buttons -->
                         <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
-                            <a href="{{ url_for('classifier') }}" class="btn-primary flex-1 sm:flex-none py-2.5 px-4 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
+                            <a href="{{ url_for('classifier') }}"
+                                class="btn-primary flex-1 sm:flex-none py-2.5 px-4 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
                                 <span class="material-symbols-outlined text-[18px]">photo_camera</span>
                                 <span>Camera Scan</span>
                             </a>
-                            <a href="{{ url_for('classifier') }}" class="btn-secondary flex-1 sm:flex-none py-2.5 px-4 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
+                            <a href="{{ url_for('classifier') }}"
+                                class="btn-secondary flex-1 sm:flex-none py-2.5 px-4 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
                                 <span class="material-symbols-outlined text-[18px]">upload_file</span>
                                 <span>Browse</span>
                             </a>
@@ -49,12 +59,17 @@
 
                     <!-- Instant Text & Barcode Query Bar -->
                     <div class="py-4 border-b border-border-subtle">
-                        <form action="{{ url_for('classifier') }}" method="GET" class="flex flex-col sm:flex-row gap-2.5">
+                        <form action="{{ url_for('classifier') }}" method="GET"
+                            class="flex flex-col sm:flex-row gap-2.5">
                             <div class="relative flex-1">
-                                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
-                                <input type="text" name="q" aria-label="Search packaging item" placeholder="Type packaging name: coffee cup, pizza box, snack pouch…" class="w-full text-sm text-text-primary placeholder:text-slate-500 pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white transition-colors">
+                                <span
+                                    class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted text-[20px]">search</span>
+                                <input type="text" name="q" aria-label="Search packaging item"
+                                    placeholder="Type packaging name: coffee cup, pizza box, snack pouch…"
+                                    class="w-full text-sm text-text-primary placeholder:text-slate-500 pl-10 pr-4 py-2.5 sm:py-3 rounded-xl border border-border-medium focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white transition-colors">
                             </div>
-                            <button type="submit" class="btn-primary py-2.5 sm:py-3 px-5 text-xs sm:text-sm font-semibold whitespace-nowrap shadow-sm">
+                            <button type="submit"
+                                class="btn-primary py-2.5 sm:py-3 px-5 text-xs sm:text-sm font-semibold whitespace-nowrap shadow-sm">
                                 Decompose &rarr;
                             </button>
                         </form>
@@ -71,42 +86,58 @@
                         </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                            <a href="{{ url_for('classifier') }}?sample=chips-bag.jpg" class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
+                            <a href="{{ url_for('classifier') }}?sample=chips-bag.jpg"
+                                class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
                                 <div class="taste-photo-frame w-10 h-10 rounded-lg flex-shrink-0">
-                                    <img src="/static/samples/chips-bag.jpg" alt="Snack Pouch" class="w-full h-full object-cover">
+                                    <img src="/static/samples/chips-bag.jpg" alt="Snack Pouch"
+                                        class="w-full h-full object-cover">
                                 </div>
                                 <div class="truncate text-left">
-                                    <span class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Snack Pouch</span>
+                                    <span
+                                        class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Snack
+                                        Pouch</span>
                                     <span class="block text-[11px] text-solar-dark font-medium">Composite</span>
                                 </div>
                             </a>
 
-                            <a href="{{ url_for('classifier') }}?sample=sample-recyclable.jpg" class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
+                            <a href="{{ url_for('classifier') }}?sample=sample-recyclable.jpg"
+                                class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
                                 <div class="taste-photo-frame w-10 h-10 rounded-lg flex-shrink-0">
-                                    <img src="/static/samples/sample-recyclable.jpg" alt="Drink Pack" class="w-full h-full object-cover">
+                                    <img src="/static/samples/sample-recyclable.jpg" alt="Drink Pack"
+                                        class="w-full h-full object-cover">
                                 </div>
                                 <div class="truncate text-left">
-                                    <span class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Drink Pack</span>
+                                    <span
+                                        class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Drink
+                                        Pack</span>
                                     <span class="block text-[11px] text-blue-700 font-medium">Recyclable</span>
                                 </div>
                             </a>
 
-                            <a href="{{ url_for('classifier') }}?sample=food-compost.jpg" class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
+                            <a href="{{ url_for('classifier') }}?sample=food-compost.jpg"
+                                class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
                                 <div class="taste-photo-frame w-10 h-10 rounded-lg flex-shrink-0">
-                                    <img src="/static/samples/food-compost.jpg" alt="Organics" class="w-full h-full object-cover">
+                                    <img src="/static/samples/food-compost.jpg" alt="Organics"
+                                        class="w-full h-full object-cover">
                                 </div>
                                 <div class="truncate text-left">
-                                    <span class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Food Scraps</span>
+                                    <span
+                                        class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Food
+                                        Scraps</span>
                                     <span class="block text-[11px] text-teal-700 font-medium">Compost</span>
                                 </div>
                             </a>
 
-                            <a href="{{ url_for('classifier') }}?sample=garbage-bag.jpg" class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
+                            <a href="{{ url_for('classifier') }}?sample=garbage-bag.jpg"
+                                class="bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200 hover:border-blue-300 p-2.5 rounded-xl hover:-translate-y-0.5 transition-[transform,border-color,background-color] flex items-center gap-2.5 group/chip">
                                 <div class="taste-photo-frame w-10 h-10 rounded-lg flex-shrink-0">
-                                    <img src="/static/samples/garbage-bag.jpg" alt="Trash Bag" class="w-full h-full object-cover">
+                                    <img src="/static/samples/garbage-bag.jpg" alt="Trash Bag"
+                                        class="w-full h-full object-cover">
                                 </div>
                                 <div class="truncate text-left">
-                                    <span class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Trash Film</span>
+                                    <span
+                                        class="block text-xs font-semibold text-text-primary group-hover/chip:text-primary truncate">Trash
+                                        Film</span>
                                     <span class="block text-[11px] text-slate-700 font-medium">Landfill</span>
                                 </div>
                             </a>
@@ -123,56 +154,67 @@
     <section class="py-20 md:py-28 bg-white/75 backdrop-blur-md border-y border-slate-200/80">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                
+
                 <!-- Left: Plain Narrative Guidance -->
                 <div class="lg:col-span-6 space-y-6">
-                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-text-primary leading-tight">
-                        Wishcycling ruins circular recycling.<br/>
+                    <h2
+                        class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-text-primary leading-tight">
+                        Wishcycling ruins circular recycling.<br />
                         <span class="text-primary">Here is what happens when you decompose.</span>
                     </h2>
-                    
+
                     <p class="text-base sm:text-lg text-text-secondary leading-relaxed font-normal">
-                        A single greasy foil liner or unpeeled plastic film can ruin entire bales of pulped cardboard at municipal recovery facilities. BinSync's vision engine isolates every layer before it reaches the bin.
+                        A single greasy foil liner or unpeeled plastic film can ruin entire bales of pulped cardboard at
+                        municipal recovery facilities. BinSync's vision engine isolates every layer before it reaches
+                        the bin.
                     </p>
 
                     <div class="space-y-4 pt-2">
                         <div class="flex items-start gap-3.5">
-                            <div class="w-9 h-9 rounded-xl bg-primary-light text-primary flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-primary-light text-primary flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
                                 1
                             </div>
                             <div>
                                 <h3 class="text-base font-semibold text-text-primary">Separate Physical Layers</h3>
-                                <p class="text-sm text-text-secondary mt-0.5">Detach plastic caps, foil seals, and cardboard sleeves into pure individual materials.</p>
+                                <p class="text-sm text-text-secondary mt-0.5">Detach plastic caps, foil seals, and
+                                    cardboard sleeves into pure individual materials.</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3.5">
-                            <div class="w-9 h-9 rounded-xl bg-primary-light text-primary flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-primary-light text-primary flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
                                 2
                             </div>
                             <div>
                                 <h3 class="text-base font-semibold text-text-primary">Route to Local Drop-offs</h3>
-                                <p class="text-sm text-text-secondary mt-0.5">Direct items like soft plastic films and e-waste away from curbside bins to certified drop depots.</p>
+                                <p class="text-sm text-text-secondary mt-0.5">Direct items like soft plastic films and
+                                    e-waste away from curbside bins to certified drop depots.</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3.5">
-                            <div class="w-9 h-9 rounded-xl bg-primary-light text-primary flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
+                            <div
+                                class="w-9 h-9 rounded-xl bg-primary-light text-primary flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">
                                 3
                             </div>
                             <div>
                                 <h3 class="text-base font-semibold text-text-primary">Track Real Carbon Equivalents</h3>
-                                <p class="text-sm text-text-secondary mt-0.5">Every gram of avoided CO₂ is translated into smartphone recharges and electric vehicle miles.</p>
+                                <p class="text-sm text-text-secondary mt-0.5">Every gram of avoided CO₂ is translated
+                                    into smartphone recharges and electric vehicle miles.</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="pt-4 flex flex-wrap gap-3">
-                        <a href="{{ url_for('classifier') }}" class="btn-primary py-3 px-6 text-sm font-semibold inline-flex items-center gap-2 shadow-sm">
+                        <a href="{{ url_for('classifier') }}"
+                            class="btn-primary py-3 px-6 text-sm font-semibold inline-flex items-center gap-2 shadow-sm">
                             <span>Try AI Decomposition Live</span>
                             <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                         </a>
-                        <button type="button" onclick="animateExplodedSandboxDemo()" class="btn-secondary py-3 px-5 text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm">
+                        <button type="button" onclick="animateExplodedSandboxDemo()"
+                            class="btn-secondary py-3 px-5 text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm">
                             <span class="material-symbols-outlined text-[18px] text-primary">play_circle</span>
                             <span>Auto-Disassemble Demo</span>
                         </button>
@@ -182,13 +224,15 @@
                 <!-- Right: Visual Layer Diagram with 3D Exploded Perspective -->
                 <div class="lg:col-span-6">
                     <div id="schema-card" class="glass-card p-6 sm:p-8 space-y-5 relative" style="perspective: 1200px;">
-                        
+
                         <div class="flex items-center justify-between pb-4 border-b border-border-subtle">
                             <div class="flex items-center gap-2.5">
                                 <span class="material-symbols-outlined text-[18px] text-primary">layers</span>
-                                <span class="text-xs sm:text-sm font-semibold text-text-primary">Interactive 3D Decomposition</span>
+                                <span class="text-xs sm:text-sm font-semibold text-text-primary">Interactive 3D
+                                    Decomposition</span>
                             </div>
-                            <span class="text-xs font-semibold text-primary bg-primary-light px-3 py-1 rounded-full border border-blue-200">
+                            <span
+                                class="text-xs font-semibold text-primary bg-primary-light px-3 py-1 rounded-full border border-blue-200">
                                 Multi-Layer Snack Pouch
                             </span>
                         </div>
@@ -196,13 +240,16 @@
                         <!-- Scrubber Control to pull layers apart -->
                         <div class="p-3 rounded-xl bg-surface-container border border-border-subtle space-y-2">
                             <div class="flex justify-between items-center text-xs">
-                                <label for="exploded-layer-slider" class="font-medium text-text-secondary flex items-center gap-1">
+                                <label for="exploded-layer-slider"
+                                    class="font-medium text-text-secondary flex items-center gap-1">
                                     <span class="material-symbols-outlined text-[16px] text-primary">linear_scale</span>
                                     <span>Physical Disassembly Slider</span>
                                 </label>
-                                <span id="exploded-slider-label" class="font-mono font-bold text-primary tabular-nums">50% Separated</span>
+                                <span id="exploded-slider-label"
+                                    class="font-mono font-bold text-primary tabular-nums">50% Separated</span>
                             </div>
-                            <input type="range" id="exploded-layer-slider" min="0" max="100" value="50" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary">
+                            <input type="range" id="exploded-layer-slider" min="0" max="100" value="50"
+                                class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary">
                             <div class="flex justify-between text-[10px] text-text-muted">
                                 <span>Assembled Package (0%)</span>
                                 <span>Fully Disassembled (100%)</span>
@@ -210,45 +257,57 @@
                         </div>
 
                         <!-- 3 Exploded Layer Cards with Dynamic 3D Separation -->
-                        <div id="schema-layers-box" class="space-y-3.5 transition-transform duration-300 relative" style="transform-style: preserve-3d;">
+                        <div id="schema-layers-box" class="space-y-3.5 transition-transform duration-300 relative"
+                            style="transform-style: preserve-3d;">
                             <!-- Layer 1 -->
-                            <div id="schema-layer-1" class="p-4 sm:p-5 rounded-xl bg-blue-50/90 border border-blue-200 flex items-center justify-between transition-[transform,box-shadow] duration-300 shadow-sm">
+                            <div id="schema-layer-1"
+                                class="p-4 sm:p-5 rounded-xl bg-blue-50/90 border border-blue-200 flex items-center justify-between transition-[transform,box-shadow] duration-300 shadow-sm">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-blue-700 text-white flex items-center justify-center text-xs font-bold">1</span>
+                                    <span
+                                        class="w-7 h-7 rounded-lg bg-blue-700 text-white flex items-center justify-center text-xs font-bold">1</span>
                                     <div>
                                         <h3 class="text-sm font-semibold text-slate-900">External Paper Sleeve</h3>
                                         <p class="text-xs text-slate-600">Pure Bleached Fiber</p>
                                     </div>
                                 </div>
-                                <span class="text-xs font-semibold px-3 py-1 bg-blue-700 text-white rounded-full">Curbside Blue Bin</span>
+                                <span
+                                    class="text-xs font-semibold px-3 py-1 bg-blue-700 text-white rounded-full">Curbside
+                                    Blue Bin</span>
                             </div>
 
                             <!-- Layer 2 -->
-                            <div id="schema-layer-2" class="p-4 sm:p-5 rounded-xl bg-amber-50/90 border border-amber-200 flex items-center justify-between transition-[transform,box-shadow] duration-300 shadow-sm">
+                            <div id="schema-layer-2"
+                                class="p-4 sm:p-5 rounded-xl bg-amber-50/90 border border-amber-200 flex items-center justify-between transition-[transform,box-shadow] duration-300 shadow-sm">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-amber-800 text-white flex items-center justify-center text-xs font-bold">2</span>
+                                    <span
+                                        class="w-7 h-7 rounded-lg bg-amber-800 text-white flex items-center justify-center text-xs font-bold">2</span>
                                     <div>
                                         <h3 class="text-sm font-semibold text-slate-900">Metallized Polymer Liner</h3>
                                         <p class="text-xs text-slate-600">BOPP Film + Aluminum Vapor</p>
                                     </div>
                                 </div>
-                                <span class="text-xs font-semibold px-3 py-1 bg-amber-800 text-white rounded-full">Store Soft-Plastic</span>
+                                <span class="text-xs font-semibold px-3 py-1 bg-amber-800 text-white rounded-full">Store
+                                    Soft-Plastic</span>
                             </div>
 
                             <!-- Layer 3 -->
-                            <div id="schema-layer-3" class="p-4 sm:p-5 rounded-xl bg-slate-50/95 border border-slate-200 flex items-center justify-between transition-[transform,box-shadow] duration-300 shadow-sm">
+                            <div id="schema-layer-3"
+                                class="p-4 sm:p-5 rounded-xl bg-slate-50/95 border border-slate-200 flex items-center justify-between transition-[transform,box-shadow] duration-300 shadow-sm">
                                 <div class="flex items-center gap-3">
-                                    <span class="w-7 h-7 rounded-lg bg-slate-700 text-white flex items-center justify-center text-xs font-bold">3</span>
+                                    <span
+                                        class="w-7 h-7 rounded-lg bg-slate-700 text-white flex items-center justify-center text-xs font-bold">3</span>
                                     <div>
                                         <h3 class="text-sm font-semibold text-slate-900">Organic Food Residue</h3>
                                         <p class="text-xs text-slate-600">Seasoning and oil remnants</p>
                                     </div>
                                 </div>
-                                <span class="text-xs font-semibold px-3 py-1 bg-slate-700 text-white rounded-full">Wipe Clean First</span>
+                                <span class="text-xs font-semibold px-3 py-1 bg-slate-700 text-white rounded-full">Wipe
+                                    Clean First</span>
                             </div>
                         </div>
 
-                        <div class="pt-4 border-t border-border-subtle flex justify-between items-center text-xs sm:text-sm">
+                        <div
+                            class="pt-4 border-t border-border-subtle flex justify-between items-center text-xs sm:text-sm">
                             <span class="text-text-muted">Measured Carbon Diversion:</span>
                             <span class="font-bold text-primary font-mono text-sm tabular-nums">+45.0g CO₂ Offset</span>
                         </div>
@@ -262,34 +321,41 @@
     <!-- Interactive Household Carbon & Waste Impact Simulator -->
     <section class="py-20 md:py-28">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-            
+
             <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
                 <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary">
                     How much carbon can <span class="text-primary">your household avoid?</span>
                 </h2>
                 <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
-                    Adjust the sliders below to estimate your family's annual waste diversion and greenhouse gas emission savings based on EPA WARM standards.
+                    Adjust the sliders below to estimate your family's annual waste diversion and greenhouse gas
+                    emission savings based on EPA WARM standards.
                 </p>
             </div>
 
             <!-- Simulator Workstation Card -->
             <div class="max-w-4xl mx-auto glass-card p-6 sm:p-10 space-y-8">
-                
+
                 <!-- 4 Interactive Sliders Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                    
+
                     <!-- Slider 1: Coffee Cups -->
                     <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">
                                     <span class="material-symbols-outlined text-[18px]">coffee</span>
                                 </span>
-                                <label for="slider-cups" class="text-xs sm:text-sm font-semibold text-text-primary">Coffee Cups</label>
+                                <label for="slider-cups"
+                                    class="text-xs sm:text-sm font-semibold text-text-primary">Coffee Cups</label>
                             </div>
-                            <span id="val-cups" class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">5 / week</span>
+                            <span id="val-cups"
+                                class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">5
+                                / week</span>
                         </div>
-                        <input type="range" id="slider-cups" min="0" max="30" value="5" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" oninput="calculateHouseholdImpact()">
+                        <input type="range" id="slider-cups" min="0" max="30" value="5"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
+                            oninput="calculateHouseholdImpact()">
                         <div class="flex justify-between text-[10px] text-text-muted font-medium">
                             <span>0 cups</span>
                             <span>30 cups/wk</span>
@@ -300,14 +366,20 @@
                     <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-xs">
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-xs">
                                     <span class="material-symbols-outlined text-[18px]">water_bottle</span>
                                 </span>
-                                <label for="slider-bottles" class="text-xs sm:text-sm font-semibold text-text-primary">Plastic Bottles</label>
+                                <label for="slider-bottles"
+                                    class="text-xs sm:text-sm font-semibold text-text-primary">Plastic Bottles</label>
                             </div>
-                            <span id="val-bottles" class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">10 / week</span>
+                            <span id="val-bottles"
+                                class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">10
+                                / week</span>
                         </div>
-                        <input type="range" id="slider-bottles" min="0" max="50" value="10" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" oninput="calculateHouseholdImpact()">
+                        <input type="range" id="slider-bottles" min="0" max="50" value="10"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
+                            oninput="calculateHouseholdImpact()">
                         <div class="flex justify-between text-[10px] text-text-muted font-medium">
                             <span>0 bottles</span>
                             <span>50 bottles/wk</span>
@@ -318,14 +390,20 @@
                     <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
                                     <span class="material-symbols-outlined text-[18px]">lunch_dining</span>
                                 </span>
-                                <label for="slider-pouches" class="text-xs sm:text-sm font-semibold text-text-primary">Snack Wrappers</label>
+                                <label for="slider-pouches"
+                                    class="text-xs sm:text-sm font-semibold text-text-primary">Snack Wrappers</label>
                             </div>
-                            <span id="val-pouches" class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">7 / week</span>
+                            <span id="val-pouches"
+                                class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">7
+                                / week</span>
                         </div>
-                        <input type="range" id="slider-pouches" min="0" max="40" value="7" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" oninput="calculateHouseholdImpact()">
+                        <input type="range" id="slider-pouches" min="0" max="40" value="7"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
+                            oninput="calculateHouseholdImpact()">
                         <div class="flex justify-between text-[10px] text-text-muted font-medium">
                             <span>0 pouches</span>
                             <span>40 pouches/wk</span>
@@ -336,14 +414,20 @@
                     <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-3">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs">
+                                <span
+                                    class="w-8 h-8 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs">
                                     <span class="material-symbols-outlined text-[18px]">inventory_2</span>
                                 </span>
-                                <label for="slider-boxes" class="text-xs sm:text-sm font-semibold text-text-primary">Cardboard Boxes</label>
+                                <label for="slider-boxes"
+                                    class="text-xs sm:text-sm font-semibold text-text-primary">Cardboard Boxes</label>
                             </div>
-                            <span id="val-boxes" class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">4 / week</span>
+                            <span id="val-boxes"
+                                class="font-mono font-bold text-primary text-sm bg-primary-light px-2.5 py-0.5 rounded-md tabular-nums">4
+                                / week</span>
                         </div>
-                        <input type="range" id="slider-boxes" min="0" max="30" value="4" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" oninput="calculateHouseholdImpact()">
+                        <input type="range" id="slider-boxes" min="0" max="30" value="4"
+                            class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary"
+                            oninput="calculateHouseholdImpact()">
                         <div class="flex justify-between text-[10px] text-text-muted font-medium">
                             <span>0 boxes</span>
                             <span>30 boxes/wk</span>
@@ -354,24 +438,32 @@
 
                 <!-- Live Results Banner Grid -->
                 <div class="pt-6 border-t border-border-subtle">
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-200 rounded-xl overflow-hidden border border-slate-200 text-center">
-                        <div class="bg-white p-4">
-                            <span class="text-2xl sm:text-3xl font-semibold text-primary font-mono tabular-nums block" id="calc-waste-kg">0.0</span>
-                            <span class="text-xs font-semibold text-text-primary mt-1 block">kg Waste Diverted / Year</span>
+                    <div
+                        class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-slate-200 bg-slate-50/90 border border-slate-200 rounded-xl text-center overflow-hidden">
+                        <div class="p-4">
+                            <span class="text-2xl sm:text-3xl font-semibold text-primary font-mono tabular-nums block"
+                                id="calc-waste-kg">0.0</span>
+                            <span class="text-xs font-semibold text-text-primary mt-1 block">kg Waste Diverted /
+                                Year</span>
                         </div>
 
-                        <div class="bg-white p-4">
-                            <span class="text-2xl sm:text-3xl font-semibold text-teal-700 font-mono tabular-nums block" id="calc-co2-kg">0.0</span>
+                        <div class="p-4">
+                            <span class="text-2xl sm:text-3xl font-semibold text-teal-700 font-mono tabular-nums block"
+                                id="calc-co2-kg">0.0</span>
                             <span class="text-xs font-semibold text-text-primary mt-1 block">kg CO₂e Avoided</span>
                         </div>
 
-                        <div class="bg-white p-4">
-                            <span class="text-2xl sm:text-3xl font-semibold text-solar-dark font-mono tabular-nums block" id="calc-ev-miles">0</span>
+                        <div class="p-4">
+                            <span
+                                class="text-2xl sm:text-3xl font-semibold text-solar-dark font-mono tabular-nums block"
+                                id="calc-ev-miles">0</span>
                             <span class="text-xs font-semibold text-text-primary mt-1 block">EV Miles Offset</span>
                         </div>
 
-                        <div class="bg-white p-4">
-                            <span class="text-2xl sm:text-3xl font-semibold text-emerald-700 font-mono tabular-nums block" id="calc-trees">0.0</span>
+                        <div class="p-4">
+                            <span
+                                class="text-2xl sm:text-3xl font-semibold text-emerald-700 font-mono tabular-nums block"
+                                id="calc-trees">0.0</span>
                             <span class="text-xs font-semibold text-text-primary mt-1 block">Urban Trees Equiv.</span>
                         </div>
                     </div>
@@ -382,7 +474,8 @@
                     <span class="text-xs text-text-muted text-center sm:text-left">
                         Calculated using US EPA Waste Reduction Model (WARM) emission factors.
                     </span>
-                    <a href="{{ url_for('classifier') }}" class="btn-primary py-2.5 px-6 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                    <a href="{{ url_for('classifier') }}"
+                        class="btn-primary py-2.5 px-6 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm whitespace-nowrap">
                         <span>Scan Packaging with AI Inspector</span>
                         <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
                     </a>
@@ -396,20 +489,23 @@
     <!-- Community Climate Impact Ledger -->
     <section class="py-20 md:py-28 bg-white/75 backdrop-blur-md border-y border-slate-200/80">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-            
+
             <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
                 <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary">
                     Every package logged avoids <span class="text-primary">landfill methane</span>
                 </h2>
                 <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
-                    Audited circular routing metrics aggregated across all active citizen households and verified MRF sorting facilities.
+                    Audited circular routing metrics aggregated across all active citizen households and verified MRF
+                    sorting facilities.
                 </p>
             </div>
 
             <!-- Ledger Metric Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                <div class="glass-card p-6 sm:p-8 text-center hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
-                    <div class="counter-ticker text-3xl sm:text-4xl font-semibold text-primary tracking-tight font-mono tabular-nums" data-count-target="{{ stats.wrappers_diverted }}">
+                <div
+                    class="glass-card p-6 sm:p-8 text-center hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
+                    <div class="counter-ticker text-3xl sm:text-4xl font-semibold text-primary tracking-tight font-mono tabular-nums"
+                        data-count-target="{{ stats.wrappers_diverted }}">
                         {{ stats.wrappers_diverted }}
                     </div>
                     <div class="text-xs sm:text-sm font-semibold text-text-primary mt-2">
@@ -418,8 +514,10 @@
                     <p class="text-xs text-text-muted mt-1">Logged through circular routing</p>
                 </div>
 
-                <div class="glass-card p-6 sm:p-8 text-center hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
-                    <div class="counter-ticker text-3xl sm:text-4xl font-semibold text-primary tracking-tight font-mono tabular-nums" data-count-target="{{ stats.contamination_prevented }}">
+                <div
+                    class="glass-card p-6 sm:p-8 text-center hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
+                    <div class="counter-ticker text-3xl sm:text-4xl font-semibold text-primary tracking-tight font-mono tabular-nums"
+                        data-count-target="{{ stats.contamination_prevented }}">
                         {{ stats.contamination_prevented }}
                     </div>
                     <div class="text-xs sm:text-sm font-semibold text-text-primary mt-2">
@@ -428,9 +526,13 @@
                     <p class="text-xs text-text-muted mt-1">Curbside bales preserved</p>
                 </div>
 
-                <div class="glass-card p-6 sm:p-8 text-center hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
-                    <div class="text-3xl sm:text-4xl font-semibold text-text-primary tracking-tight font-mono tabular-nums">
-                        <span class="counter-ticker" data-count-target="{{ stats.landfill_avoided_tons }}">{{ stats.landfill_avoided_tons }}</span> <span class="text-base font-normal text-text-muted">Tons</span>
+                <div
+                    class="glass-card p-6 sm:p-8 text-center hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
+                    <div
+                        class="text-3xl sm:text-4xl font-semibold text-text-primary tracking-tight font-mono tabular-nums">
+                        <span class="counter-ticker" data-count-target="{{ stats.landfill_avoided_tons }}">{{
+                            stats.landfill_avoided_tons }}</span> <span
+                            class="text-base font-normal text-text-muted">Tons</span>
                     </div>
                     <div class="text-xs sm:text-sm font-semibold text-text-primary mt-2">
                         Landfill Avoided
@@ -445,29 +547,35 @@
     <!-- 4-Stream Municipal Protocol -->
     <section class="py-20 md:py-28">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-            
+
             <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
                 <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-text-primary">
                     Clear destinations for <span class="text-primary">every physical layer</span>
                 </h2>
                 <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
-                    BinSync matches each material component to its accredited municipal sorting stream according to EPA standards.
+                    BinSync matches each material component to its accredited municipal sorting stream according to EPA
+                    standards.
                 </p>
             </div>
 
             <!-- 4 Municipal Stream Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                
+
                 <!-- Blue Stream -->
-                <div class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
+                <div
+                    class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
                     <div>
-                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
                             <span class="material-symbols-outlined text-[22px]">recycling</span>
                         </div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800 mb-2">Curbside Blue</span>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-800 mb-2">Curbside
+                            Blue</span>
                         <h3 class="text-base font-semibold text-text-primary mb-2">Recyclable Containers</h3>
                         <p class="text-xs text-text-secondary leading-relaxed">
-                            Clean plastic jugs (#1, #2, #5), clean beverage tins, aluminium cans, and flattened cardboard. Must be empty and rinsed.
+                            Clean plastic jugs (#1, #2, #5), clean beverage tins, aluminium cans, and flattened
+                            cardboard. Must be empty and rinsed.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-border-subtle text-[11px] text-text-muted font-medium">
@@ -476,15 +584,20 @@
                 </div>
 
                 <!-- Green Stream -->
-                <div class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
+                <div
+                    class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
                     <div>
-                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4">
                             <span class="material-symbols-outlined text-[22px]">eco</span>
                         </div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-teal-800 mb-2">Curbside Green</span>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-teal-800 mb-2">Curbside
+                            Green</span>
                         <h3 class="text-base font-semibold text-text-primary mb-2">Organic Compost</h3>
                         <p class="text-xs text-text-secondary leading-relaxed">
-                            Fruit peels, coffee grounds, greasy pizza box bottoms, unbleached napkins, and certified BPI compostables.
+                            Fruit peels, coffee grounds, greasy pizza box bottoms, unbleached napkins, and certified BPI
+                            compostables.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-border-subtle text-[11px] text-text-muted font-medium">
@@ -493,15 +606,20 @@
                 </div>
 
                 <!-- Black Stream -->
-                <div class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
+                <div
+                    class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
                     <div>
-                        <div class="w-10 h-10 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center mb-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center mb-4">
                             <span class="material-symbols-outlined text-[22px]">delete</span>
                         </div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-800 mb-2">Curbside Black</span>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-800 mb-2">Curbside
+                            Black</span>
                         <h3 class="text-base font-semibold text-text-primary mb-2">Residual Landfill</h3>
                         <p class="text-xs text-text-secondary leading-relaxed">
-                            Multi-laminate snack pouches, chip bags with vaporized metal, contaminated wax liners, and single-use utensils.
+                            Multi-laminate snack pouches, chip bags with vaporized metal, contaminated wax liners, and
+                            single-use utensils.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-border-subtle text-[11px] text-text-muted font-medium">
@@ -510,19 +628,25 @@
                 </div>
 
                 <!-- Depot Stream -->
-                <div class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
+                <div
+                    class="glass-card p-6 flex flex-col justify-between hover:-translate-y-0.5 hover:border-blue-300 transition-[transform,border-color,box-shadow]">
                     <div>
-                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center mb-4">
                             <span class="material-symbols-outlined text-[22px]">store</span>
                         </div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 mb-2">Certified Depot</span>
+                        <span
+                            class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 mb-2">Certified
+                            Depot</span>
                         <h3 class="text-base font-semibold text-text-primary mb-2">Special Drop-off</h3>
                         <p class="text-xs text-text-secondary leading-relaxed">
-                            Stretchy soft plastic grocery bags, bubble wrap, household batteries, mobile e-waste, and leftover paints.
+                            Stretchy soft plastic grocery bags, bubble wrap, household batteries, mobile e-waste, and
+                            leftover paints.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-border-subtle text-[11px] text-text-muted font-medium">
-                        <a href="{{ url_for('rules') }}" class="text-primary hover:underline">Find nearest depot &rarr;</a>
+                        <a href="{{ url_for('rules') }}" class="text-primary hover:underline">Find nearest depot
+                            &rarr;</a>
                     </div>
                 </div>
 
@@ -534,22 +658,26 @@
     <!-- Direct Action Call to Action Banner -->
     <section class="py-16 md:py-24">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-            <div id="cta-banner" class="bg-primary text-white rounded-3xl p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-lg border border-blue-800/30">
+            <div id="cta-banner"
+                class="bg-primary text-white rounded-3xl p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-lg border border-blue-800/30">
                 <div class="max-w-2xl relative z-10 space-y-4">
                     <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
                         Scan your first packaging item right now.
                     </h2>
 
                     <p class="text-blue-100 text-sm sm:text-base leading-relaxed font-normal">
-                        No sign-up or app download required to test. Use your camera, upload a photo, or click any sample to see real-time decomposition.
+                        No sign-up or app download required to test. Use your camera, upload a photo, or click any
+                        sample to see real-time decomposition.
                     </p>
 
                     <div class="pt-3 flex flex-col sm:flex-row gap-3">
-                        <a href="{{ url_for('classifier') }}" class="bg-white hover:bg-blue-50 text-primary font-semibold py-3 px-6 rounded-xl text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
+                        <a href="{{ url_for('classifier') }}"
+                            class="bg-white hover:bg-blue-50 text-primary font-semibold py-3 px-6 rounded-xl text-sm shadow-sm flex items-center justify-center gap-2 transition-colors">
                             <span class="material-symbols-outlined text-[18px]">photo_camera</span>
                             <span>Launch Packaging Inspector</span>
                         </a>
-                        <a href="{{ url_for('classifications') }}" class="bg-blue-800 hover:bg-blue-900 text-white border border-white/25 py-3 px-6 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <a href="{{ url_for('classifications') }}"
+                            class="bg-blue-800 hover:bg-blue-900 text-white border border-white/25 py-3 px-6 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
                             <span>Explore Material Taxonomy</span>
                             <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                         </a>
@@ -564,184 +692,184 @@
 
 {% block scripts %}
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.addEventListener('DOMContentLoaded', () => {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Scroll-Triggered Count-Up Tickers with easeOutExpo
-    const tickers = document.querySelectorAll('.counter-ticker');
-    const easeOutExpo = (x) => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+        // 1. Scroll-Triggered Count-Up Tickers with easeOutExpo
+        const tickers = document.querySelectorAll('.counter-ticker');
+        const easeOutExpo = (x) => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
 
-    const animateTicker = (el) => {
-        const rawAttr = el.getAttribute('data-count-target') || '0';
-        const cleanedStr = rawAttr.replace(/[%,]/g, '');
-        const target = parseFloat(cleanedStr) || 0;
-        const isPercent = rawAttr.includes('%');
-        const isFloat = target % 1 !== 0;
+        const animateTicker = (el) => {
+            const rawAttr = el.getAttribute('data-count-target') || '0';
+            const cleanedStr = rawAttr.replace(/[%,]/g, '');
+            const target = parseFloat(cleanedStr) || 0;
+            const isPercent = rawAttr.includes('%');
+            const isFloat = target % 1 !== 0;
 
-        if (prefersReducedMotion) {
-            el.innerText = isPercent 
-                ? `${target.toFixed(1)}%` 
-                : (isFloat ? target.toFixed(1) : Math.round(target).toLocaleString());
-            return;
-        }
-
-        const duration = 1200;
-        const startTime = performance.now();
-
-        const step = (currentTime) => {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const easedProgress = easeOutExpo(progress);
-            const currentVal = target * easedProgress;
-
-            if (isPercent) {
-                el.innerText = `${currentVal.toFixed(1)}%`;
-            } else if (isFloat) {
-                el.innerText = currentVal.toFixed(1);
-            } else {
-                el.innerText = Math.round(currentVal).toLocaleString();
+            if (prefersReducedMotion) {
+                el.innerText = isPercent
+                    ? `${target.toFixed(1)}%`
+                    : (isFloat ? target.toFixed(1) : Math.round(target).toLocaleString());
+                return;
             }
 
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
+            const duration = 1200;
+            const startTime = performance.now();
+
+            const step = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easedProgress = easeOutExpo(progress);
+                const currentVal = target * easedProgress;
+
                 if (isPercent) {
-                    el.innerText = `${target.toFixed(1)}%`;
+                    el.innerText = `${currentVal.toFixed(1)}%`;
                 } else if (isFloat) {
-                    el.innerText = target.toFixed(1);
+                    el.innerText = currentVal.toFixed(1);
                 } else {
-                    el.innerText = Math.round(target).toLocaleString();
+                    el.innerText = Math.round(currentVal).toLocaleString();
                 }
-            }
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    if (isPercent) {
+                        el.innerText = `${target.toFixed(1)}%`;
+                    } else if (isFloat) {
+                        el.innerText = target.toFixed(1);
+                    } else {
+                        el.innerText = Math.round(target).toLocaleString();
+                    }
+                }
+            };
+
+            requestAnimationFrame(step);
         };
 
-        requestAnimationFrame(step);
-    };
+        if ('IntersectionObserver' in window) {
+            const tickerObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateTicker(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.25 });
 
-    if ('IntersectionObserver' in window) {
-        const tickerObserver = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateTicker(entry.target);
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.25 });
-
-        tickers.forEach(ticker => tickerObserver.observe(ticker));
-    } else {
-        tickers.forEach(animateTicker);
-    }
-
-    // 2. Interactive 3D Exploded Layer Scrubber Sandbox
-    const explodedSlider = document.getElementById('exploded-layer-slider');
-    const explodedLabel = document.getElementById('exploded-slider-label');
-    const layer1 = document.getElementById('schema-layer-1');
-    const layer2 = document.getElementById('schema-layer-2');
-    const layer3 = document.getElementById('schema-layer-3');
-
-    function updateExplodedLayers(pct) {
-        if (!layer1 || !layer2 || !layer3) return;
-        const norm = pct / 100; // 0 to 1
-
-        if (explodedLabel) explodedLabel.textContent = `${pct}% Separated`;
-
-        if (prefersReducedMotion) {
-            layer1.style.transform = `translateY(${-norm * 14}px)`;
-            layer3.style.transform = `translateY(${norm * 14}px)`;
-            return;
+            tickers.forEach(ticker => tickerObserver.observe(ticker));
+        } else {
+            tickers.forEach(animateTicker);
         }
 
-        // 3D perspective translations with neutral slate elevation shadows
-        layer1.style.transform = `perspective(1000px) translate3d(0, ${-norm * 24}px, ${norm * 45}px) rotateX(${norm * 4}deg)`;
-        layer1.style.boxShadow = `0 ${8 + norm * 16}px ${20 + norm * 12}px -4px rgba(15, 23, 42, ${0.08 + norm * 0.1})`;
+        // 2. Interactive 3D Exploded Layer Scrubber Sandbox
+        const explodedSlider = document.getElementById('exploded-layer-slider');
+        const explodedLabel = document.getElementById('exploded-slider-label');
+        const layer1 = document.getElementById('schema-layer-1');
+        const layer2 = document.getElementById('schema-layer-2');
+        const layer3 = document.getElementById('schema-layer-3');
 
-        layer2.style.transform = `perspective(1000px) translate3d(0, 0, 0) scale(${1 + norm * 0.02})`;
-        layer2.style.boxShadow = `0 ${6 + norm * 12}px ${16 + norm * 10}px -4px rgba(15, 23, 42, ${0.06 + norm * 0.08})`;
+        function updateExplodedLayers(pct) {
+            if (!layer1 || !layer2 || !layer3) return;
+            const norm = pct / 100; // 0 to 1
 
-        layer3.style.transform = `perspective(1000px) translate3d(0, ${norm * 24}px, ${-norm * 40}px) rotateX(${-norm * 4}deg)`;
-        layer3.style.boxShadow = `0 ${6 + norm * 10}px ${16 + norm * 8}px -4px rgba(15, 23, 42, ${0.06 + norm * 0.08})`;
-    }
+            if (explodedLabel) explodedLabel.textContent = `${pct}% Separated`;
 
-    if (explodedSlider) {
-        explodedSlider.addEventListener('input', (e) => {
-            const val = parseInt(e.target.value, 10);
-            updateExplodedLayers(val);
-            if (window.playMicroSound) window.playMicroSound('pop');
-        });
-        updateExplodedLayers(50);
-    }
-
-    window.animateExplodedSandboxDemo = function() {
-        if (!explodedSlider) return;
-        let start = 0;
-        const duration = 1600;
-        const startTime = performance.now();
-
-        const step = (now) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            // Sine cycle from 0 to 100 and back to 60
-            const val = Math.round(100 * Math.sin(progress * Math.PI));
-            explodedSlider.value = val;
-            updateExplodedLayers(val);
-
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                explodedSlider.value = 60;
-                updateExplodedLayers(60);
-                if (window.playMicroSound) window.playMicroSound('chime');
+            if (prefersReducedMotion) {
+                layer1.style.transform = `translateY(${-norm * 14}px)`;
+                layer3.style.transform = `translateY(${norm * 14}px)`;
+                return;
             }
+
+            // 3D perspective translations with neutral slate elevation shadows
+            layer1.style.transform = `perspective(1000px) translate3d(0, ${-norm * 24}px, ${norm * 45}px) rotateX(${norm * 4}deg)`;
+            layer1.style.boxShadow = `0 ${8 + norm * 16}px ${20 + norm * 12}px -4px rgba(15, 23, 42, ${0.08 + norm * 0.1})`;
+
+            layer2.style.transform = `perspective(1000px) translate3d(0, 0, 0) scale(${1 + norm * 0.02})`;
+            layer2.style.boxShadow = `0 ${6 + norm * 12}px ${16 + norm * 10}px -4px rgba(15, 23, 42, ${0.06 + norm * 0.08})`;
+
+            layer3.style.transform = `perspective(1000px) translate3d(0, ${norm * 24}px, ${-norm * 40}px) rotateX(${-norm * 4}deg)`;
+            layer3.style.boxShadow = `0 ${6 + norm * 10}px ${16 + norm * 8}px -4px rgba(15, 23, 42, ${0.06 + norm * 0.08})`;
+        }
+
+        if (explodedSlider) {
+            explodedSlider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value, 10);
+                updateExplodedLayers(val);
+                if (window.playMicroSound) window.playMicroSound('pop');
+            });
+            updateExplodedLayers(50);
+        }
+
+        window.animateExplodedSandboxDemo = function () {
+            if (!explodedSlider) return;
+            let start = 0;
+            const duration = 1600;
+            const startTime = performance.now();
+
+            const step = (now) => {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Sine cycle from 0 to 100 and back to 60
+                const val = Math.round(100 * Math.sin(progress * Math.PI));
+                explodedSlider.value = val;
+                updateExplodedLayers(val);
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    explodedSlider.value = 60;
+                    updateExplodedLayers(60);
+                    if (window.playMicroSound) window.playMicroSound('chime');
+                }
+            };
+            requestAnimationFrame(step);
         };
-        requestAnimationFrame(step);
-    };
 
-    // 3. Interactive Household Carbon Simulator Calculation
-    window.calculateHouseholdImpact = function() {
-        const cups = parseInt(document.getElementById('slider-cups')?.value || 5, 10);
-        const bottles = parseInt(document.getElementById('slider-bottles')?.value || 10, 10);
-        const pouches = parseInt(document.getElementById('slider-pouches')?.value || 7, 10);
-        const boxes = parseInt(document.getElementById('slider-boxes')?.value || 4, 10);
+        // 3. Interactive Household Carbon Simulator Calculation
+        window.calculateHouseholdImpact = function () {
+            const cups = parseInt(document.getElementById('slider-cups')?.value || 5, 10);
+            const bottles = parseInt(document.getElementById('slider-bottles')?.value || 10, 10);
+            const pouches = parseInt(document.getElementById('slider-pouches')?.value || 7, 10);
+            const boxes = parseInt(document.getElementById('slider-boxes')?.value || 4, 10);
 
-        // Update labels
-        const lblCups = document.getElementById('val-cups');
-        if (lblCups) lblCups.textContent = `${cups} / week`;
-        const lblBottles = document.getElementById('val-bottles');
-        if (lblBottles) lblBottles.textContent = `${bottles} / week`;
-        const lblPouches = document.getElementById('val-pouches');
-        if (lblPouches) lblPouches.textContent = `${pouches} / week`;
-        const lblBoxes = document.getElementById('val-boxes');
-        if (lblBoxes) lblBoxes.textContent = `${boxes} / week`;
+            // Update labels
+            const lblCups = document.getElementById('val-cups');
+            if (lblCups) lblCups.textContent = `${cups} / week`;
+            const lblBottles = document.getElementById('val-bottles');
+            if (lblBottles) lblBottles.textContent = `${bottles} / week`;
+            const lblPouches = document.getElementById('val-pouches');
+            if (lblPouches) lblPouches.textContent = `${pouches} / week`;
+            const lblBoxes = document.getElementById('val-boxes');
+            if (lblBoxes) lblBoxes.textContent = `${boxes} / week`;
 
-        // Gram weights per item
-        // Cups: 22g, Bottles: 28g, Pouches: 18g, Boxes: 150g
-        const weeklyGrams = (cups * 22) + (bottles * 28) + (pouches * 18) + (boxes * 150);
-        const annualWasteKg = (weeklyGrams * 52) / 1000;
+            // Gram weights per item
+            // Cups: 22g, Bottles: 28g, Pouches: 18g, Boxes: 150g
+            const weeklyGrams = (cups * 22) + (bottles * 28) + (pouches * 18) + (boxes * 150);
+            const annualWasteKg = (weeklyGrams * 52) / 1000;
 
-        // Avoided Greenhouse Gases (g CO2e)
-        // Cups: 35g, Bottles: 82g, Pouches: 45g, Boxes: 120g
-        const weeklyCO2g = (cups * 35) + (bottles * 82) + (pouches * 45) + (boxes * 120);
-        const annualCO2Kg = (weeklyCO2g * 52) / 1000;
+            // Avoided Greenhouse Gases (g CO2e)
+            // Cups: 35g, Bottles: 82g, Pouches: 45g, Boxes: 120g
+            const weeklyCO2g = (cups * 35) + (bottles * 82) + (pouches * 45) + (boxes * 120);
+            const annualCO2Kg = (weeklyCO2g * 52) / 1000;
 
-        // Real-world equivalents
-        // EV: 1 kg CO2e ~= 2.45 miles driven in avg EV powered by US grid
-        const evMiles = Math.round(annualCO2Kg * 2.45);
-        // Tree: 1 mature tree absorbs ~21.8 kg CO2 per year
-        const trees = (annualCO2Kg / 21.8).toFixed(1);
+            // Real-world equivalents
+            // EV: 1 kg CO2e ~= 2.45 miles driven in avg EV powered by US grid
+            const evMiles = Math.round(annualCO2Kg * 2.45);
+            // Tree: 1 mature tree absorbs ~21.8 kg CO2 per year
+            const trees = (annualCO2Kg / 21.8).toFixed(1);
 
-        // Render to DOM
-        const elWaste = document.getElementById('calc-waste-kg');
-        if (elWaste) elWaste.textContent = annualWasteKg.toFixed(1);
-        const elCO2 = document.getElementById('calc-co2-kg');
-        if (elCO2) elCO2.textContent = annualCO2Kg.toFixed(1);
-        const elEV = document.getElementById('calc-ev-miles');
-        if (elEV) elEV.textContent = evMiles.toLocaleString();
-        const elTrees = document.getElementById('calc-trees');
-        if (elTrees) elTrees.textContent = trees;
-    };
+            // Render to DOM
+            const elWaste = document.getElementById('calc-waste-kg');
+            if (elWaste) elWaste.textContent = annualWasteKg.toFixed(1);
+            const elCO2 = document.getElementById('calc-co2-kg');
+            if (elCO2) elCO2.textContent = annualCO2Kg.toFixed(1);
+            const elEV = document.getElementById('calc-ev-miles');
+            if (elEV) elEV.textContent = evMiles.toLocaleString();
+            const elTrees = document.getElementById('calc-trees');
+            if (elTrees) elTrees.textContent = trees;
+        };
 
-    calculateHouseholdImpact();
-});
+        calculateHouseholdImpact();
+    });
 </script>
 {% endblock %}

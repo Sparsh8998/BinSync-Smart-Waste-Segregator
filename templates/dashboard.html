@@ -803,6 +803,28 @@
         });
     });
 
+    function isPolarNightTheme() {
+        return document.documentElement.classList.contains('dark');
+    }
+
+    function getChartPalette() {
+        const isDark = isPolarNightTheme();
+        return {
+            isDark,
+            cardBg: isDark ? '#0F172A' : '#FFFFFF',
+            emptySlice: isDark ? '#1E293B' : '#E2E8F0',
+            barColor: isDark ? '#3B82F6' : '#2563EB',
+            gridColor: isDark ? '#1E293B' : '#F1F5F9',
+            tickColor: isDark ? '#94A3B8' : '#64748B',
+            recyclable: isDark ? '#38BDF8' : '#0284C7',
+            compost: isDark ? '#2DD4BF' : '#0D9488',
+            landfill: isDark ? '#64748B' : '#475569'
+        };
+    }
+
+    let streamChartInstance = null;
+    let co2ChartInstance = null;
+
     // Chart.js: Stream Share Doughnut Chart
     const streamCanvas = document.getElementById('streamShareChart');
     if (streamCanvas && typeof Chart !== 'undefined') {
@@ -811,16 +833,19 @@
         const landfillCount = {{ category_counts.Landfill }};
         const total = recyclableCount + compostCount + landfillCount;
         const hasData = total > 0;
+        const pal = getChartPalette();
 
-        new Chart(streamCanvas, {
+        streamChartInstance = new Chart(streamCanvas, {
             type: 'doughnut',
             data: {
                 labels: ['Recyclable', 'Compostable', 'Landfill'],
                 datasets: [{
                     data: hasData ? [recyclableCount, compostCount, landfillCount] : [1, 0, 0],
-                    backgroundColor: hasData ? ['#0284C7', '#0D9488', '#475569'] : ['#E2E8F0', '#E2E8F0', '#E2E8F0'],
+                    backgroundColor: hasData
+                        ? [pal.recyclable, pal.compost, pal.landfill]
+                        : [pal.emptySlice, pal.emptySlice, pal.emptySlice],
                     borderWidth: 2,
-                    borderColor: '#FFFFFF',
+                    borderColor: pal.cardBg,
                     hoverOffset: 4
                 }]
             },
@@ -843,6 +868,7 @@
                 }
             }
         });
+        streamChartInstance.$hasData = hasData;
     }
 
     // Chart.js: 7-Day Carbon Diversion Trend Bar/Line Chart
@@ -851,15 +877,16 @@
         const seriesData = {{ daily_co2_series|tojson }};
         const labels = seriesData.map(d => d.date_label);
         const co2Values = seriesData.map(d => d.co2_grams);
+        const pal = getChartPalette();
 
-        new Chart(co2Canvas, {
+        co2ChartInstance = new Chart(co2Canvas, {
             type: 'bar',
             data: {
                 labels: labels,
                 datasets: [{
                     label: 'CO₂ Diverted (g)',
                     data: co2Values,
-                    backgroundColor: '#2563EB',
+                    backgroundColor: pal.barColor,
                     borderRadius: 6,
                     borderSkipped: false,
                     maxBarThickness: 28
@@ -886,17 +913,36 @@
                 scales: {
                     x: {
                         grid: { display: false },
-                        ticks: { font: { size: 10, family: 'Geist, Inter, sans-serif' }, color: '#64748B' }
+                        ticks: { font: { size: 10, family: 'Geist, Inter, sans-serif' }, color: pal.tickColor }
                     },
                     y: {
                         beginAtZero: true,
-                        grid: { color: '#F1F5F9' },
-                        ticks: { font: { size: 10, family: 'monospace' }, color: '#64748B', precision: 0 }
+                        grid: { color: pal.gridColor },
+                        ticks: { font: { size: 10, family: 'monospace' }, color: pal.tickColor, precision: 0 }
                     }
                 }
             }
         });
     }
+
+    window.addEventListener('binsync-theme-change', () => {
+        const pal = getChartPalette();
+        if (streamChartInstance) {
+            const ds = streamChartInstance.data.datasets[0];
+            ds.borderColor = pal.cardBg;
+            ds.backgroundColor = streamChartInstance.$hasData
+                ? [pal.recyclable, pal.compost, pal.landfill]
+                : [pal.emptySlice, pal.emptySlice, pal.emptySlice];
+            streamChartInstance.update('none');
+        }
+        if (co2ChartInstance) {
+            co2ChartInstance.data.datasets[0].backgroundColor = pal.barColor;
+            co2ChartInstance.options.scales.x.ticks.color = pal.tickColor;
+            co2ChartInstance.options.scales.y.grid.color = pal.gridColor;
+            co2ChartInstance.options.scales.y.ticks.color = pal.tickColor;
+            co2ChartInstance.update('none');
+        }
+    });
 
     // Hub Switching Handler
     async function updateCitizenHub(newHub) {
@@ -1558,7 +1604,7 @@
         </div>
 
         <!-- The Printable Fridge Guide Container -->
-        <div id="kitchen-fridge-sheet" class="space-y-5 bg-white text-slate-900 p-6 rounded-2xl border-2 border-slate-200">
+        <div id="kitchen-fridge-sheet" class="force-light-sheet space-y-5 bg-white text-slate-900 p-6 rounded-2xl border-2 border-slate-200">
             <!-- Header Strip -->
             <div class="flex items-center justify-between border-b-2 border-slate-800 pb-4">
                 <div class="flex items-center gap-3">

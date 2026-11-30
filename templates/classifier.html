@@ -2791,9 +2791,9 @@
             const baseBg = card.dataset.baseBg || 'bg-white';
             if (isMatch) {
                 card.classList.remove(baseBg);
-                card.classList.add('ring-2', 'ring-primary', 'bg-blue-50/40');
+                card.classList.add('ring-2', 'ring-primary', 'bg-primary-light/60');
             } else {
-                card.classList.remove('ring-2', 'ring-primary', 'bg-blue-50/40');
+                card.classList.remove('ring-2', 'ring-primary', 'bg-primary-light/60');
                 card.classList.add(baseBg);
             }
         });
@@ -2808,7 +2808,7 @@
         const cards = document.querySelectorAll('#bin-items-container [data-audit-id]');
         cards.forEach((card) => {
             const baseBg = card.dataset.baseBg || 'bg-white';
-            card.classList.remove('ring-2', 'ring-primary', 'bg-blue-50/40');
+            card.classList.remove('ring-2', 'ring-primary', 'bg-primary-light/60');
             card.classList.add(baseBg);
         });
     };

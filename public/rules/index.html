@@ -4,18 +4,26 @@
 <head>
     <meta charset="utf-8" />
     <script>
-        // Strictly light mode enforcement — remove any legacy dark theme traces
-        try {
-            document.documentElement.classList.remove('dark');
-            localStorage.removeItem('binsync_theme');
-        } catch (e) { }
+        (function () {
+            try {
+                var pref = localStorage.getItem('binsync_theme') || 'system';
+                if (pref !== 'light' && pref !== 'dark' && pref !== 'system') pref = 'system';
+                var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var isDark = pref === 'dark' || (pref === 'system' && sysDark);
+                var root = document.documentElement;
+                root.classList.toggle('dark', isDark);
+                root.dataset.themeMode = pref;
+                root.dataset.resolvedTheme = isDark ? 'dark' : 'light';
+                root.style.colorScheme = isDark ? 'dark' : 'light';
+            } catch (e) { }
+        })();
     </script>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Regional Rules &amp; Municipal Drop-off Map — BinSync</title>
     <link rel="icon" type="image/svg+xml" href="/static/img/logo-icon.svg">
     <link rel="apple-touch-icon" href="/static/img/logo-icon.svg">
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563EB">
+    <meta id="meta-theme-color" name="theme-color" content="#2563EB">
 
     <!-- Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,56 +34,57 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
 
-    <!-- Tailwind CSS with Nordic Arctic Glacier Design Tokens -->
+    <!-- Tailwind CSS with Nordic Arctic Glacier Design Tokens (Light + Polar Night Dark) -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         primary: {
-                            DEFAULT: "#2563EB",   /* Electric Precision Cobalt */
-                            hover: "#1D4ED8",   /* Deep Royal Cobalt */
-                            light: "#EFF6FF",   /* Ice Blue Tint */
-                            container: "#0F172A", /* Obsidian Graphite */
-                            fixed: "#38BDF8"    /* Glacier Sky */
+                            DEFAULT: "rgb(var(--bs-primary-rgb) / <alpha-value>)",
+                            hover: "rgb(var(--bs-primary-hover-rgb) / <alpha-value>)",
+                            light: "rgb(var(--bs-primary-light-rgb) / <alpha-value>)",
+                            container: "#0F172A",
+                            fixed: "#38BDF8"
                         },
                         solar: {
                             DEFAULT: "#F59E0B",
                             hover: "#D97706",
-                            light: "#FEF3C7",
-                            dark: "#B45309"
+                            light: "rgb(var(--bs-solar-light-rgb) / <alpha-value>)",
+                            dark: "rgb(var(--bs-solar-dark-rgb) / <alpha-value>)"
                         },
                         surface: {
-                            DEFAULT: "#F8FAFC",   /* Glacier Ice-White Canvas */
-                            card: "#FFFFFF",   /* Pristine Card White */
-                            container: "#F1F5F9", /* Ice Slate Inset */
-                            subtle: "#E2E8F0"    /* Glacier Border Line */
+                            DEFAULT: "rgb(var(--bs-surface-rgb) / <alpha-value>)",
+                            card: "rgb(var(--bs-card-rgb) / <alpha-value>)",
+                            container: "rgb(var(--bs-inset-rgb) / <alpha-value>)",
+                            subtle: "rgb(var(--bs-border-subtle-rgb) / <alpha-value>)"
                         },
                         text: {
-                            primary: "#0F172A", /* Obsidian Slate — 15:1 contrast */
-                            secondary: "#334155", /* Cool Charcoal Slate */
-                            muted: "#64748B"  /* Glacier Muted Slate */
+                            primary: "rgb(var(--bs-text-primary-rgb) / <alpha-value>)",
+                            secondary: "rgb(var(--bs-text-secondary-rgb) / <alpha-value>)",
+                            muted: "rgb(var(--bs-text-muted-rgb) / <alpha-value>)"
                         },
                         border: {
-                            subtle: "#E2E8F0",   /* Glacier Border Line */
-                            medium: "#CBD5E1",   /* Slate Medium Input Border */
-                            hover: "#2563EB"    /* Active Precision Cobalt */
+                            subtle: "rgb(var(--bs-border-subtle-rgb) / <alpha-value>)",
+                            medium: "rgb(var(--bs-border-medium-rgb) / <alpha-value>)",
+                            hover: "rgb(var(--bs-primary-rgb) / <alpha-value>)"
                         },
                         bin: {
-                            recycle: "#0284C7", /* Curbside Blue */
+                            recycle: "#0284C7",
                             recycleLight: "#F0F9FF",
                             recycleBorder: "#BAE6FD",
-                            compost: "#0D9488", /* Glacier Teal */
+                            compost: "#0D9488",
                             compostLight: "#F0FDFA",
                             compostBorder: "#99F6E4",
-                            landfill: "#475569", /* Managed Slate */
+                            landfill: "#475569",
                             landfillLight: "#F8FAFC",
                             landfillBorder: "#E2E8F0",
                             specialty: "#D97706",
                             specialtyLight: "#FFFBEB",
                             specialtyBorder: "#FDE68A",
-                            hazmat: "#DC2626", /* Hazmat Red */
+                            hazmat: "#DC2626",
                             hazmatLight: "#FEF2F2",
                             hazmatBorder: "#FECACA"
                         }
@@ -99,6 +108,41 @@
     </script>
 
     <style>
+        /* ── Nordic Arctic Glacier (Light) & Polar Night (Dark) Tokens ── */
+        :root {
+            --bs-surface-rgb: 248 250 252;
+            --bs-card-rgb: 255 255 255;
+            --bs-inset-rgb: 241 245 249;
+            --bs-border-subtle-rgb: 226 232 240;
+            --bs-border-medium-rgb: 203 213 225;
+            --bs-text-primary-rgb: 15 23 42;
+            --bs-text-secondary-rgb: 51 65 85;
+            --bs-text-muted-rgb: 100 116 139;
+            --bs-primary-rgb: 37 99 235;
+            --bs-primary-hover-rgb: 29 78 216;
+            --bs-primary-ink-rgb: 29 78 216;
+            --bs-primary-light-rgb: 239 246 255;
+            --bs-solar-light-rgb: 254 243 199;
+            --bs-solar-dark-rgb: 180 83 9;
+        }
+
+        html.dark {
+            --bs-surface-rgb: 11 17 32;
+            --bs-card-rgb: 15 23 42;
+            --bs-inset-rgb: 30 41 59;
+            --bs-border-subtle-rgb: 30 41 59;
+            --bs-border-medium-rgb: 51 65 85;
+            --bs-text-primary-rgb: 248 250 252;
+            --bs-text-secondary-rgb: 203 213 225;
+            --bs-text-muted-rgb: 148 163 184;
+            --bs-primary-rgb: 59 130 246;
+            --bs-primary-hover-rgb: 37 99 235;
+            --bs-primary-ink-rgb: 96 165 250;
+            --bs-primary-light-rgb: 23 37 84;
+            --bs-solar-light-rgb: 69 26 3;
+            --bs-solar-dark-rgb: 251 191 36;
+        }
+
         /* ── Fluid Dynamic Typography & Viewport Scaling ── */
         html {
             font-size: 16px;
@@ -158,7 +202,7 @@
 
         /* ── Nordic Arctic Glacier Custom Utilities ── */
         .text-primary {
-            color: #1D4ED8 !important;
+            color: rgb(var(--bs-primary-ink-rgb)) !important;
         }
 
         .bg-primary {
@@ -166,12 +210,17 @@
             color: #FFFFFF;
         }
 
+        html.dark .bg-primary {
+            background-color: #2563EB !important;
+            color: #FFFFFF;
+        }
+
         .border-primary {
-            border-color: #1D4ED8 !important;
+            border-color: rgb(var(--bs-primary-ink-rgb)) !important;
         }
 
         .bg-primary-light {
-            background-color: #EFF6FF !important;
+            background-color: rgb(var(--bs-primary-light-rgb)) !important;
         }
 
         .bg-solar {
@@ -183,25 +232,33 @@
             color: #D97706 !important;
         }
 
+        html.dark .text-solar {
+            color: #FBBF24 !important;
+        }
+
         .bg-solar-light {
-            background-color: #FEF3C7 !important;
+            background-color: rgb(var(--bs-solar-light-rgb)) !important;
         }
 
         .text-solar-dark {
-            color: #B45309 !important;
+            color: rgb(var(--bs-solar-dark-rgb)) !important;
         }
 
         .eco-card {
-            background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
+            background-color: rgb(var(--bs-card-rgb));
+            border: 1px solid rgb(var(--bs-border-subtle-rgb));
             border-radius: 1.5rem;
             box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
         }
 
         .eco-card:hover {
-            border-color: #CBD5E1;
+            border-color: rgb(var(--bs-border-medium-rgb));
             box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        html.dark .eco-card {
+            box-shadow: 0 4px 16px -4px rgba(2, 6, 23, 0.55), 0 1px 3px rgba(2, 6, 23, 0.4);
         }
 
         .btn-primary {
@@ -226,9 +283,9 @@
         }
 
         .btn-secondary {
-            background-color: #FFFFFF;
-            color: #0F172A;
-            border: 1px solid #CBD5E1;
+            background-color: rgb(var(--bs-card-rgb));
+            color: rgb(var(--bs-text-primary-rgb));
+            border: 1px solid rgb(var(--bs-border-medium-rgb));
             padding: 0.65rem 1.4rem;
             border-radius: 0.75rem;
             font-weight: 600;
@@ -241,9 +298,9 @@
         }
 
         .btn-secondary:hover {
-            border-color: #1D4ED8;
-            background-color: #EFF6FF;
-            color: #1D4ED8;
+            border-color: rgb(var(--bs-primary-ink-rgb));
+            background-color: rgb(var(--bs-primary-light-rgb));
+            color: rgb(var(--bs-primary-ink-rgb));
             transform: translateY(-1px);
         }
 
@@ -255,6 +312,11 @@
             z-index: 0;
             overflow: hidden;
             background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 38%, #F1F5F9 100%);
+            transition: background 0.25s ease;
+        }
+
+        html.dark .aurora-mesh-canvas {
+            background: linear-gradient(180deg, #0F172A 0%, #0B1120 45%, #070B14 100%);
         }
 
         .glacier-grid-layer {
@@ -266,6 +328,10 @@
             -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 45%, transparent 82%);
         }
 
+        html.dark .glacier-grid-layer {
+            background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+        }
+
         .glass-card,
         .taste-card {
             background: rgba(255, 255, 255, 0.94) !important;
@@ -274,7 +340,14 @@
             border: 1px solid #E2E8F0 !important;
             box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 12px 24px -8px rgba(15, 23, 42, 0.04) !important;
             border-radius: 1.25rem;
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        html.dark .glass-card,
+        html.dark .taste-card {
+            background: rgba(15, 23, 42, 0.92) !important;
+            border-color: #1E293B !important;
+            box-shadow: 0 4px 16px -4px rgba(2, 6, 23, 0.6), 0 12px 28px -8px rgba(2, 6, 23, 0.45) !important;
         }
 
         .glass-card:hover,
@@ -284,9 +357,20 @@
             box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03) !important;
         }
 
+        html.dark .glass-card:hover,
+        html.dark .taste-card:hover {
+            border-color: #334155 !important;
+            box-shadow: 0 14px 32px -6px rgba(2, 6, 23, 0.72), 0 4px 12px -2px rgba(2, 6, 23, 0.5) !important;
+        }
+
         a.glass-card:hover,
         a.taste-card:hover {
             border-color: #93C5FD !important;
+        }
+
+        html.dark a.glass-card:hover,
+        html.dark a.taste-card:hover {
+            border-color: #60A5FA !important;
         }
 
         .taste-photo-frame {
@@ -373,6 +457,10 @@
             scrollbar-color: #CBD5E1 #F1F5F9;
         }
 
+        html.dark {
+            scrollbar-color: #475569 #0B1120;
+        }
+
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -382,14 +470,27 @@
             background: #F1F5F9;
         }
 
+        html.dark ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+
         ::-webkit-scrollbar-thumb {
             background: #CBD5E1;
             border-radius: 9999px;
             border: 2px solid #F1F5F9;
         }
 
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-color: #0B1120;
+        }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #94A3B8;
+        }
+
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
         }
 
         a {
@@ -401,6 +502,11 @@
             caret-color: #1D4ED8;
         }
 
+        html.dark input,
+        html.dark textarea {
+            caret-color: #60A5FA;
+        }
+
         a:focus-visible,
         button:focus-visible,
         input:focus-visible,
@@ -409,6 +515,410 @@
         summary:focus-visible {
             outline: 2px solid #1D4ED8;
             outline-offset: 2px;
+        }
+
+        html.dark a:focus-visible,
+        html.dark button:focus-visible,
+        html.dark input:focus-visible,
+        html.dark select:focus-visible,
+        html.dark textarea:focus-visible,
+        html.dark summary:focus-visible {
+            outline-color: #60A5FA;
+        }
+
+        /* ── Polar Night Surface, Border & Semantic Ink Harmony ── */
+        html.dark .bg-white,
+        html.dark .bg-white\/95,
+        html.dark .bg-white\/90,
+        html.dark .bg-white\/85,
+        html.dark .bg-white\/80,
+        html.dark .bg-white\/75,
+        html.dark .bg-white\/70 {
+            background-color: rgba(15, 23, 42, 0.94) !important;
+        }
+
+        html.dark .bg-white {
+            background-color: #0F172A !important;
+        }
+
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-50\/95,
+        html.dark .bg-slate-50\/90,
+        html.dark .bg-slate-50\/80,
+        html.dark .bg-slate-50\/70,
+        html.dark .bg-slate-50\/60,
+        html.dark .bg-slate-50\/50,
+        html.dark .bg-slate-50\/40 {
+            background-color: rgba(30, 41, 59, 0.52) !important;
+        }
+
+        html.dark .bg-slate-100,
+        html.dark .bg-slate-100\/90,
+        html.dark .bg-slate-100\/80,
+        html.dark .bg-slate-100\/60,
+        html.dark .bg-slate-100\/50 {
+            background-color: #1E293B !important;
+        }
+
+        html.dark .bg-slate-200 {
+            background-color: #334155 !important;
+        }
+
+        html.dark .hover\:bg-white:hover,
+        html.dark .hover\:bg-slate-50:hover,
+        html.dark .hover\:bg-slate-100:hover {
+            background-color: #1E293B !important;
+        }
+
+        html.dark .hover\:bg-slate-200:hover {
+            background-color: #334155 !important;
+        }
+
+        html.dark .border-slate-100,
+        html.dark .border-slate-200,
+        html.dark .border-slate-200\/80 {
+            border-color: #1E293B !important;
+        }
+
+        html.dark .border-slate-300,
+        html.dark .border-slate-300\/80 {
+            border-color: #334155 !important;
+        }
+
+        html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+        html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #1E293B !important;
+        }
+
+        html.dark .ring-white {
+            --tw-ring-color: #0F172A !important;
+        }
+
+        html.dark .ring-slate-200 {
+            --tw-ring-color: #334155 !important;
+        }
+
+        html.dark .text-slate-950,
+        html.dark .text-slate-900 {
+            color: #F8FAFC !important;
+        }
+
+        html.dark .text-slate-800 {
+            color: #E2E8F0 !important;
+        }
+
+        html.dark .text-slate-700 {
+            color: #CBD5E1 !important;
+        }
+
+        html.dark .text-slate-600,
+        html.dark .text-slate-500 {
+            color: #94A3B8 !important;
+        }
+
+        /* Semantic Tints & Ink in Polar Night */
+        html.dark .bg-blue-50,
+        html.dark .bg-blue-50\/90,
+        html.dark .bg-blue-50\/80,
+        html.dark .bg-blue-50\/40,
+        html.dark .bg-blue-50\/50,
+        html.dark .bg-blue-50\/60,
+        html.dark .bg-sky-50 {
+            background-color: rgba(30, 58, 138, 0.34) !important;
+        }
+
+        html.dark .bg-blue-100,
+        html.dark .bg-sky-100 {
+            background-color: rgba(30, 64, 175, 0.44) !important;
+        }
+
+        html.dark .hover\:bg-blue-50:hover,
+        html.dark .hover\:bg-blue-100:hover,
+        html.dark .hover\:bg-primary-light:hover {
+            background-color: rgba(37, 99, 235, 0.28) !important;
+        }
+
+        html.dark .border-blue-100,
+        html.dark .border-blue-200,
+        html.dark .border-blue-300,
+        html.dark .border-sky-200 {
+            border-color: rgba(59, 130, 246, 0.38) !important;
+        }
+
+        html.dark .text-blue-600,
+        html.dark .text-blue-700,
+        html.dark .text-blue-800,
+        html.dark .text-blue-900,
+        html.dark .text-blue-950,
+        html.dark .text-sky-700,
+        html.dark .text-sky-800 {
+            color: #93C5FD !important;
+        }
+
+        html.dark .bg-teal-50,
+        html.dark .bg-teal-50\/90,
+        html.dark .bg-emerald-50,
+        html.dark .bg-emerald-50\/90,
+        html.dark .bg-emerald-50\/50 {
+            background-color: rgba(17, 94, 89, 0.32) !important;
+        }
+
+        html.dark .bg-teal-100,
+        html.dark .bg-emerald-100 {
+            background-color: rgba(15, 118, 110, 0.44) !important;
+        }
+
+        html.dark .border-teal-200,
+        html.dark .border-teal-300,
+        html.dark .border-emerald-200,
+        html.dark .border-emerald-300 {
+            border-color: rgba(45, 212, 191, 0.36) !important;
+        }
+
+        html.dark .text-teal-600,
+        html.dark .text-teal-700,
+        html.dark .text-teal-800,
+        html.dark .text-teal-900 {
+            color: #5EEAD4 !important;
+        }
+
+        html.dark .text-emerald-600,
+        html.dark .text-emerald-700,
+        html.dark .text-emerald-800,
+        html.dark .text-emerald-900 {
+            color: #6EE7B7 !important;
+        }
+
+        html.dark .bg-amber-50,
+        html.dark .bg-amber-50\/90,
+        html.dark .bg-amber-50\/80,
+        html.dark .bg-amber-50\/60,
+        html.dark .bg-yellow-50 {
+            background-color: rgba(120, 53, 15, 0.34) !important;
+        }
+
+        html.dark .bg-amber-100,
+        html.dark .bg-yellow-100 {
+            background-color: rgba(146, 64, 14, 0.44) !important;
+        }
+
+        html.dark .border-amber-200,
+        html.dark .border-amber-300,
+        html.dark .border-yellow-200 {
+            border-color: rgba(245, 158, 11, 0.4) !important;
+        }
+
+        html.dark .text-amber-600,
+        html.dark .text-amber-700,
+        html.dark .text-amber-800,
+        html.dark .text-amber-900 {
+            color: #FCD34D !important;
+        }
+
+        html.dark .bg-rose-50,
+        html.dark .bg-rose-50\/90,
+        html.dark .bg-rose-50\/50,
+        html.dark .bg-red-50 {
+            background-color: rgba(136, 19, 55, 0.34) !important;
+        }
+
+        html.dark .bg-rose-100,
+        html.dark .bg-red-100 {
+            background-color: rgba(159, 18, 57, 0.44) !important;
+        }
+
+        html.dark .border-rose-200,
+        html.dark .border-rose-300,
+        html.dark .border-red-200 {
+            border-color: rgba(244, 63, 94, 0.4) !important;
+        }
+
+        html.dark .text-rose-600,
+        html.dark .text-rose-700,
+        html.dark .text-rose-800,
+        html.dark .text-rose-900,
+        html.dark .text-red-600,
+        html.dark .text-red-700,
+        html.dark .text-red-800 {
+            color: #FDA4AF !important;
+        }
+
+        html.dark .bg-indigo-50,
+        html.dark .bg-indigo-100 {
+            background-color: rgba(49, 46, 129, 0.42) !important;
+        }
+
+        html.dark .border-indigo-200,
+        html.dark .border-indigo-300 {
+            border-color: rgba(129, 140, 248, 0.38) !important;
+        }
+
+        html.dark .text-indigo-700,
+        html.dark .text-indigo-800,
+        html.dark .text-indigo-900 {
+            color: #A5B4FC !important;
+        }
+
+        /* Form Inputs & Native Selects */
+        html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+        html.dark textarea,
+        html.dark select {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            border-color: #334155;
+        }
+
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #94A3B8;
+        }
+
+        /* Explicit Protected Surfaces & Solid High-Contrast Pills */
+        html.dark .bg-amber-400,
+        html.dark .bg-amber-500,
+        html.dark .bg-solar,
+        html.dark .bg-slate-300,
+        html.dark .btn-solar,
+        html.dark .bg-amber-500.text-slate-900,
+        html.dark .bg-amber-500 .text-slate-900,
+        html.dark .bg-solar.text-slate-900,
+        html.dark .bg-solar .text-slate-900,
+        html.dark .bg-slate-300.text-slate-900,
+        html.dark .bg-slate-300 .text-slate-900,
+        html.dark .btn-solar .text-slate-900 {
+            color: #0F172A !important;
+        }
+
+        html.dark .bg-blue-700,
+        html.dark .bg-blue-600,
+        html.dark .bg-emerald-800,
+        html.dark .bg-rose-700,
+        html.dark .bg-slate-700 {
+            color: #FFFFFF !important;
+        }
+
+        html.dark #cta-banner a.bg-white {
+            background-color: #FFFFFF !important;
+            color: #1D4ED8 !important;
+        }
+
+        html.dark #cta-banner a.bg-white:hover {
+            background-color: #EFF6FF !important;
+        }
+
+        html.dark #drop-zone .bg-white,
+        html.dark #preview-wrapper .bg-white {
+            background-color: #FFFFFF !important;
+        }
+
+        html.dark #drop-zone .bg-slate-950,
+        html.dark #preview-wrapper.bg-slate-900 {
+            background-color: #020617 !important;
+        }
+
+        /* Printable Kitchen Fridge Sheet Always Stays Light Paper */
+        html.dark .force-light-sheet,
+        html.dark .force-light-sheet .bg-white {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+        }
+
+        html.dark .force-light-sheet .bg-slate-50 {
+            background-color: #F8FAFC !important;
+        }
+
+        html.dark .force-light-sheet .bg-slate-100 {
+            background-color: #F1F5F9 !important;
+        }
+
+        html.dark .force-light-sheet .bg-blue-50 {
+            background-color: #EFF6FF !important;
+        }
+
+        html.dark .force-light-sheet .bg-teal-50 {
+            background-color: #F0FDFA !important;
+        }
+
+        html.dark .force-light-sheet .bg-amber-50 {
+            background-color: #FFFBEB !important;
+        }
+
+        html.dark .force-light-sheet .bg-rose-50 {
+            background-color: #FFF1F2 !important;
+        }
+
+        html.dark .force-light-sheet .text-slate-900,
+        html.dark .force-light-sheet .text-slate-950 {
+            color: #0F172A !important;
+        }
+
+        html.dark .force-light-sheet .text-slate-700,
+        html.dark .force-light-sheet .text-slate-800 {
+            color: #334155 !important;
+        }
+
+        html.dark .force-light-sheet .text-slate-500,
+        html.dark .force-light-sheet .text-slate-600 {
+            color: #475569 !important;
+        }
+
+        html.dark .force-light-sheet .text-blue-700,
+        html.dark .force-light-sheet .text-blue-800,
+        html.dark .force-light-sheet .text-blue-900 {
+            color: #1D4ED8 !important;
+        }
+
+        html.dark .force-light-sheet .text-teal-700,
+        html.dark .force-light-sheet .text-teal-800,
+        html.dark .force-light-sheet .text-teal-900 {
+            color: #0F766E !important;
+        }
+
+        html.dark .force-light-sheet .text-amber-700,
+        html.dark .force-light-sheet .text-amber-800,
+        html.dark .force-light-sheet .text-amber-900 {
+            color: #B45309 !important;
+        }
+
+        html.dark .force-light-sheet .text-rose-700,
+        html.dark .force-light-sheet .text-rose-800,
+        html.dark .force-light-sheet .text-rose-900 {
+            color: #BE123C !important;
+        }
+
+        html.dark .force-light-sheet .border-slate-200,
+        html.dark .force-light-sheet .border-slate-300 {
+            border-color: #CBD5E1 !important;
+        }
+
+        html.dark .force-light-sheet .border-slate-800 {
+            border-color: #1E293B !important;
+        }
+
+        html.dark .force-light-sheet .border-blue-200 {
+            border-color: #BFDBFE !important;
+        }
+
+        html.dark .force-light-sheet .border-teal-200 {
+            border-color: #99F6E4 !important;
+        }
+
+        html.dark .force-light-sheet .border-amber-200 {
+            border-color: #FDE68A !important;
+        }
+
+        html.dark .force-light-sheet .border-rose-200 {
+            border-color: #FECDD3 !important;
+        }
+
+        @media print {
+            html.dark {
+                color-scheme: light !important;
+            }
+            html.dark body {
+                background: #FFFFFF !important;
+                color: #0F172A !important;
+            }
         }
 
         #cta-banner a:focus-visible,
@@ -534,6 +1044,26 @@
         border: 1px solid #E2E8F0 !important;
         padding: 0 !important;
     }
+    html.dark .leaflet-tile-pane {
+        filter: invert(100%) hue-rotate(180deg) brightness(94%) contrast(90%);
+    }
+    html.dark .leaflet-popup-content-wrapper,
+    html.dark .leaflet-popup-tip {
+        background: #0F172A !important;
+        color: #F8FAFC !important;
+        border-color: #334155 !important;
+    }
+    html.dark .leaflet-popup-close-button {
+        color: #CBD5E1 !important;
+    }
+    html.dark .leaflet-bar a {
+        background-color: #0F172A !important;
+        color: #F8FAFC !important;
+        border-color: #334155 !important;
+    }
+    html.dark .leaflet-bar a:hover {
+        background-color: #1E293B !important;
+    }
     .leaflet-popup-content {
         margin: 14px 16px !important;
         font-family: inherit !important;
@@ -569,7 +1099,7 @@
 </head>
 
 <body
-    class="bg-surface text-text-primary font-sans min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-950">
+    class="bg-surface text-text-primary font-sans min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-950 dark:selection:bg-blue-900 dark:selection:text-blue-100">
 
     <!-- Top Fixed Reading Progress Bar -->
     <div id="scroll-progress-bar"
@@ -584,7 +1114,7 @@
 
     <!-- Nordic Arctic Glacier Frosted Header -->
     <header id="main-header"
-        class="sticky top-0 z-50 transition-[height,background-color,box-shadow] duration-300 bg-white/85 backdrop-blur-md border-b border-border-subtle h-16 sm:h-20 flex items-center shadow-sm">
+        class="sticky top-0 z-50 transition-[height,background-color,box-shadow] duration-300 bg-surface-card/85 backdrop-blur-md border-b border-border-subtle h-16 sm:h-20 flex items-center shadow-sm">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 w-full flex items-center justify-between">
             <!-- Brand Logo -->
             <a href="/"
@@ -638,7 +1168,7 @@
                             class="w-6 h-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center">
                             C
                         </span>
-                        <span id="nav-username" class="hidden sm:inline text-xs font-bold text-text-primary">Citizen_4a67fe0366</span>
+                        <span id="nav-username" class="hidden sm:inline text-xs font-bold text-text-primary">Citizen_dea89ed011</span>
                         <span id="nav-points-pill"
                             class="text-xs font-mono font-semibold text-primary bg-primary-light px-2 py-0.5 rounded-md tabular-nums">0 pts</span>
                     </a>
@@ -663,6 +1193,31 @@
                     </a>
                 </div>
 
+                <!-- Appearance Switcher: Segmented Pill (lg+) & Cycle Button (<lg) -->
+                <div class="hidden lg:inline-flex items-center p-0.5 rounded-xl bg-surface-container border border-border-subtle gap-0.5"
+                    role="group" aria-label="Theme preference">
+                    <button type="button" data-theme-choice="light" onclick="setBinSyncTheme('light')"
+                        aria-label="Light theme" aria-pressed="false" title="Light mode"
+                        class="theme-choice-btn w-7 h-7 sm:w-8 sm:h-8 rounded-[9px] flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">light_mode</span>
+                    </button>
+                    <button type="button" data-theme-choice="system" onclick="setBinSyncTheme('system')"
+                        aria-label="System theme" aria-pressed="true" title="System theme (auto)"
+                        class="theme-choice-btn w-7 h-7 sm:w-8 sm:h-8 rounded-[9px] flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+                    </button>
+                    <button type="button" data-theme-choice="dark" onclick="setBinSyncTheme('dark')"
+                        aria-label="Dark theme" aria-pressed="false" title="Dark mode"
+                        class="theme-choice-btn w-7 h-7 sm:w-8 sm:h-8 rounded-[9px] flex items-center justify-center text-text-secondary hover:text-text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[16px]">dark_mode</span>
+                    </button>
+                </div>
+                <button type="button" id="theme-cycle-btn" onclick="cycleBinSyncTheme()"
+                    aria-label="Switch appearance theme" title="Theme: System"
+                    class="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-surface-container border border-border-subtle hover:border-primary/40 text-text-secondary hover:text-primary transition-colors flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[18px]" id="theme-cycle-icon">desktop_windows</span>
+                </button>
+
                 <!-- Web Audio Micro-Haptic Mute/Unmute Toggle -->
                 <button type="button" id="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle Sound Feedback"
                     class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-surface-container border border-border-subtle hover:border-primary/40 text-text-secondary hover:text-primary transition-colors flex items-center justify-center"
@@ -681,7 +1236,7 @@
 
         <!-- Mobile Slide Drawer -->
         <div id="mobile-menu"
-            class="hidden md:hidden absolute top-16 sm:top-20 left-0 right-0 bg-white border-b border-border-subtle shadow-2xl px-5 py-4 space-y-2 z-50">
+            class="hidden md:hidden absolute top-16 sm:top-20 left-0 right-0 bg-surface-card border-b border-border-subtle shadow-2xl px-5 py-4 space-y-2 z-50">
             <div class="flex items-center gap-2.5 pb-3 mb-2 border-b border-border-subtle">
                 <img src="/static/img/logo-icon.svg" alt="BinSync"
                     class="w-7 h-7 rounded-lg">
@@ -730,6 +1285,30 @@
                     <span class="material-symbols-outlined text-[20px]">login</span>
                     <span>Sign In / Profile</span>
                 </a>
+            </div>
+            <div class="pt-2 mt-1 border-t border-border-subtle flex items-center justify-between gap-3 px-1">
+                <span class="text-xs font-semibold text-text-secondary">Appearance</span>
+                <div class="inline-flex items-center p-0.5 rounded-xl bg-surface-container border border-border-subtle gap-0.5"
+                    role="group" aria-label="Mobile theme preference">
+                    <button type="button" data-theme-choice="light" onclick="setBinSyncTheme('light')"
+                        aria-pressed="false"
+                        class="theme-choice-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[9px] text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[15px]">light_mode</span>
+                        <span>Light</span>
+                    </button>
+                    <button type="button" data-theme-choice="system" onclick="setBinSyncTheme('system')"
+                        aria-pressed="true"
+                        class="theme-choice-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[9px] text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[15px]">desktop_windows</span>
+                        <span>System</span>
+                    </button>
+                    <button type="button" data-theme-choice="dark" onclick="setBinSyncTheme('dark')"
+                        aria-pressed="false"
+                        class="theme-choice-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[9px] text-xs font-semibold text-text-secondary hover:text-text-primary transition-colors">
+                        <span class="material-symbols-outlined text-[15px]">dark_mode</span>
+                        <span>Dark</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -1240,7 +1819,7 @@
     </datalist>
 
     <!-- Nordic Arctic Glacier Obsidian & Ice Slate Footer -->
-    <footer class="bg-[#0B1120] text-slate-400 border-t border-slate-800 mt-24 pt-16 pb-20 text-sm">
+    <footer class="bg-[#0B1120] dark:bg-[#070B14] text-slate-400 border-t border-slate-800 mt-24 pt-16 pb-20 text-sm">
         <div class="max-w-container mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
                 <!-- Brand Column -->
@@ -1309,9 +1888,9 @@
         </div>
     </footer>
 
-    <!-- Mobile Bottom Navigation Bar (Light Arctic Glacier with Elevated Scanner Action) -->
+    <!-- Mobile Bottom Navigation Bar (Theme-Aware Frosted Surface with Elevated Scanner Action) -->
     <nav
-        class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-xl border-t border-border-subtle z-40 pt-1.5 safe-bottom-nav px-2 flex justify-around items-end shadow-2xl">
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-card/95 backdrop-blur-xl border-t border-border-subtle z-40 pt-1.5 safe-bottom-nav px-2 flex justify-around items-end shadow-2xl">
         <a href="/"
             class="min-h-[48px] flex-1 flex flex-col items-center justify-center gap-0.5 text-[11px] text-text-muted hover:text-text-primary transition-colors">
             <span class="material-symbols-outlined text-[22px]">home</span>
@@ -1326,7 +1905,7 @@
         <a href="/classifier" onclick="if(window.triggerFeedback) window.triggerFeedback('tap');"
             aria-label="Scan Waste" class="flex-1 flex flex-col items-center justify-center -mt-6 group">
             <div
-                class="mobile-scan-fab w-14 h-14 p-3 rounded-full bg-primary text-white shadow-lg flex items-center justify-center border-4 border-white group-hover:bg-blue-800 active:scale-95 transition-colors ">
+                class="mobile-scan-fab w-14 h-14 p-3 rounded-full bg-primary text-white shadow-lg flex items-center justify-center border-4 border-surface-card group-hover:bg-blue-800 active:scale-95 transition-colors ">
                 <span class="material-symbols-outlined text-[26px]">photo_camera</span>
             </div>
             <span
@@ -1518,11 +2097,11 @@
                         // Sticky header elevation & compacting
                         if (mainHeader) {
                             if (scrollY > 24) {
-                                mainHeader.classList.remove('h-20', 'bg-white/85');
-                                mainHeader.classList.add('h-16', 'bg-white/95', 'shadow-md');
+                                mainHeader.classList.remove('h-20', 'bg-surface-card/85');
+                                mainHeader.classList.add('h-16', 'bg-surface-card/95', 'shadow-md');
                             } else {
-                                mainHeader.classList.remove('h-16', 'bg-white/95', 'shadow-md');
-                                mainHeader.classList.add('h-20', 'bg-white/85');
+                                mainHeader.classList.remove('h-16', 'bg-surface-card/95', 'shadow-md');
+                                mainHeader.classList.add('h-20', 'bg-surface-card/85');
                             }
                         }
 
@@ -1711,13 +2290,113 @@
                 window.renderGlobalAuthUI(user);
             };
 
+            // ── Light / Dark / System Theme Controller ────────────────────
+            const THEME_STORAGE_KEY = 'binsync_theme';
+            const THEME_ORDER = ['system', 'light', 'dark'];
+            const THEME_META = {
+                light: { icon: 'light_mode', label: 'Light mode' },
+                system: { icon: 'desktop_windows', label: 'System (auto)' },
+                dark: { icon: 'dark_mode', label: 'Dark mode' }
+            };
+
+            function getSavedThemeMode() {
+                try {
+                    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+                    if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+                } catch (e) { }
+                return 'system';
+            }
+
+            function resolveDarkFlag(mode) {
+                if (mode === 'dark') return true;
+                if (mode === 'light') return false;
+                return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            }
+
+            function applyThemeState(mode, emitEvent) {
+                const normalized = (mode === 'light' || mode === 'dark' || mode === 'system') ? mode : 'system';
+                const isDark = resolveDarkFlag(normalized);
+                const resolved = isDark ? 'dark' : 'light';
+                const root = document.documentElement;
+
+                root.classList.toggle('dark', isDark);
+                root.dataset.themeMode = normalized;
+                root.dataset.resolvedTheme = resolved;
+                root.style.colorScheme = resolved;
+
+                const metaTheme = document.getElementById('meta-theme-color');
+                if (metaTheme) {
+                    metaTheme.setAttribute('content', isDark ? '#0B1120' : '#2563EB');
+                }
+
+                document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
+                    const active = btn.getAttribute('data-theme-choice') === normalized;
+                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    if (active) {
+                        btn.classList.add('bg-surface-card', 'text-primary', 'shadow-sm');
+                        btn.classList.remove('text-text-secondary');
+                    } else {
+                        btn.classList.remove('bg-surface-card', 'text-primary', 'shadow-sm');
+                        btn.classList.add('text-text-secondary');
+                    }
+                });
+
+                const cycleBtn = document.getElementById('theme-cycle-btn');
+                const cycleIcon = document.getElementById('theme-cycle-icon');
+                const meta = THEME_META[normalized] || THEME_META.system;
+                if (cycleIcon) cycleIcon.textContent = meta.icon;
+                if (cycleBtn) {
+                    const label = `Theme: ${meta.label} (click to switch)`;
+                    cycleBtn.setAttribute('title', label);
+                    cycleBtn.setAttribute('aria-label', label);
+                }
+
+                if (emitEvent) {
+                    window.dispatchEvent(new CustomEvent('binsync-theme-change', {
+                        detail: { mode: normalized, resolved, isDark }
+                    }));
+                }
+            }
+
+            window.setBinSyncTheme = function (mode) {
+                const normalized = (mode === 'light' || mode === 'dark' || mode === 'system') ? mode : 'system';
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, normalized);
+                } catch (e) { }
+                applyThemeState(normalized, true);
+                if (window.playClickTone) window.playClickTone();
+            };
+
+            window.cycleBinSyncTheme = function () {
+                const current = getSavedThemeMode();
+                const idx = THEME_ORDER.indexOf(current);
+                const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+                window.setBinSyncTheme(next);
+            };
+
+            applyThemeState(getSavedThemeMode(), false);
+
+            if (window.matchMedia) {
+                const mq = window.matchMedia('(prefers-color-scheme: dark)');
+                const onSystemThemeChange = () => {
+                    if (getSavedThemeMode() === 'system') {
+                        applyThemeState('system', true);
+                    }
+                };
+                if (typeof mq.addEventListener === 'function') {
+                    mq.addEventListener('change', onSystemThemeChange);
+                } else if (typeof mq.addListener === 'function') {
+                    mq.addListener(onSystemThemeChange);
+                }
+            }
+
             window.syncGlobalAuth();
         });
     </script>
 
     <!-- Floating Back to Top Button -->
     <button id="back-to-top-btn" type="button" aria-label="Back to top"
-        class="fixed bottom-20 md:bottom-8 right-6 z-40 p-3 rounded-2xl bg-white hover:bg-surface-container text-primary border border-border-medium shadow-lg opacity-0 translate-y-4 scale-90 pointer-events-none transition-[opacity,transform,background-color] duration-300 flex items-center justify-center group">
+        class="fixed bottom-20 md:bottom-8 right-6 z-40 p-3 rounded-2xl bg-surface-card hover:bg-surface-container text-primary border border-border-medium shadow-lg opacity-0 translate-y-4 scale-90 pointer-events-none transition-[opacity,transform,background-color] duration-300 flex items-center justify-center group">
         <span
             class="material-symbols-outlined text-[22px] group-hover:-translate-y-0.5 transition-transform">arrow_upward</span>
     </button>

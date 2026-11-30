@@ -154,6 +154,18 @@ class BinSyncFeatureTestSuite(unittest.TestCase):
         self.assertIn('City Pulse Waste Telemetry', leaderboard_html)
         self.assertIn('Brand Circularity &amp; EPR Index', leaderboard_html)
 
+        # Light / Dark / System Theme Toggle across base & widgets
+        home_html = self.client.get('/').get_data(as_text=True)
+        self.assertIn('data-theme-choice="light"', home_html)
+        self.assertIn('data-theme-choice="system"', home_html)
+        self.assertIn('data-theme-choice="dark"', home_html)
+        self.assertIn('id="theme-cycle-btn"', home_html)
+        self.assertIn('window.setBinSyncTheme', home_html)
+        self.assertIn('binsync_theme', home_html)
+        self.assertIn('leaflet-tile-pane', rules_html)
+        self.assertIn('binsync-theme-change', dashboard_html)
+        self.assertIn('force-light-sheet', dashboard_html)
+
     def test_claim_upcycle_flow(self):
         with self.client as c:
             # 1. Look up an item to create a ScanLog entry
